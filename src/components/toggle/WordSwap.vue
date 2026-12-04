@@ -66,9 +66,14 @@ onMounted(async () => {
   transition: width 0.55s var(--ui-ease);
 }
 
+/* One line box per cell, whatever the content is: text sits where it always did, an
+   icon gets centred in the same box instead of hanging from its bottom edge. */
 .ui-word-swap > span {
+  display: flex;
   grid-area: 1 / 1;
+  align-items: center;
   justify-self: start;
+  min-height: 1lh;
   white-space: nowrap;
   transition:
     translate 0.55s var(--ui-ease),

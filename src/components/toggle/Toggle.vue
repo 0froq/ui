@@ -64,18 +64,26 @@ const model = defineModel<boolean>({ default: false })
     width 0.55s var(--ui-ease);
 }
 
-.ui-toggle:hover,
-.ui-toggle:focus-visible {
-  border-bottom: 1px solid var(--ui-fg);
-  outline: none;
+.ui-toggle:hover {
+  border-bottom-style: solid;
+  border-bottom-color: var(--ui-fg);
 }
 
-.ui-toggle:disabled {
-  color: var(--ui-muted);
-  cursor: not-allowed;
+/* The dashed rule is the whole affordance, so focus needs a second channel. */
+.ui-toggle:focus-visible {
+  outline: 1px solid var(--ui-accent);
+  outline-offset: 3px;
 }
 
 .ui-toggle:disabled {
   border-bottom: 1px dashed var(--ui-line);
+  color: var(--ui-muted);
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-toggle {
+    transition: none;
+  }
 }
 </style>
