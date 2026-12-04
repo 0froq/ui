@@ -247,4 +247,10 @@ onBeforeUnmount(() => {
   color: var(--ui-muted);
   cursor: not-allowed;
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-choice-word {
+    transition: none;
+  }
+}
 </style>

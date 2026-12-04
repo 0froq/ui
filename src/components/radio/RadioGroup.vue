@@ -39,6 +39,10 @@ const id = useId()
         :required="required"
         :disabled="option.disabled"
       />
+      <span
+        class="ui-radio-mark"
+        aria-hidden="true"
+      />
       <span>{{ option.label }}</span>
     </label>
   </fieldset>
@@ -54,7 +58,8 @@ const id = useId()
   border: 0;
   color: var(--ui-fg);
   font-family: var(--ui-font-text);
-  font-size: 15px;
+  font-size: 14px;
+  line-height: 1.5;
 }
 
 .ui-radio-group :deep(legend) {
@@ -69,13 +74,49 @@ const id = useId()
   cursor: pointer;
 }
 
+/* The input stays in the accessibility tree as the control the label points at. */
 .ui-radio-option :deep(input) {
-  flex: none;
-  margin: 0;
-  accent-color: var(--ui-accent);
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
 }
 
-.ui-radio-option :deep(input:focus-visible) {
+/* The same mark Checkbox draws, round instead of square: a hairline ring that takes
+   --ui-fg while hovered or chosen, with the accent dot inside. */
+.ui-radio-mark {
+  display: grid;
+  flex: none;
+  width: 14px;
+  height: 14px;
+  place-items: center;
+  border: 1px solid var(--ui-line);
+  border-radius: 50%;
+  transition: border-color var(--ui-dur) var(--ui-ease);
+}
+
+.ui-radio-mark::after {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ui-accent);
+  content: '';
+  opacity: 0;
+  transition: opacity var(--ui-dur) var(--ui-ease);
+}
+
+.ui-radio-option:hover:has(input:not(:disabled)) .ui-radio-mark,
+.ui-radio-option :deep(input:checked) + .ui-radio-mark {
+  border-color: var(--ui-fg);
+}
+
+.ui-radio-option :deep(input:checked) + .ui-radio-mark::after {
+  opacity: 1;
+}
+
+.ui-radio-option :deep(input:focus-visible) + .ui-radio-mark {
   outline: 1px solid var(--ui-accent);
   outline-offset: 3px;
 }
@@ -83,6 +124,17 @@ const id = useId()
 .ui-radio-option:has(input:disabled) {
   color: var(--ui-muted);
   cursor: not-allowed;
+}
+
+.ui-radio-option:has(input:disabled) .ui-radio-mark {
+  border-color: var(--ui-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-radio-mark,
+  .ui-radio-mark::after {
+    transition: none;
+  }
 }
 
 .ui-field-label {

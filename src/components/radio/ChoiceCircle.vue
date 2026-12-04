@@ -123,10 +123,10 @@ onBeforeUnmount(() => {
   color: var(--ui-muted);
   cursor: pointer;
   font-family: var(--ui-font-meta);
-  font-size: 12px;
+  font-size: 11px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  transition: color 0.3s var(--ui-ease);
+  transition: color var(--ui-dur) var(--ui-ease);
 }
 
 .ui-circle-word:hover,
