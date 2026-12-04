@@ -71,7 +71,7 @@ import { Choice, Toggle } from '@froq/ui'
 
 在本项目里改 UI，就是改 `vendor/ui/src/...`。保存后本项目的 dev server 会更新。然后在本项目根目录提交并推送。本地 dev 和远端构建编译的是这次提交里的文件。这次提交不会自动进入 https://github.com/0froq/ui ，别的项目也不会变。
 
-库的形状是：`vendor/ui/src/core/` 放不依赖框架的逻辑，`vendor/ui/src/vue/` 放无样式的 Vue 行为，组件在 `vendor/ui/src/components/`。组件只读这些变量：`--ui-bg` `--ui-fg` `--ui-muted` `--ui-faint` `--ui-line` `--ui-accent` `--ui-font-display` `--ui-font-text` `--ui-font-meta` `--ui-ease` `--ui-dur` `--ui-radius`。作用域类是 `ui`，由使用方加在外层。
+库的形状是：`vendor/ui/src/core/` 放不依赖框架的逻辑，`vendor/ui/src/vue/` 放无样式的 Vue 行为，组件在 `vendor/ui/src/components/`。组件只读这二十一个变量：`--ui-bg` `--ui-fg` `--ui-muted` `--ui-faint` `--ui-line` `--ui-wash` `--ui-accent` `--ui-danger` `--ui-caution` `--ui-caution-text` `--ui-info` `--ui-success` `--ui-font-display` `--ui-font-text` `--ui-font-meta` `--ui-ease` `--ui-dur` `--ui-radius` `--ui-radius-sm` `--ui-radius-md` `--ui-radius-lg`。作用域类是 `ui`，由使用方加在外层。`pnpm check:tokens` 会挡住契约外的变量。
 
 ### 推送到上游
 
@@ -166,6 +166,54 @@ git subtree pull --prefix=vendor/ui https://github.com/0froq/ui.git main --squas
 ### 细则
 
 维护者把具体写法写在这里。这一节还没有细则时，以同一目录里已有组件为准。
+
+#### 尺寸跟着字号走
+
+内距、间隙、角标这类跟着内容伸缩的尺寸用 `em`，并且落在 `0.25em` 网格上。像素只留给材质属性：描边宽度、圆角、按下位移。
+
+理由是 `px` 和 `rem` 都不跟组件自己的字号走。同一个按钮放进 14px 正文和 32px 标题里，`4px 10px` 从 0.29em 缩成 0.125em，看着就挤。
+
+行高在组件内写死，不要靠外层容器给。否则同一个组件在不同上下文里高度不同。
+
+#### 描边语言
+
+实线细描边表示可点的框。虚线只表示两件事：占位（`EmptyState` 的拖放区）和可编辑文字（`Pick`、`Toggle` 的虚线下划线）。不要拿虚线当普通按钮的静止态，它在通用约定里是拖放区和新增占位的意思。
+
+一个例外：行内可交互文字（`Toggle`、`Pick` 里的 quiet 动作）hover 时可以由虚线转实线。那里没有框可加粗、也没有底色可加深，线型是唯一够强的信号。只限行内无框的场景，带框控件一律不行。
+
+颜色阶梯：静止 `--ui-line`，hover `--ui-muted`，focus `--ui-fg`，展开或选中用 `--ui-fg` 或该组件的 tone 色。hover 不要直接跳到 `--ui-fg`，一步跨到底会显得刺眼。
+
+悬停与选中的淡底色一律用 `--ui-wash`（就是 6% 的 `--ui-fg`）。更轻的地方用 4%，选中行用 9%，这两个还没收进 token。词表（`Pick`）的悬停用 4%，因为一行几个词挨得近，6% 会压过文字。不要把 `--ui-faint` 当悬停底，它是实心小面（`ProseKbd` 之类），铺在按钮下面会重。
+
+#### 圆角
+
+只用 `--ui-radius` 三档（`sm` 1px、`md` 2px、`lg` 10px），不写字面值。圆形例外，用 `50%`。
+
+角落是超椭圆，由 `tokens.css` 对 `.ui` 与 `.ui *` 统一声明 `corner-shape: squircle`。组件里不要再单独声明这个属性。Safari 还没支持，会退回 `border-radius` 的圆弧，这个回退可以接受。
+
+#### flavor 而不是 boolean
+
+结构差异用字符串 `flavor`（例如 `frameless`），不用 boolean。boolean 只能表达两档，第三档就要再加一个 prop。
+
+每个 flavor 的样式都必须从同一批 token 生成，不新增颜色或字号字面值。风味要能换，一致性不能丢。
+
+#### 调用方怎么覆盖外观
+
+不做 `styleOverwrite` 这类 prop。库里所有真组件都是单根，Vue 会自动把 `class` 和 `style` 合到根元素上。
+
+组件样式一律不用 `!important`，让内联 `style` 直接赢。类名覆盖需要调用方自己提特异性，因为 scoped 编译后是 `.ui-button[data-v-x]`，特异性 0,2,0，普通类名 0,1,0 盖不过。这一点写进组件的 `.md`，不要靠再加一层 prop 解决。
+
+#### 动作框的状态
+
+idle、hover、focus-visible、active、pending、success、error、disabled 八态齐全。动效必须能一句话说清它传达什么，说不出就删。`prefers-reduced-motion: reduce` 下所有动画关掉。
+
+#### 对比度
+
+小字（11px 到 12px）只能用 `--ui-fg`，或实测过 4.5:1 的颜色。`--ui-muted`、`--ui-danger`、`--ui-success`、`--ui-info` 在浅色下都已压到 4.5:1 以上，可以直接当小字用。深色模式全部在 5.8 以上。
+
+`--ui-accent` 与 `--ui-caution` 是图形色。焦点描边、填充、下划线、滚动条、状态点用它，浅色下分别是 3.57:1 和 1.73:1，只够 UI 组件的 3:1 门槛。它们当文字只在 ≥24px 或 ≥18.66px 粗体时允许，小字一律换 `--ui-fg` 或 `--ui-danger`。不要为了过 AA 把黄色压深，它会变成橄榄色。
+
+黄色真需要当小字时用 `--ui-caution-text`（浅色 `#8f7a00`，3.79:1，低于 4.5，维护者有意保留它的黄）。它是唯一一个为文字单开的颜色 token，不要照这个先例给其他色再开一份。
 
 ## 已经嵌过
 
