@@ -76,7 +76,10 @@ function close() {
             class="ui-overlay-close"
             :aria-label="closeLabel"
           >
-            <span aria-hidden="true">×</span>
+            <span
+              class="ui-overlay-cross"
+              aria-hidden="true"
+            />
           </PopoverClose>
           <slot :close="close" />
         </PopoverContent>
@@ -111,6 +114,31 @@ function close() {
   color: var(--ui-fg);
 }
 
+.ui-overlay-cross {
+  position: relative;
+  display: block;
+  width: 7px;
+  height: 7px;
+}
+
+.ui-overlay-cross::before,
+.ui-overlay-cross::after {
+  position: absolute;
+  top: 50%;
+  inset-inline: 0;
+  height: 1px;
+  background: currentColor;
+  content: '';
+}
+
+.ui-overlay-cross::before {
+  transform: rotate(45deg);
+}
+
+.ui-overlay-cross::after {
+  transform: rotate(-45deg);
+}
+
 .ui-overlay-close:focus-visible {
   outline: 1px solid var(--ui-accent);
   outline-offset: 4px;
@@ -133,6 +161,7 @@ function close() {
   box-shadow: 0 0 0 1px var(--ui-line);
   color: var(--ui-fg);
   font-family: var(--ui-font-text);
+  font-size: 14px;
   line-height: 1.5;
 }
 

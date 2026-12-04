@@ -3,7 +3,7 @@ import { DialogTrigger } from 'reka-ui'
 import { computed, ref, useSlots, watch } from 'vue'
 import { prefersReducedMotion } from '../../core'
 import Dialog from './Dialog.vue'
-import DialogFrame from './_internal/DialogFrame.vue'
+import DialogFrame from './DialogFrame.vue'
 
 defineOptions({ inheritAttrs: false })
 const props = withDefaults(

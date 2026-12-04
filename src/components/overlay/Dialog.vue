@@ -2,7 +2,7 @@
 import { DialogContent, DialogOverlay, DialogPortal, DialogRoot, DialogTrigger } from 'reka-ui'
 import { useSlots, useTemplateRef } from 'vue'
 import { useFocusReturn, usePortalTarget } from '../../vue'
-import DialogFrame from './_internal/DialogFrame.vue'
+import DialogFrame from './DialogFrame.vue'
 
 defineOptions({ inheritAttrs: false })
 const props = withDefaults(
@@ -116,7 +116,7 @@ function scrollOutside() {
               :title="title"
               :description="description"
               :close-label="closeLabel"
-              :dismissible="dismissible"
+              :render-close="dismissible"
             >
               <slot :close="close" />
               <template

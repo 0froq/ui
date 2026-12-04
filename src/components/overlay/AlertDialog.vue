@@ -139,6 +139,7 @@ function confirm(event: MouseEvent) {
   background: var(--ui-bg);
   color: var(--ui-fg);
   font-family: var(--ui-font-text);
+  font-size: 14px;
   line-height: 1.5;
   box-shadow: none;
 }

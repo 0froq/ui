@@ -9,7 +9,8 @@ import {
 import { useTemplateRef } from 'vue'
 import { usePortalTarget } from '../../vue'
 import Button from '../button/Button.vue'
-import MenuItems from './_internal/MenuItems.vue'
+import FloatingWindow from './FloatingWindow.vue'
+import MenuItems from './MenuItems.vue'
 
 defineOptions({ inheritAttrs: false })
 withDefaults(
@@ -60,27 +61,32 @@ const target = usePortalTarget(scope)
       >
         <DropdownMenuContent
           v-bind="$attrs"
-          class="ui ui-menu-content"
+          as-child
           :aria-label="label"
           :side="side"
           :align="align"
           :side-offset="sideOffset"
           :collision-padding="12"
         >
-          <MenuItems
-            :items="items"
-            :portal-to="portalTo ?? target"
-            @select="(item, event) => emit('select', item, event)"
+          <FloatingWindow
+            kind="list"
+            class="ui-menu-content"
           >
-            <template #item="{ item }">
-              <slot
-                name="item"
-                :item="item"
-              >
-                {{ item.label }}
-              </slot>
-            </template>
-          </MenuItems>
+            <MenuItems
+              :items="items"
+              :portal-to="portalTo ?? target"
+              @select="(item, event) => emit('select', item, event)"
+            >
+              <template #item="{ item }">
+                <slot
+                  name="item"
+                  :item="item"
+                >
+                  {{ item.label }}
+                </slot>
+              </template>
+            </MenuItems>
+          </FloatingWindow>
         </DropdownMenuContent>
       </DropdownMenuPortal>
     </DropdownMenuRoot>
@@ -93,26 +99,11 @@ const target = usePortalTarget(scope)
 }
 </style>
 
-<!-- The menu surface teleports past the component scope, so its chrome is global. -->
+<!-- The window teleports past the component scope, so anything that stacks above it is global. -->
 <style>
-.ui-menu-content {
-  box-sizing: border-box;
-  z-index: 1001;
-  min-width: min(9.5rem, calc(100vw - 24px));
-  max-width: calc(100vw - 24px);
-  max-height: calc(100dvh - 24px);
-  padding: 4px 0;
-  overflow-y: auto;
-  border: 0;
-  border-radius: 0;
-  background: var(--ui-bg);
-  box-shadow: 0 0 0 1px var(--ui-line);
-  color: var(--ui-fg);
-  font: 12px/1.4 var(--ui-font-meta);
-  outline: none;
-}
-
-.ui-menu-sub-content {
+/* A submenu opens above the window that spawned it. The window class is in the
+   selector so this outranks the window's own z-index, whatever order the files load in. */
+.ui-window.ui-menu-sub-content {
   z-index: 1002;
 }
 </style>

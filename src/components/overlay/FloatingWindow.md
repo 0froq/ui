@@ -1,0 +1,47 @@
+---
+title: FloatingWindow
+designStatus: ai-draft
+internal: true
+usedBy:
+  - Menu
+  - ContextMenu
+  - Select
+  - Combobox
+description: The window every layer opens from its control.
+props:
+  - name: kind
+    type: "'list' | 'panel'"
+    required: true
+    description: '`list` is the control-tier list: radius 0, meta type, its own scrolling viewport. `panel` is every other floating surface: control radius, body type.'
+slots:
+  - name: default
+    description: The window's contents, usually a list viewport or a panel body.
+---
+
+FloatingWindow is the surface a layer opens from its control. It owns the hairline ring, the background, the layer order, and the type. It owns nothing about placement: the popper that renders it supplies position, side, and open state as attributes.
+
+## Usage
+
+Pass it as the child of a popper content set to `as-child`, so the popper element itself becomes the window. Add a class for size and padding, which the window leaves to its consumer.
+
+```vue
+<script setup lang="ts">
+import { FloatingWindow } from '@froq/ui'
+</script>
+
+<template>
+  <div class="ui">
+    <FloatingWindow kind="panel">
+      A surface for content that belongs to the control that opened it.
+    </FloatingWindow>
+  </div>
+</template>
+```
+
+## Presentation
+
+`list` is the control-tier list. Radius 0, a 1px `--ui-line` ring and no shadow, a 4px block padding, `12px/1.4` `--ui-font-meta`, a minimum width of 9.5rem, and its own scrolling viewport capped to the viewport height. Menu, ContextMenu, Select, and Combobox draw their lists with it.
+
+`panel` is every other floating surface. It keeps `--ui-radius` and `14px/1.5` `--ui-font-text`, and leaves padding, width, and scrolling to the component. Tooltip, HoverCard, Popover, and the DatePicker panel are meant to wear it.
+
+Both tiers read only the twelve tokens. The window carries the `ui` class itself, because a portaled window has to bring its own token scope.

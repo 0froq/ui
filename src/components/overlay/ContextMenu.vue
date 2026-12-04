@@ -3,8 +3,9 @@ import type { MenuItem } from '../../vue'
 import { ContextMenuContent, ContextMenuPortal, ContextMenuRoot, ContextMenuTrigger } from 'reka-ui'
 import { ref, useTemplateRef } from 'vue'
 import { usePortalTarget } from '../../vue'
-import ContextMenuState from './_internal/ContextMenuState.vue'
-import MenuItems from './_internal/MenuItems.vue'
+import ContextMenuState from './ContextMenuState.vue'
+import FloatingWindow from './FloatingWindow.vue'
+import MenuItems from './MenuItems.vue'
 
 defineOptions({ inheritAttrs: false })
 const props = withDefaults(
@@ -91,25 +92,30 @@ function keyboard(event: KeyboardEvent) {
         >
           <ContextMenuContent
             v-bind="$attrs"
-            class="ui ui-menu-content"
+            as-child
             :aria-label="label"
             :collision-padding="12"
           >
-            <MenuItems
-              kind="context"
-              :items="items"
-              :portal-to="portalTo ?? target"
-              @select="(item, event) => emit('select', item, event)"
+            <FloatingWindow
+              kind="list"
+              class="ui-menu-content"
             >
-              <template #item="{ item }">
-                <slot
-                  name="item"
-                  :item="item"
-                >
-                  {{ item.label }}
-                </slot>
-              </template>
-            </MenuItems>
+              <MenuItems
+                kind="context"
+                :items="items"
+                :portal-to="portalTo ?? target"
+                @select="(item, event) => emit('select', item, event)"
+              >
+                <template #item="{ item }">
+                  <slot
+                    name="item"
+                    :item="item"
+                  >
+                    {{ item.label }}
+                  </slot>
+                </template>
+              </MenuItems>
+            </FloatingWindow>
           </ContextMenuContent>
         </ContextMenuPortal>
       </ContextMenuState>
