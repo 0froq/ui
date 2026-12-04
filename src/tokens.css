@@ -3,14 +3,16 @@
   color-scheme: light dark;
   --ui-bg: light-dark(#f4f2ec, #111113);
   --ui-fg: light-dark(#1a1917, #f2f0ea);
-  --ui-muted: light-dark(#85837c, #918f88);
+  --ui-muted: light-dark(#6f6d66, #918f88);
   --ui-faint: light-dark(#cfccc3, #32312d);
   --ui-line: light-dark(rgb(26 25 23 / 12%), rgb(242 240 234 / 10%));
+  --ui-wash: color-mix(in srgb, var(--ui-fg) 6%, transparent);
   --ui-accent: light-dark(#e8431f, #ff6242);
-  --ui-danger: light-dark(#cb4d50, #f28885);
+  --ui-danger: light-dark(#b8403f, #f28885);
   --ui-caution: light-dark(#dbb800, #dbb800);
-  --ui-info: light-dark(#009392, #26c2c1);
-  --ui-success: light-dark(#38964d, #73c07f);
+  --ui-caution-text: light-dark(#8f7a00, #dbb800);
+  --ui-info: light-dark(#007a79, #26c2c1);
+  --ui-success: light-dark(#2a7a3c, #73c07f);
   --ui-font-display:
     'Instrument Serif', 'Iowan Old Style', georgia, 'Songti SC', 'Noto Serif SC',
     'Source Han Serif SC', serif;
@@ -35,6 +37,14 @@
 .ui[data-theme='dark'],
 [data-theme='dark'] .ui {
   color-scheme: dark;
+}
+
+/* Corners are superellipses, not circular arcs. Chrome and Firefox shape them, Safari
+   ignores the property and keeps the arc that border-radius already draws. At 1px to 10px
+   the two are near identical, so the missing fallback costs nothing. */
+.ui,
+.ui * {
+  corner-shape: squircle;
 }
 
 /* A thin accent line for every scroller inside the scope. Firefox gets scrollbar-width and
