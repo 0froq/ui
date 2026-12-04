@@ -6,17 +6,14 @@ const props = withDefaults(
     type?: 'button' | 'submit' | 'reset'
     /** Action to run on click. Resolve shows success, reject shows error. */
     action?: () => unknown | Promise<unknown>
-    /** Milliseconds the result state stays before returning to idle. */
-    resetAfter?: number
-    /** Draw the dashed frame. Bare icons read as clickable on their own. */
-    frame?: boolean
+    /** `framed` draws the hairline box, `bare` lets the icon carry the affordance alone. */
+    flavor?: 'framed' | 'bare'
     /** Accessible name, required since the content is only an icon. */
     label: string
   }>(),
   {
     type: 'button',
-    resetAfter: 900,
-    frame: true,
+    flavor: 'framed',
   },
 )
 const emit = defineEmits<{ click: [event: MouseEvent] }>()
@@ -31,10 +28,7 @@ defineSlots<{
   iconError?: () => unknown
 }>()
 
-const { status, run } = useAction(
-  () => props.action,
-  () => props.resetAfter,
-)
+const { status, run } = useAction(() => props.action)
 
 function activate(event: MouseEvent): void {
   emit('click', event)
@@ -47,7 +41,7 @@ function activate(event: MouseEvent): void {
     :type="type"
     class="ui-icon-button"
     :class="{
-      'is-bare': !frame,
+      'is-bare': flavor === 'bare',
       'is-pending': status === 'pending',
       'is-success': status === 'success',
       'is-error': status === 'error',
@@ -84,17 +78,21 @@ function activate(event: MouseEvent): void {
 .ui-icon-button {
   position: relative;
   display: inline-grid;
+  --ui-icon-button-glyph-size: 1.25em;
   box-sizing: border-box;
-  width: 36px;
-  height: 36px;
+  width: 2.5em;
+  height: 2.5em;
   place-items: center;
   padding: 0;
   overflow: hidden;
-  border: 1px dashed currentColor;
+  border: 1px solid var(--ui-line);
+  border-radius: var(--ui-radius);
   background: none;
   color: var(--ui-muted);
   cursor: pointer;
-  transition: color var(--ui-dur) var(--ui-ease);
+  transition:
+    color var(--ui-dur) var(--ui-ease),
+    border-color var(--ui-dur) var(--ui-ease);
 }
 
 /* Bare: no frame, the icon itself carries the affordance. */
@@ -102,15 +100,20 @@ function activate(event: MouseEvent): void {
   border-color: transparent;
 }
 
-.ui-icon-button:hover:not(:disabled):not(.is-success):not(.is-error):not(.is-pending),
+.ui-icon-button:hover:not(:disabled):not(.is-success):not(.is-error):not(.is-pending) {
+  border-color: var(--ui-muted);
+  color: var(--ui-fg);
+}
+
 .ui-icon-button:focus-visible {
-  border-style: solid;
+  border-color: var(--ui-fg);
   color: var(--ui-fg);
 }
 
 .ui-icon-button.is-bare:hover:not(:disabled):not(.is-success):not(.is-error):not(.is-pending),
 .ui-icon-button.is-bare:focus-visible {
   border-color: transparent;
+  background: var(--ui-wash);
 }
 
 /* A bare button never shows a frame, in any state. */
@@ -156,8 +159,8 @@ function activate(event: MouseEvent): void {
 }
 
 .ui-icon-button-layer > :deep(svg) {
-  width: 20px;
-  height: 20px;
+  width: var(--ui-icon-button-glyph-size);
+  height: var(--ui-icon-button-glyph-size);
 }
 
 /* Hover swaps to the hover icon when provided; pending holds it so the icon does not
@@ -201,7 +204,6 @@ function activate(event: MouseEvent): void {
 
 /* Pending: the frame stays solid and the color breathes. */
 .ui-icon-button.is-pending {
-  border-style: solid;
   cursor: wait;
   animation: ui-icon-button-pulse 1s var(--ui-ease) infinite alternate;
 }
@@ -217,13 +219,11 @@ function activate(event: MouseEvent): void {
 }
 
 .ui-icon-button.is-success {
-  border-style: solid;
   border-color: var(--ui-success);
   color: var(--ui-success);
 }
 
 .ui-icon-button.is-error {
-  border-style: solid;
   border-color: var(--ui-danger);
   color: var(--ui-danger);
   animation: ui-icon-button-shake 0.3s ease;

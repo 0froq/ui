@@ -5,6 +5,7 @@ import AddBold from '@iconify-vue/solar/add-bold'
 import TrashBinMinimalisticLinear from '@iconify-vue/solar/trash-bin-minimalistic-linear'
 import { ref } from 'vue'
 import WordSwap from '../toggle/WordSwap.vue'
+import Popover from '../overlay/Popover.vue'
 import Button from './Button.vue'
 
 const saved = ref(false)
@@ -93,6 +94,20 @@ async function fail(): Promise<void> {
             :off-label="'—'"
             :on-label="last"
         /></span>
+      </div>
+    </div>
+    <div class="demo-row">
+      <div class="demo-sentence">
+        <Popover
+          label="Layer"
+          close-label="Close layer"
+        >
+          <p>A button that opens a layer wears a corner mark.</p>
+        </Popover>
+      </div>
+      <div class="demo-value">
+        <code>data-state</code>
+        <span>corner mark turns up while the layer is open</span>
       </div>
     </div>
   </div>

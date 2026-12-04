@@ -11,10 +11,10 @@ props:
     type: "'button' | 'submit' | 'reset'"
     default: button
     description: Native button type.
-  - name: frame
-    type: boolean
-    default: 'true'
-    description: Draw the dashed frame. Bare icons read as clickable on their own.
+  - name: flavor
+    type: "'framed' | 'bare'"
+    default: framed
+    description: `framed` draws the hairline box, `bare` lets the icon carry the affordance alone.
   - name: disabled
     type: boolean
     default: 'false'
@@ -31,7 +31,9 @@ slots:
     description: Icon for the on state, usually the filled variant. Falls back to `icon`.
 ---
 
-ToggleIconButton is the icon-only counterpart of `ToggleButton`: a held state, not a one-shot action. `label` is required for the accessible name. `frame` controls the dashed border — an icon that reads as clickable on its own can set it off for a bare glyph. Pressed, a framed button fills with a faint accent surface; a bare button just tints the glyph accent.
+ToggleIconButton is the icon-only counterpart of `ToggleButton`: a held state, not a one-shot action. `label` is required for the accessible name. `flavor` picks the surface: `framed` wears the same hairline box as `Button`, `bare` drops it for an icon that reads as clickable on its own. Pressed, the glyph takes the `tone` colour; a framed button also fills with a 10% wash of it, a bare one only shows the glyph.
+
+Sizing is em all the way down: the box is `2.5em` and the glyph is `1.25em`, so a `font-size` on the button scales both together. To move only the glyph, set `--ui-toggle-icon-button-glyph-size`.
 
 Pass the same glyph in different weights — an outline `icon` and a filled `iconOn` — so the state reads as the icon filling in rather than a layout jump. For a text version use `ToggleButton`; for a one-shot icon action use `IconButton`.
 

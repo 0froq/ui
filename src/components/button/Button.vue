@@ -6,20 +6,14 @@ const props = withDefaults(
     type?: 'button' | 'submit' | 'reset'
     /** Action to run on click. Resolve flashes success, reject flashes failure. */
     action?: () => unknown | Promise<unknown>
-    /** Milliseconds the result flash stays before returning to idle. */
-    resetAfter?: number
   }>(),
   {
     type: 'button',
-    resetAfter: 900,
   },
 )
 const emit = defineEmits<{ click: [event: MouseEvent] }>()
 
-const { status, run } = useAction(
-  () => props.action,
-  () => props.resetAfter,
-)
+const { status, run } = useAction(() => props.action)
 
 function activate(event: MouseEvent): void {
   emit('click', event)
@@ -49,19 +43,29 @@ function activate(event: MouseEvent): void {
   display: inline-flex;
   gap: 0.5em;
   align-items: center;
-  padding: 2px 8px;
+  /* Padding and the corner mark are em, so a button set in display type keeps its
+     proportions instead of shrinking into its own frame. Both sit on the 0.25em grid. */
+  padding: 0.25em 0.75em;
   overflow: hidden;
-  border: 1px dashed currentColor;
+  border: 1px solid var(--ui-line);
+  border-radius: var(--ui-radius);
   background: none;
   color: var(--ui-muted);
   cursor: pointer;
   font-family: var(--ui-font-text);
-  transition: color var(--ui-dur) var(--ui-ease);
+  line-height: 1.4;
+  transition:
+    color var(--ui-dur) var(--ui-ease),
+    border-color var(--ui-dur) var(--ui-ease);
 }
 
-.ui-button:hover:not(:disabled):not(.is-success):not(.is-error):not(.is-pending),
+.ui-button:hover:not(:disabled):not(.is-success):not(.is-error):not(.is-pending) {
+  border-color: var(--ui-muted);
+  color: var(--ui-fg);
+}
+
 .ui-button:focus-visible {
-  border-style: solid;
+  border-color: var(--ui-fg);
   color: var(--ui-fg);
 }
 
@@ -69,7 +73,6 @@ function activate(event: MouseEvent): void {
 .ui-button.is-success:hover:not(:disabled),
 .ui-button.is-error:hover:not(:disabled),
 .ui-button.is-pending:hover:not(:disabled) {
-  border-style: solid;
   filter: brightness(1.15);
 }
 
@@ -81,14 +84,13 @@ function activate(event: MouseEvent): void {
    a layer lives behind it, and while that layer is open the frame stays solid
    and the chevron turns up (reka writes data-state on the trigger). */
 .ui-button[data-state='open'] {
-  border-style: solid;
   color: var(--ui-fg);
 }
 
 .ui-button[data-state]::before {
   display: inline-block;
-  width: 4px;
-  height: 4px;
+  width: 0.25em;
+  height: 0.25em;
   border-right: 1px solid currentColor;
   border-bottom: 1px solid currentColor;
   margin-inline-start: 2px;
@@ -111,7 +113,6 @@ function activate(event: MouseEvent): void {
 
 /* Pending: the frame stays solid and the color breathes between muted and fg. */
 .ui-button.is-pending {
-  border-style: solid;
   cursor: wait;
   animation: ui-button-pulse 1s var(--ui-ease) infinite alternate;
 }
@@ -128,7 +129,6 @@ function activate(event: MouseEvent): void {
 
 /* Success: a slanted fill sweeps in from the left, stays filled, then fades back. */
 .ui-button.is-success {
-  border-style: solid;
   border-color: var(--ui-success);
   color: var(--ui-success);
 }
@@ -170,7 +170,6 @@ function activate(event: MouseEvent): void {
 
 /* Failure: the rule and the text flash danger, with a small horizontal shake. */
 .ui-button.is-error {
-  border-style: solid;
   border-color: var(--ui-danger);
   color: var(--ui-danger);
   animation: ui-button-shake 0.3s ease;

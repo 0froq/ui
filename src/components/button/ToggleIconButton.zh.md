@@ -11,10 +11,10 @@ props:
     type: "'button' | 'submit' | 'reset'"
     default: button
     description: 原生按钮类型。
-  - name: frame
-    type: boolean
-    default: 'true'
-    description: 画虚线边框。图标本身能自明可点时可关掉。
+  - name: flavor
+    type: "'framed' | 'bare'"
+    default: framed
+    description: `framed` 画细线框，`bare` 不要框，让图标自己承担可点的意思。
   - name: disabled
     type: boolean
     default: 'false'
@@ -31,7 +31,9 @@ slots:
     description: 开态图标，通常是实心版本。缺省回退到 `icon`。
 ---
 
-ToggleIconButton 是 `ToggleButton` 的纯图标版：保持的状态，不是一次性动作。`label` 必填作为无障碍名称。`frame` 控制虚线边框——图标本身能自明可点时可以关掉。按下时带框按钮填充一层淡 accent 色；裸按钮只把图标调成 accent。
+ToggleIconButton 是 `ToggleButton` 的纯图标版：保持的状态，不是一次性动作。`label` 必填作为无障碍名称。`flavor` 决定表面：`framed` 穿和 `Button` 一样的细线框，`bare` 去掉框，交给图标自己表达可点。按下时图标换成 tone 色；带框按钮另外填一层 10% 的 tone 淡底，裸按钮只有图标变色。
+
+尺寸全部用 em：框是 `2.5em`，图标是 `1.25em`，所以在按钮上设 `font-size` 会让两者一起缩放。只想单独改图标就设 `--ui-toggle-icon-button-glyph-size`。
 
 给同一个图形传不同形态——`icon` 用 outline、`iconOn` 用实心——状态变化就会表现为图标"填满"而不是布局跳动。文字版用 `ToggleButton`；一次性图标动作用 `IconButton`。
 

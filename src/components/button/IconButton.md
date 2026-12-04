@@ -14,14 +14,10 @@ props:
   - name: action
     type: '() => unknown | Promise<unknown>'
     description: Action to run on click. Resolve shows success, reject shows error.
-  - name: resetAfter
-    type: number
-    default: '900'
-    description: Milliseconds the result state stays before returning to idle.
-  - name: frame
-    type: boolean
-    default: 'true'
-    description: Draw the dashed frame. Bare icons read as clickable on their own.
+  - name: flavor
+    type: "'framed' | 'bare'"
+    default: framed
+    description: `framed` draws the hairline box, `bare` lets the icon carry the affordance alone.
 events:
   - name: click
     description: Fired on activation.
@@ -36,7 +32,9 @@ slots:
     description: Shown after the action fails. Falls back to `icon`.
 ---
 
-IconButton is a single action like `Button`, but its content is only an icon and its `label` is required for the accessible name. `frame` controls the dashed border — an icon that reads as clickable on its own can set it off for a bare glyph. Give `action` a function to get the same result feedback as `Button`: pending breathes, success settles on the success color, failure shakes on danger.
+IconButton is a single action like `Button`, but its content is only an icon and its `label` is required for the accessible name. `flavor` picks the surface: `framed` wears the same hairline box as `Button`, `bare` drops it for an icon that reads as clickable on its own. Give `action` a function to get the same result feedback as `Button`: pending breathes, success settles on the success color, failure shakes on danger.
+
+Sizing is em all the way down: the box is `2.5em` and the glyph is `1.25em`, so a `font-size` on the button scales both together. To move only the glyph, set `--ui-icon-button-glyph-size`.
 
 The icon is a stack of slots. The resting `icon` shows by default; `iconHover`, `iconActive`, and `iconError` swap in on hover, while working or succeeded, and on failure — each falling back to `icon` when not provided. Pass the same glyph in different weights (for example a linear `icon` and a bold `iconActive`) so a state change reads as the icon filling in rather than a layout jump.
 

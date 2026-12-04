@@ -92,7 +92,7 @@ async function fail(): Promise<void> {
       <div class="demo-sentence">
         <IconButton
           label="Mute"
-          :frame="false"
+          flavor="bare"
           :action="save"
         >
           <template #icon>
@@ -101,7 +101,7 @@ async function fail(): Promise<void> {
         </IconButton>
         <IconButton
           label="Star"
-          :frame="false"
+          flavor="bare"
           :action="fail"
         >
           <template #icon>
@@ -110,7 +110,7 @@ async function fail(): Promise<void> {
         </IconButton>
       </div>
       <div class="demo-value">
-        <code>frame=false</code>
+        <code>flavor="bare"</code>
         <span>bare glyphs</span>
       </div>
     </div>

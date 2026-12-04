@@ -39,6 +39,11 @@ const toneVar = computed(() => {
   }
   return map[props.tone] ?? map.neutral
 })
+
+/** Caution cannot carry text on a light ground at its vivid value, so it splits. */
+const toneTextVar = computed(() =>
+  props.tone === 'caution' ? 'var(--ui-caution-text)' : toneVar.value,
+)
 defineSlots<{
   /**
    * Custom label sequence. Nest `WordSwap` cells anywhere to roll their own
@@ -89,7 +94,7 @@ function toggle(): void {
     :type="type"
     class="ui-toggle-button"
     :class="{ 'is-on': pressed }"
-    :style="{ '--toggle-button-tone': toneVar }"
+    :style="{ '--toggle-button-tone': toneVar, '--toggle-button-tone-text': toneTextVar }"
     :disabled="disabled"
     :aria-pressed="pressed"
     :aria-label="label || (auto ? `${offText} / ${onText}` : undefined)"
@@ -120,26 +125,43 @@ function toggle(): void {
   initial-value: #000;
 }
 
+@property --toggle-button-tone-text {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #000;
+}
+
 .ui-toggle-button {
   display: inline-flex;
   align-items: center;
-  padding: 2px 8px;
+  padding: 0.25em 0.75em;
   overflow: hidden;
-  border: 1px dashed currentColor;
+  border: 1px solid var(--ui-line);
+  border-radius: var(--ui-radius);
   background: none;
   color: var(--ui-muted);
   cursor: pointer;
   font-family: var(--ui-font-text);
+  line-height: 1.4;
   transition:
     color var(--ui-dur) var(--ui-ease),
     border-color var(--ui-dur) var(--ui-ease),
     background-color var(--ui-dur) var(--ui-ease);
 }
 
-.ui-toggle-button:hover:not(:disabled),
-.ui-toggle-button:focus-visible {
-  border-style: solid;
+.ui-toggle-button:hover:not(:disabled):not(.is-on) {
+  border-color: var(--ui-muted);
   color: var(--ui-fg);
+}
+
+.ui-toggle-button:focus-visible {
+  border-color: var(--ui-fg);
+  color: var(--ui-fg);
+}
+
+/* Pressed has no frame change left to give, so hovering deepens the wash instead. */
+.ui-toggle-button.is-on:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--toggle-button-tone) 18%, transparent);
 }
 
 .ui-toggle-button:active:not(:disabled) {
@@ -156,11 +178,11 @@ function toggle(): void {
   opacity: 0.5;
 }
 
-/* On: a faint surface in the tone, the frame stays. */
+/* On: the label and the frame both take the tone, plus a wash of it behind them. */
 .ui-toggle-button.is-on {
-  border-style: solid;
+  border-color: var(--toggle-button-tone-text);
   background: color-mix(in srgb, var(--toggle-button-tone) 10%, transparent);
-  color: var(--ui-fg);
+  color: var(--toggle-button-tone-text);
 }
 
 @media (prefers-reduced-motion: reduce) {

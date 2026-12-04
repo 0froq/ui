@@ -14,14 +14,10 @@ props:
   - name: action
     type: '() => unknown | Promise<unknown>'
     description: 点击执行的动作。成功显示成功态，失败显示失败态。
-  - name: resetAfter
-    type: number
-    default: '900'
-    description: 结果状态恢复空闲前的毫秒数。
-  - name: frame
-    type: boolean
-    default: 'true'
-    description: 画虚线边框。图标本身能自明可点时可关掉。
+  - name: flavor
+    type: "'framed' | 'bare'"
+    default: framed
+    description: `framed` 画细线框，`bare` 不要框，让图标自己承担可点的意思。
 events:
   - name: click
     description: 激活时触发。
@@ -36,7 +32,9 @@ slots:
     description: 失败后显示。缺省回退到 `icon`。
 ---
 
-IconButton 和 `Button` 一样表示一个动作，但内容只有图标、`label` 必填作为无障碍名称。`frame` 控制虚线边框——图标本身就能自明可点时可以关掉让它裸着。给 `action` 一个函数能得到和 `Button` 相同的结果反馈：pending 时呼吸，成功后落为成功色，失败时按 danger 色抖动。
+IconButton 和 `Button` 一样表示一个动作，但内容只有图标、`label` 必填作为无障碍名称。`flavor` 决定表面：`framed` 穿和 `Button` 一样的细线框，`bare` 去掉框，交给图标自己表达可点。给 `action` 一个函数能得到和 `Button` 相同的结果反馈：pending 时呼吸，成功后落为成功色，失败时按 danger 色抖动。
+
+尺寸全部用 em：框是 `2.5em`，图标是 `1.25em`，所以在按钮上设 `font-size` 会让两者一起缩放。只想单独改图标就设 `--ui-icon-button-glyph-size`。
 
 图标是一组插槽堆叠。默认显示 `icon`；`iconHover`、`iconActive`、`iconError` 分别在悬停、工作或成功、失败时切入，缺省时都回退到 `icon`。传同一个图形的不同形态（比如 `icon` 用 linear、`iconActive` 用 bold），状态变化就会表现为图标"填满"而不是布局跳动。
 

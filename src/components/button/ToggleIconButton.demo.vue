@@ -12,6 +12,9 @@ import ToggleIconButton from './ToggleIconButton.vue'
 const star = ref(false)
 const bell = ref(true)
 const lock = ref(false)
+
+const TONES = ['neutral', 'accent', 'danger', 'caution', 'info', 'success'] as const
+const tones = ref(TONES.map(() => true))
 </script>
 
 <template>
@@ -67,8 +70,30 @@ const lock = ref(false)
     <div class="demo-row">
       <div class="demo-sentence">
         <ToggleIconButton
+          v-for="(tone, index) in TONES"
+          :key="tone"
+          v-model="tones[index]"
+          :label="tone"
+          :tone="tone"
+        >
+          <template #icon>
+            <StarOutline />
+          </template>
+          <template #iconOn>
+            <StarBold />
+          </template>
+        </ToggleIconButton>
+      </div>
+      <div class="demo-value">
+        <code>tone</code>
+        <span>pressed · one wash per tone</span>
+      </div>
+    </div>
+    <div class="demo-row">
+      <div class="demo-sentence">
+        <ToggleIconButton
           v-model="lock"
-          :frame="false"
+          flavor="bare"
           label="Lock"
         >
           <template #icon>
@@ -80,7 +105,7 @@ const lock = ref(false)
         </ToggleIconButton>
       </div>
       <div class="demo-value">
-        <code>frame=false</code>
+        <code>flavor="bare"</code>
         <span
           >bare, unlocked → locked · lock=<WordSwap
             :on="lock"

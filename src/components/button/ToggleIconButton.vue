@@ -4,8 +4,8 @@ import { computed } from 'vue'
 const props = withDefaults(
   defineProps<{
     type?: 'button' | 'submit' | 'reset'
-    /** Draw the dashed frame. Bare icons read as clickable on their own. */
-    frame?: boolean
+    /** `framed` draws the hairline box, `bare` lets the icon carry the affordance alone. */
+    flavor?: 'framed' | 'bare'
     /** Pressed-state color. `neutral` stays monochrome; the rest tint the surface or the glyph. */
     tone?: 'neutral' | 'accent' | 'danger' | 'caution' | 'info' | 'success'
     disabled?: boolean
@@ -14,7 +14,7 @@ const props = withDefaults(
   }>(),
   {
     type: 'button',
-    frame: true,
+    flavor: 'framed',
     tone: 'neutral',
     disabled: false,
   },
@@ -34,6 +34,15 @@ const toneVar = computed(() => {
 })
 
 const neutral = computed(() => props.tone === 'neutral')
+
+/**
+ * The glyph needs a readable value, the surface can stay vivid. Only caution splits: its
+ * `--ui-caution` is a yellow that cannot carry small text on a light ground.
+ */
+const toneTextVar = computed(() =>
+  props.tone === 'caution' ? 'var(--ui-caution-text)' : toneVar.value,
+)
+
 defineSlots<{
   /** Icon for the off state, usually the outline or linear variant. */
   icon: () => unknown
@@ -46,8 +55,8 @@ defineSlots<{
   <button
     :type="type"
     class="ui-toggle-icon-button"
-    :class="{ 'is-bare': !frame, 'is-on': pressed, 'is-tinted': pressed && !neutral }"
-    :style="{ '--toggle-icon-tone': toneVar }"
+    :class="{ 'is-bare': flavor === 'bare', 'is-on': pressed, 'is-tinted': pressed && !neutral }"
+    :style="{ '--toggle-icon-tone': toneVar, '--toggle-icon-tone-text': toneTextVar }"
     :disabled="disabled"
     :aria-pressed="pressed"
     :aria-label="label"
@@ -74,17 +83,25 @@ defineSlots<{
   initial-value: #000;
 }
 
+@property --toggle-icon-tone-text {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #000;
+}
+
 .ui-toggle-icon-button {
   position: relative;
   display: inline-flex;
+  --ui-toggle-icon-button-glyph-size: 1.25em;
   align-items: center;
   justify-content: center;
   box-sizing: border-box;
-  width: 36px;
-  height: 36px;
+  width: 2.5em;
+  height: 2.5em;
   padding: 0;
   overflow: hidden;
-  border: 1px dashed currentColor;
+  border: 1px solid var(--ui-line);
+  border-radius: var(--ui-radius);
   background: none;
   color: var(--ui-muted);
   cursor: pointer;
@@ -98,15 +115,25 @@ defineSlots<{
   border-color: transparent;
 }
 
-.ui-toggle-icon-button:hover:not(:disabled),
-.ui-toggle-icon-button:focus-visible {
-  border-style: solid;
+.ui-toggle-icon-button:hover:not(:disabled):not(.is-on) {
+  border-color: var(--ui-muted);
   color: var(--ui-fg);
+}
+
+.ui-toggle-icon-button:focus-visible {
+  border-color: var(--ui-fg);
+  color: var(--ui-fg);
+}
+
+/* Pressed has no frame change left to give, so hovering deepens the wash instead. */
+.ui-toggle-icon-button.is-on:not(.is-bare):hover:not(:disabled) {
+  background: color-mix(in srgb, var(--toggle-icon-tone) 18%, transparent);
 }
 
 .ui-toggle-icon-button.is-bare:hover:not(:disabled),
 .ui-toggle-icon-button.is-bare:focus-visible {
   border-color: transparent;
+  background: var(--ui-wash);
 }
 
 .ui-toggle-icon-button:active:not(:disabled) {
@@ -120,7 +147,7 @@ defineSlots<{
 
 /* On: a faint accent surface, the frame stays. A bare button just tints the glyph. */
 .ui-toggle-icon-button.is-on {
-  border-style: solid;
+  border-color: var(--toggle-icon-tone-text);
   background: color-mix(in srgb, var(--toggle-icon-tone) 10%, transparent);
   color: var(--ui-fg);
 }
@@ -130,8 +157,8 @@ defineSlots<{
   background: none;
 }
 
-.ui-toggle-icon-button.is-bare.is-on.is-tinted {
-  color: var(--toggle-icon-tone);
+.ui-toggle-icon-button.is-on.is-tinted {
+  color: var(--toggle-icon-tone-text);
 }
 
 /* The two glyphs share one cell; pressed fades the off icon out and the on icon in. */
@@ -141,6 +168,11 @@ defineSlots<{
   align-items: center;
   justify-content: center;
   line-height: 1;
+}
+
+.ui-toggle-icon-button-glyph :deep(svg) {
+  width: var(--ui-toggle-icon-button-glyph-size);
+  height: var(--ui-toggle-icon-button-glyph-size);
 }
 
 .ui-toggle-icon-button-layer {

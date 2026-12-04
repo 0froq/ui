@@ -13,6 +13,9 @@ const mute = ref(false)
 const seq = ref(false)
 const autoSeq = ref(false)
 const icons = ref(false)
+
+const TONES = ['neutral', 'accent', 'danger', 'caution', 'info', 'success'] as const
+const tones = ref(TONES.map(() => true))
 </script>
 
 <template>
@@ -156,6 +159,21 @@ const icons = ref(false)
             off-label="false"
             on-label="true"
         /></span>
+      </div>
+    </div>
+    <div class="demo-row">
+      <div class="demo-sentence">
+        <ToggleButton
+          v-for="(tone, index) in TONES"
+          :key="tone"
+          v-model="tones[index]"
+          :tone="tone"
+          >{{ tone }}</ToggleButton
+        >
+      </div>
+      <div class="demo-value">
+        <code>tone</code>
+        <span>pressed · one wash per tone</span>
       </div>
     </div>
   </div>
