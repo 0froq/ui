@@ -7,6 +7,12 @@ export default defineConfig({
     include: ['docs/app/**/*.vue', 'docs/app/**/*.ts'],
     calls: [{ callee: ['t', '$t'] }],
     // Keys the site reads through app.config.ts and the component catalog, not through t('…').
-    keysInUse: ['nav.*', 'docs.groups.*', 'docs.prev', 'components.sections.*'],
+    keysInUse: [
+      'nav.*',
+      'docs.groups.*',
+      'docs.prev',
+      'components.sections.*',
+      'components.conceptNames.*',
+    ],
   },
 })
