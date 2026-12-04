@@ -14,6 +14,7 @@ import {
 } from 'reka-ui'
 import { computed, useId, useTemplateRef } from 'vue'
 import { useControlAttrs, usePortalTarget } from '../../vue'
+import FloatingWindow from '../overlay/FloatingWindow.vue'
 
 defineOptions({ inheritAttrs: false })
 const props = withDefaults(
@@ -131,13 +132,19 @@ function clear() {
           :disabled="disabled || (!selectedValues.length && !search)"
           @click="clear"
         >
-          <span aria-hidden="true">×</span>
+          <span
+            class="ui-combobox-clear"
+            aria-hidden="true"
+          />
         </button>
         <ComboboxTrigger
           class="ui-combobox-button"
           :aria-label="toggleLabel"
         >
-          <span aria-hidden="true">⌄</span>
+          <span
+            class="ui-combobox-chevron"
+            aria-hidden="true"
+          />
         </ComboboxTrigger>
       </ComboboxAnchor>
       <div
@@ -156,40 +163,45 @@ function clear() {
         :disabled="!portalTo && !target"
       >
         <ComboboxContent
-          class="ui-combobox-content"
+          as-child
           position="popper"
           align="start"
           :side-offset="6"
           :collision-padding="12"
         >
-          <ComboboxViewport>
-            <ComboboxEmpty class="ui-combobox-empty">
-              <slot name="empty">
-                {{ emptyLabel }}
-              </slot>
-            </ComboboxEmpty>
-            <ComboboxItem
-              v-for="option in options"
-              :key="option.value"
-              class="ui-combobox-item"
-              :value="option.value"
-              :text-value="option.label"
-              :disabled="option.disabled"
-            >
-              <span>
-                <slot
-                  name="option"
-                  :option="option"
-                  :selected="selectedValues.includes(option.value)"
-                  >{{ option.label }}</slot
-                >
-              </span>
-              <ComboboxItemIndicator
-                class="ui-combobox-indicator"
-                aria-hidden="true"
-              />
-            </ComboboxItem>
-          </ComboboxViewport>
+          <FloatingWindow
+            kind="list"
+            class="ui-combobox-content"
+          >
+            <ComboboxViewport>
+              <ComboboxEmpty class="ui-combobox-empty">
+                <slot name="empty">
+                  {{ emptyLabel }}
+                </slot>
+              </ComboboxEmpty>
+              <ComboboxItem
+                v-for="option in options"
+                :key="option.value"
+                class="ui-combobox-item"
+                :value="option.value"
+                :text-value="option.label"
+                :disabled="option.disabled"
+              >
+                <span>
+                  <slot
+                    name="option"
+                    :option="option"
+                    :selected="selectedValues.includes(option.value)"
+                    >{{ option.label }}</slot
+                  >
+                </span>
+                <ComboboxItemIndicator
+                  class="ui-combobox-indicator"
+                  aria-hidden="true"
+                />
+              </ComboboxItem>
+            </ComboboxViewport>
+          </FloatingWindow>
         </ComboboxContent>
       </ComboboxPortal>
     </ComboboxRoot>
@@ -212,7 +224,7 @@ function clear() {
 }
 
 .ui-combobox-anchor:focus-within {
-  outline: 2px solid var(--ui-accent);
+  outline: 1px solid var(--ui-accent);
   outline-offset: 2px;
 }
 
@@ -227,6 +239,7 @@ function clear() {
   color: var(--ui-fg);
   font: inherit;
   font-family: var(--ui-font-text);
+  font-size: 14px;
 }
 
 .ui-combobox-input::placeholder,
@@ -249,8 +262,62 @@ function clear() {
 }
 
 .ui-combobox-button:focus-visible {
-  outline: 2px solid var(--ui-accent);
+  outline: 1px solid var(--ui-accent);
   outline-offset: -2px;
+}
+
+/* The trigger carries the mark Button puts on an overlay trigger; the clear button
+   crosses two hairlines. Both are drawn, not typed, so they hold the surface's weight. */
+.ui-combobox-chevron {
+  width: 5px;
+  height: 5px;
+  border-inline-end: 1px solid currentColor;
+  border-block-end: 1px solid currentColor;
+  opacity: 0.6;
+  transform: rotate(45deg);
+  transition: transform var(--ui-dur) var(--ui-ease);
+}
+
+.ui-combobox-button[data-state='open'] .ui-combobox-chevron {
+  transform: rotate(225deg);
+}
+
+.ui-combobox-clear {
+  position: relative;
+  width: 7px;
+  height: 7px;
+}
+
+.ui-combobox-clear::before,
+.ui-combobox-clear::after {
+  position: absolute;
+  top: 50%;
+  inset-inline: 0;
+  height: 1px;
+  background: currentColor;
+  content: '';
+}
+
+.ui-combobox-clear::before {
+  transform: rotate(45deg);
+}
+
+.ui-combobox-clear::after {
+  transform: rotate(-45deg);
+}
+
+/* A searchable field keeps 16px on touch, where the platform zooms the viewport below it. */
+@media (hover: none) {
+  .ui-combobox-input {
+    font-size: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-combobox-item,
+  .ui-combobox-chevron {
+    transition: none;
+  }
 }
 
 .ui-combobox-button:disabled,
@@ -259,12 +326,7 @@ function clear() {
   cursor: not-allowed;
 }
 
-/*Panel size overrides the shared surface; row chrome matches Select/Menu.*/
-.ui-combobox-content {
-  width: min(20rem, calc(100vw - 24px));
-  max-height: min(20rem, calc(100dvh - 24px));
-}
-
+/*Row chrome matches Select/Menu.*/
 .ui-combobox-empty {
   padding: 12px;
 }
@@ -304,7 +366,7 @@ function clear() {
 }
 
 .ui-combobox-item[data-highlighted] {
-  background: color-mix(in srgb, var(--ui-fg) 6%, transparent);
+  background: var(--ui-wash);
   color: var(--ui-fg);
 }
 
@@ -344,22 +406,12 @@ function clear() {
 }
 </style>
 
-<!-- The dropdown surface teleports past the component scope, so its chrome is global. -->
+<!-- The window teleports past the component scope, so its size override is global. -->
 <style>
-.ui-combobox-content {
-  box-sizing: border-box;
-  z-index: 1001;
-  min-width: min(9.5rem, calc(100vw - 24px));
-  max-width: calc(100vw - 24px);
-  max-height: calc(100dvh - 24px);
-  padding: 4px 0;
-  overflow-y: auto;
-  border: 0;
-  border-radius: 0;
-  background: var(--ui-bg);
-  box-shadow: 0 0 0 1px var(--ui-line);
-  color: var(--ui-fg);
-  font: 12px/1.4 var(--ui-font-meta);
-  outline: none;
+/* The searchable list is wider than a menu and stops shorter than the viewport. The
+   window class is in the selector so this outranks the window's own limits. */
+.ui-window.is-list.ui-combobox-content {
+  width: min(20rem, calc(100vw - 24px));
+  max-height: min(20rem, calc(100dvh - 24px));
 }
 </style>

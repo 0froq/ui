@@ -554,7 +554,7 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', onOutside))
 }
 
 .is-open .ui-scroll-select-option.is-current {
-  background-color: color-mix(in srgb, var(--ui-fg) 6%, transparent);
+  background-color: var(--ui-wash);
 }
 
 .ui-scroll-select-option[aria-disabled='true'] {

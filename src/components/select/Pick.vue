@@ -231,10 +231,12 @@ watch(
    padding keeps that wash and the capsule inside the clip box. */
 .ui-pick-item {
   position: relative;
-  padding: 1px 5px;
+  /* em so the word list keeps its proportions wherever it is set; the matching
+     negative margin keeps the text edges on the same line as the rest of the flow. */
+  padding: 0.1em 0.35em;
   border: 0;
-  border-radius: var(--ui-radius-sm, 3px);
-  margin: -1px -5px;
+  border-radius: var(--ui-radius-sm);
+  margin: -0.1em -0.35em;
   background: none;
   color: var(--ui-muted);
   cursor: pointer;
@@ -291,6 +293,15 @@ watch(
   font-size: 11px;
   font-variant-numeric: tabular-nums;
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-pick-list,
+  .ui-pick-list > *,
+  .ui-pick-item,
+  .ui-pick-item::before {
+    transition: none;
+  }
+}
 </style>
 
 /*#extra controls are caller-owned: they carry .ui-pick-quiet to pick up the quiet-action skin, and
@@ -329,5 +340,11 @@ action frame's dash, collapsed into a rule, so the control sits inside a flow of
 .ui-pick-quiet:focus-visible {
   outline: 1px solid var(--ui-accent);
   outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-pick-quiet {
+    transition: none;
+  }
 }
 </style>

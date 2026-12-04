@@ -46,6 +46,8 @@ slots:
     description: Extra controls placed in the list flow (All, Invert). Give them the `ui-pick-quiet` class for the quiet-action skin; they are measured like options so the row cap and reveal motion cover them.
 ---
 
+For one value out of a short, fixed set use `SegmentedControl`: a radio group drawn as framed buttons. `Pick` is the word list, several values at once, wrapped, with a leading mark instead of a frame.
+
 ## Behavior
 
 Pick is for choosing many values out of many — filters, tag sets, visible

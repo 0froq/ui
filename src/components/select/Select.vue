@@ -2,7 +2,6 @@
 import type { ChoiceOption } from '../../vue'
 import {
   SelectContent,
-  SelectIcon,
   SelectItem,
   SelectItemIndicator,
   SelectItemText,
@@ -14,6 +13,7 @@ import {
 } from 'reka-ui'
 import { useId, useTemplateRef } from 'vue'
 import { useControlAttrs } from '../../vue'
+import FloatingWindow from '../overlay/FloatingWindow.vue'
 
 defineOptions({ inheritAttrs: false })
 
@@ -30,7 +30,7 @@ withDefaults(
     name?: string
     align?: 'start' | 'center' | 'end'
   }>(),
-  { native: true, align: 'start' },
+  { native: false, align: 'start' },
 )
 defineSlots<{ option?: (scope: { option: ChoiceOption }) => unknown }>()
 
@@ -48,7 +48,6 @@ function preventRepeatedSelection(event: MouseEvent): void {
   <div
     v-bind="wrapperAttrs()"
     class="ui-field"
-    :class="{ 'ui-select-custom': !native }"
     :style="accent ? { '--ui-accent': accent } : undefined"
   >
     <label
@@ -57,15 +56,15 @@ function preventRepeatedSelection(event: MouseEvent): void {
       class="ui-field-label"
       >{{ label }}</label
     >
-    <span
-      v-if="native"
-      class="ui-select-control"
-    >
+    <!-- One surface for both presentations: the select and the custom trigger wear
+         the same class, so `native` changes behavior only, never the look. -->
+    <span class="ui-select-control">
       <select
+        v-if="native"
         v-bind="controlAttrs()"
         :id="String(controlAttrs().id ?? id)"
         v-model="model"
-        class="ui-field-control ui-select"
+        class="ui-select-input"
         :class="{ 'is-framed': framed }"
         :aria-label="hideLabel ? label : undefined"
         :disabled="disabled"
@@ -81,138 +80,189 @@ function preventRepeatedSelection(event: MouseEvent): void {
           {{ option.label }}
         </option>
       </select>
-      <svg
-        class="ui-select-chevron"
-        viewBox="0 0 12 8"
-        aria-hidden="true"
-        focusable="false"
+      <SelectRoot
+        v-else
+        v-model="model"
+        :disabled="disabled"
+        :required="required"
+        :name="name"
       >
-        <path d="m1 1 5 5 5-5" />
-      </svg>
-    </span>
-    <SelectRoot
-      v-else
-      v-model="model"
-      :disabled="disabled"
-      :required="required"
-      :name="name"
-    >
-      <div
-        ref="portal"
-        class="ui-select-portal"
-      />
-      <SelectTrigger
-        v-bind="controlAttrs()"
-        :id="String(controlAttrs().id ?? id)"
-        class="ui-select-trigger"
-        :class="{ 'is-framed': framed }"
-        :aria-label="label"
-        @mousedown.capture="preventRepeatedSelection"
-        @selectstart.prevent
-        @dblclick.prevent.stop
-      >
-        <SelectValue>{{ options.find(option => option.value === model)?.label }}</SelectValue>
-        <SelectIcon as-child>
-          <svg
-            viewBox="0 0 12 8"
-            aria-hidden="true"
-            focusable="false"
-          >
-            <path d="m1 1 5 5 5-5" />
-          </svg>
-        </SelectIcon>
-      </SelectTrigger>
-      <SelectPortal
-        :to="portal ?? undefined"
-        :disabled="!portal"
-      >
-        <SelectContent
-          class="ui-select-content"
-          position="popper"
-          :align="align"
-          :side-offset="4"
-          :collision-padding="12"
-          :body-lock="false"
+        <div
+          ref="portal"
+          class="ui-select-portal"
+        />
+        <SelectTrigger
+          v-bind="controlAttrs()"
+          :id="String(controlAttrs().id ?? id)"
+          class="ui-select-input"
+          :class="{ 'is-framed': framed }"
+          :aria-label="label"
           @mousedown.capture="preventRepeatedSelection"
           @selectstart.prevent
           @dblclick.prevent.stop
         >
-          <SelectViewport>
-            <SelectItem
-              v-for="option in options"
-              :key="option.value"
-              :value="option.value"
-              :disabled="option.disabled"
-              :text-value="option.label"
-              class="ui-select-item"
-            >
-              <SelectItemText>
-                <slot
-                  name="option"
-                  :option="option"
+          <SelectValue class="ui-select-value">
+            {{ options.find(option => option.value === model)?.label }}
+          </SelectValue>
+        </SelectTrigger>
+        <SelectPortal
+          :to="portal ?? undefined"
+          :disabled="!portal"
+        >
+          <SelectContent
+            as-child
+            position="popper"
+            :align="align"
+            :side-offset="4"
+            :collision-padding="12"
+            :body-lock="false"
+            @mousedown.capture="preventRepeatedSelection"
+            @selectstart.prevent
+            @dblclick.prevent.stop
+          >
+            <FloatingWindow kind="list">
+              <SelectViewport>
+                <SelectItem
+                  v-for="option in options"
+                  :key="option.value"
+                  :value="option.value"
+                  :disabled="option.disabled"
+                  :text-value="option.label"
+                  class="ui-select-item"
                 >
-                  {{ option.label }}
-                </slot>
-              </SelectItemText>
-              <SelectItemIndicator
-                class="ui-select-indicator"
-                aria-hidden="true"
-              />
-            </SelectItem>
-          </SelectViewport>
-        </SelectContent>
-      </SelectPortal>
-    </SelectRoot>
+                  <SelectItemText>
+                    <slot
+                      name="option"
+                      :option="option"
+                    >
+                      {{ option.label }}
+                    </slot>
+                  </SelectItemText>
+                  <SelectItemIndicator
+                    class="ui-select-indicator"
+                    aria-hidden="true"
+                  />
+                </SelectItem>
+              </SelectViewport>
+            </FloatingWindow>
+          </SelectContent>
+        </SelectPortal>
+      </SelectRoot>
+      <span
+        class="ui-select-chevron"
+        aria-hidden="true"
+      />
+    </span>
   </div>
 </template>
 
 <style scoped>
-.ui-field-control[aria-invalid='true'] {
-  color: var(--ui-accent);
-  border-bottom-color: var(--ui-accent);
-}
-
-/*List chrome and rows share the floating-list language in overlay/surface.css.*/
 .ui-select-control {
   position: relative;
   display: block;
   min-width: 0;
 }
 
-.ui-select {
+/* Both presentations paint one surface in the quiet-control type scale (14px, the
+   size Pick's words use): the hairline value line, or a framed field on the 2px
+   control radius Combobox wears. The trailing padding holds the shared chevron. */
+.ui-select-input {
+  box-sizing: border-box;
+  width: 100%;
   min-width: 0;
-  padding-right: 34px;
-}
-
-.ui-select.is-framed {
-  padding: 6px 34px 6px 8px;
-  border: 1px solid var(--ui-line);
+  padding-block: 6px;
+  padding-inline: 0 28px;
+  border: 0;
+  border-bottom: 1px solid var(--ui-line);
+  border-radius: 0;
+  appearance: none;
+  background: none;
+  color: var(--ui-fg);
   font: inherit;
+  font-family: var(--ui-font-text);
+  font-size: 14px;
+  line-height: 1.5;
+  text-align: start;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  user-select: none;
+  cursor: pointer;
+  transition: border-color var(--ui-dur) var(--ui-ease);
 }
 
-.ui-select.is-framed:focus {
+.ui-select-input.is-framed {
+  padding-block: 8px;
+  padding-inline: 12px 28px;
+  border: 1px solid var(--ui-line);
+  border-radius: var(--ui-radius);
+}
+
+/* Idle hairline, then the 45% ink the quiet underline uses under the gaze, then the
+   accent on focus or while the list is open. `:where` keeps hover below focus, so a
+   pointer resting on a focused control never pulls the accent off the rule. */
+.ui-select-input:where(:hover:not(:disabled)) {
+  border-color: color-mix(in srgb, var(--ui-fg) 45%, transparent);
+}
+
+.ui-select-input:focus-visible,
+.ui-select-input[data-state='open'] {
+  border-bottom-color: var(--ui-accent);
+  outline: none;
+}
+
+.ui-select-input.is-framed:focus-visible,
+.ui-select-input.is-framed[data-state='open'] {
   border-color: var(--ui-accent);
 }
 
-.ui-select-chevron {
-  position: absolute;
-  right: 12px;
-  top: 50%;
-  width: 10px;
-  height: 7px;
-  transform: translateY(-50%);
-  fill: none;
-  stroke: var(--ui-muted);
-  stroke-width: 1.25;
-  pointer-events: none;
+.ui-select-input:disabled {
+  color: var(--ui-muted);
+  cursor: not-allowed;
 }
 
-.ui-select-custom {
-  position: relative;
-  font-family: var(--ui-font-meta);
-  line-height: 1.3;
-  -webkit-user-select: none;
-  user-select: none;
+.ui-select-input[aria-invalid='true'] {
+  color: var(--ui-accent);
+  border-bottom-color: var(--ui-accent);
+}
+
+.ui-select-input.is-framed[aria-invalid='true'] {
+  border-color: var(--ui-accent);
+}
+
+/* The value sits in its own span, so it takes the trigger's line box and clips long labels. */
+.ui-select-value {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* The mark the action frame puts on an overlay trigger: a small corner turned into
+   a chevron in currentColor, flipping up while the list is open. It ignores the
+   pointer, so the native select keeps every click. */
+.ui-select-chevron {
+  position: absolute;
+  inset-inline-end: 12px;
+  top: 50%;
+  width: 5px;
+  height: 5px;
+  border-inline-end: 1px solid currentColor;
+  border-block-end: 1px solid currentColor;
+  color: var(--ui-muted);
+  opacity: 0.6;
+  transform: translateY(-50%) rotate(45deg);
+  pointer-events: none;
+  transition:
+    color var(--ui-dur) var(--ui-ease),
+    transform var(--ui-dur) var(--ui-ease);
+}
+
+.ui-select-control:has(.ui-select-input:hover:not(:disabled)) .ui-select-chevron,
+.ui-select-control:has(.ui-select-input:focus-visible) .ui-select-chevron {
+  color: var(--ui-fg);
+}
+
+.ui-select-control:has(.ui-select-input[data-state='open']) .ui-select-chevron {
+  transform: translateY(-50%) rotate(225deg);
 }
 
 .ui-select-portal {
@@ -221,49 +271,6 @@ function preventRepeatedSelection(event: MouseEvent): void {
   inset-inline-start: 0;
   width: 0;
   height: 0;
-}
-
-.ui-select-trigger {
-  display: inline-flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  min-height: 28px;
-  /*padding: 4px 8px;*/
-  border: 0;
-  background: transparent;
-  color: var(--ui-fg);
-  font: inherit;
-  white-space: nowrap;
-  cursor: pointer;
-  transition: color var(--ui-dur) var(--ui-ease);
-}
-
-.ui-select-trigger.is-framed {
-  border: 1px solid var(--ui-line);
-}
-
-.ui-select-trigger:hover,
-.ui-select-trigger[data-state='open'] {
-  color: var(--ui-accent);
-}
-
-.ui-select-trigger:focus-visible {
-  outline: 1px solid var(--ui-accent);
-  outline-offset: 2px;
-}
-
-.ui-select-trigger:disabled {
-  opacity: 0.5;
-  cursor: default;
-}
-
-.ui-select-trigger :deep(svg) {
-  width: 10px;
-  height: 7px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.25;
 }
 
 /*Rows keep the floating-list language: muted -> fg under the gaze, a faint wash,
@@ -287,7 +294,7 @@ function preventRepeatedSelection(event: MouseEvent): void {
 }
 
 .ui-select-item[data-highlighted] {
-  background: color-mix(in srgb, var(--ui-fg) 6%, transparent);
+  background: var(--ui-wash);
   color: var(--ui-fg);
 }
 
@@ -312,16 +319,25 @@ function preventRepeatedSelection(event: MouseEvent): void {
   pointer-events: none;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .ui-select-input,
+  .ui-select-chevron,
+  .ui-select-item {
+    transition: none;
+  }
+}
+
+/* A select keeps 16px on touch, where the platform zooms the viewport below it. */
+@media (hover: none) {
+  .ui-select-input {
+    font-size: 16px;
+  }
+}
+
 /* The checked marker is the accent capsule above; the reka indicator element
    stays mounted for a11y but carries no chrome. */
 .ui-select-indicator {
   display: none;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .ui-select-trigger {
-    transition: none;
-  }
 }
 
 .ui-field {
@@ -336,49 +352,5 @@ function preventRepeatedSelection(event: MouseEvent): void {
   font-size: 11px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-}
-
-.ui-field-control {
-  width: 100%;
-  padding: 4px 0;
-  border: 0;
-  border-bottom: 1px solid var(--ui-line);
-  border-radius: 0;
-  appearance: none;
-  background: none;
-  color: var(--ui-fg);
-  font: inherit;
-  font-family: var(--ui-font-text);
-  font-size: 16px;
-}
-
-.ui-field-control:focus {
-  border-bottom-color: var(--ui-accent);
-  outline: none;
-}
-
-.ui-field-control:disabled {
-  color: var(--ui-muted);
-  cursor: not-allowed;
-}
-</style>
-
-<!-- The dropdown surface teleports past the component scope, so its chrome is global. -->
-<style>
-.ui-select-content {
-  box-sizing: border-box;
-  z-index: 1001;
-  min-width: min(9.5rem, calc(100vw - 24px));
-  max-width: calc(100vw - 24px);
-  max-height: calc(100dvh - 24px);
-  padding: 2px 0;
-  overflow-y: auto;
-  border: 0;
-  border-radius: 0;
-  background: var(--ui-bg);
-  box-shadow: 0 0 0 1px var(--ui-line);
-  color: var(--ui-fg);
-  font: 12px/1.4 var(--ui-font-meta);
-  outline: none;
 }
 </style>

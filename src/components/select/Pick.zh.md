@@ -46,6 +46,8 @@ slots:
     description: 放在列表流内的附加控件（All、Invert）。加 `ui-pick-quiet` 类即可获得 quiet action 皮肤；它们与选项一样参与行数测量和展开动画。
 ---
 
+从一小撮固定选项里选一个时用 `SegmentedControl`：画成细线按钮的单选组。`Pick` 是词表，同时选多个，可换行，用前缘标记代替框。
+
 ## 行为
 
 Pick 用于从很多值里选多个：过滤器、标签集、可见列。token 是安静的文字；
