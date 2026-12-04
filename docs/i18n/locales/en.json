@@ -83,6 +83,24 @@
     },
     "lede": "A folder is a concept page. Each component in it has its own page.",
     "concepts": "{n} concepts",
+    "conceptNames": {
+      "button": "Button",
+      "checkbox": "Checkbox",
+      "code": "Code",
+      "date": "Date",
+      "devtools": "Devtools",
+      "disclosure": "Disclosure",
+      "display": "Display",
+      "feedback": "Feedback",
+      "field": "Field",
+      "navigation": "Navigation",
+      "overlay": "Overlay",
+      "paper": "Paper",
+      "prose": "Prose",
+      "radio": "Radio",
+      "select": "Select",
+      "toggle": "Toggle"
+    },
     "count": "{n} components",
     "noDemo": "No demo file yet.",
     "details": "Details",
@@ -97,7 +115,18 @@
     "default": "Default",
     "sections": {
       "form": "Form",
-      "prose": "Prose"
+      "select": "Select",
+      "date": "Date",
+      "overlay": "Overlay",
+      "navigation": "Navigation",
+      "display": "Display",
+      "feedback": "Feedback",
+      "utilities": "Utilities"
+    },
+    "internal": {
+      "badge": "Internal",
+      "separator": ", ",
+      "note": "You usually don't use this one directly. It is an internal implementation, used inside {components}."
     }
   }
 }

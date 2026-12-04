@@ -33,12 +33,18 @@ usePaperOgImage({
     :value="doc"
   >
     <template #kicker>
-      <NuxtLink :to="link(`/components/${concept.id}`)">{{ concept.id }}</NuxtLink>
+      <NuxtLink :to="link(`/components/${concept.id}`)">{{
+        componentConceptLabel(concept.id, t)
+      }}</NuxtLink>
     </template>
     <template #meta>
       <ComponentStatus
         :status="doc?.designStatus"
         explain
+      />
+      <ComponentInternal
+        v-if="doc?.internal"
+        :used-by="doc.usedBy"
       />
     </template>
     <template #lead>

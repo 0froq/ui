@@ -75,6 +75,9 @@ export default defineContentConfig({
       },
       schema: z.object({
         designStatus: z.enum(['ai-draft', 'reviewed', 'stable']).default('ai-draft'),
+        /** Plumbing that other components render. It gets a page, marked as not for direct use. */
+        internal: z.boolean().default(false),
+        usedBy: z.array(z.string()).default([]),
         model: field.omit({ name: true }).optional(),
         props: z.array(field).default([]),
         slots: z.array(field.omit({ type: true, required: true, default: true })).default([]),

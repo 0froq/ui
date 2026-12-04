@@ -83,6 +83,24 @@
     },
     "lede": "フォルダーは概念ページです。その中の各コンポーネントに個別のページがあります。",
     "concepts": "{n} 個の概念",
+    "conceptNames": {
+      "button": "ボタン",
+      "checkbox": "チェックボックス",
+      "code": "コード",
+      "date": "日付",
+      "devtools": "開発ツール",
+      "disclosure": "開閉",
+      "display": "表示",
+      "feedback": "フィードバック",
+      "field": "フィールド",
+      "navigation": "ナビゲーション",
+      "overlay": "オーバーレイ",
+      "paper": "ペーパー",
+      "prose": "本文",
+      "radio": "ラジオ",
+      "select": "セレクト",
+      "toggle": "トグル"
+    },
     "count": "{n} 個のコンポーネント",
     "noDemo": "デモファイルはまだありません。",
     "details": "詳細",
@@ -97,7 +115,18 @@
     "default": "デフォルト",
     "sections": {
       "form": "フォーム",
-      "prose": "本文"
+      "select": "セレクト",
+      "date": "日付",
+      "overlay": "オーバーレイ",
+      "navigation": "ナビゲーション",
+      "display": "表示",
+      "feedback": "フィードバック",
+      "utilities": "ユーティリティ"
+    },
+    "internal": {
+      "badge": "内部実装",
+      "separator": "、",
+      "note": "このコンポーネントを直接使うことは通常ありません。{components} の内部実装として使われています。"
     }
   }
 }

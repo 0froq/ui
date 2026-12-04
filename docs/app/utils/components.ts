@@ -30,10 +30,14 @@ export interface CatalogSection {
 }
 
 const SECTIONS = [
-  { id: 'foundation', concepts: ['display', 'code', 'paper', 'devtools'] },
-  { id: 'chrome', concepts: ['overlay', 'select'] },
-  { id: 'control', concepts: ['button', 'checkbox', 'field', 'radio', 'toggle', 'date'] },
-  { id: 'pattern', concepts: ['navigation', 'disclosure', 'feedback'] },
+  { id: 'form', concepts: ['button', 'checkbox', 'field', 'radio', 'toggle'] },
+  { id: 'select', concepts: ['select'] },
+  { id: 'date', concepts: ['date'] },
+  { id: 'overlay', concepts: ['overlay'] },
+  { id: 'navigation', concepts: ['navigation', 'disclosure'] },
+  { id: 'display', concepts: ['display', 'code', 'paper', 'prose'] },
+  { id: 'feedback', concepts: ['feedback'] },
+  { id: 'utilities', concepts: ['devtools'] },
 ] as const
 
 type SectionId = (typeof SECTIONS)[number]['id']
@@ -87,6 +91,13 @@ export function componentCatalog(): ConceptGroup[] {
 export function componentSectionLabel(id: string, translate: (key: string) => string): string {
   if (!id) return ''
   const key = `components.sections.${id}`
+  const label = translate(key)
+  return label === key ? id : label
+}
+
+/** A folder keeps its English id as the URL; only what a reader sees is translated. */
+export function componentConceptLabel(id: string, translate: (key: string) => string): string {
+  const key = `components.conceptNames.${id}`
   const label = translate(key)
   return label === key ? id : label
 }

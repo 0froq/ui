@@ -83,6 +83,24 @@
     },
     "lede": "一个目录是概念页。目录里的每个组件再有自己的一页。",
     "concepts": "共 {n} 个概念",
+    "conceptNames": {
+      "button": "按钮",
+      "checkbox": "复选框",
+      "code": "代码",
+      "date": "日期",
+      "devtools": "开发工具",
+      "disclosure": "展开收起",
+      "display": "展示",
+      "feedback": "反馈",
+      "field": "字段",
+      "navigation": "导航",
+      "overlay": "浮层",
+      "paper": "纸面",
+      "prose": "正文",
+      "radio": "单选",
+      "select": "选择",
+      "toggle": "开关"
+    },
     "count": "共 {n} 个组件",
     "noDemo": "还没有 demo 文件。",
     "details": "说明",
@@ -97,7 +115,18 @@
     "default": "默认",
     "sections": {
       "form": "表单",
-      "prose": "正文"
+      "select": "选择",
+      "date": "日期",
+      "overlay": "浮层",
+      "navigation": "导航",
+      "display": "展示",
+      "feedback": "反馈",
+      "utilities": "工具"
+    },
+    "internal": {
+      "badge": "内部实现",
+      "separator": "、",
+      "note": "你通常不会直接使用这个组件。它是内部实现，被用在 {components} 里。"
     }
   }
 }

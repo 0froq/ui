@@ -15,7 +15,7 @@ usePaperOgImage({
 <template>
   <DocPage
     v-if="concept"
-    :title="concept.id"
+    :title="componentConceptLabel(concept.id, t)"
   >
     <template #kicker>
       <NuxtLink :to="link('/components')">{{ t('components.title') }}</NuxtLink>
@@ -30,6 +30,7 @@ usePaperOgImage({
     >
       <template #meta>
         <ComponentStatus :status="docFor(concept.id, entry.name)?.designStatus" />
+        <ComponentInternal v-if="docFor(concept.id, entry.name)?.internal" />
       </template>
       <template #actions>
         <NuxtLink

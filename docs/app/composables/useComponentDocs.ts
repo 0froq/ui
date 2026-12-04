@@ -1,7 +1,10 @@
 import type { ReferenceCollectionItem } from '@nuxt/content'
 
 export type ReferenceDoc = ReferenceCollectionItem
-export type ReferenceSummary = Pick<ReferenceDoc, 'stem' | 'designStatus' | 'description'>
+export type ReferenceSummary = Pick<
+  ReferenceDoc,
+  'stem' | 'designStatus' | 'description' | 'internal'
+>
 
 function pick<T extends { stem: string }>(
   index: Map<string, T>,
@@ -20,7 +23,7 @@ function pick<T extends { stem: string }>(
 export async function useComponentSummaries() {
   const { locale } = useI18n()
   const { data } = await useAsyncData('component-summaries', () =>
-    queryCollection('reference').select('stem', 'designStatus', 'description').all(),
+    queryCollection('reference').select('stem', 'designStatus', 'description', 'internal').all(),
   )
   const index = computed(
     () => new Map<string, ReferenceSummary>((data.value ?? []).map(doc => [doc.stem, doc])),

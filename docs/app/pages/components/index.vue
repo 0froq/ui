@@ -13,6 +13,10 @@ const { docFor } = await useComponentSummaries()
 function sectionLabel(id: string): string {
   return componentSectionLabel(id, t)
 }
+
+function conceptLabel(id: string): string {
+  return componentConceptLabel(id, t)
+}
 </script>
 
 <template>
@@ -32,7 +36,7 @@ function sectionLabel(id: string): string {
       >
         <h3>
           <NuxtLink :to="link(`/components/${group.id}`)">
-            {{ group.id }}
+            {{ conceptLabel(group.id) }}
           </NuxtLink>
         </h3>
         <p
