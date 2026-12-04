@@ -1,0 +1,11 @@
+---
+title: ProseH1
+designStatus: ai-draft
+description: 用标题衬线字排的页面主标题。
+props: []
+slots:
+  - name: default
+    description: 标题文字。
+---
+
+`ProseH1` 用标题衬线字渲染长文的主标题，字重 400，字号随视口在 30px 到 40px 之间缩放。字距收紧到 -0.02em，行高 1.1，两行的标题仍然读成一个整块。它没有上边距，因为标题就是页面的开头。
