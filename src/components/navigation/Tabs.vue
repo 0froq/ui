@@ -118,6 +118,9 @@ watch(model, (next, previous) => {
   cursor: pointer;
   font: inherit;
   text-align: start;
+  transition:
+    color var(--ui-dur) var(--ui-ease),
+    border-color var(--ui-dur) var(--ui-ease);
 }
 
 .ui-tabs-trigger[aria-selected='true'] {
@@ -170,5 +173,11 @@ watch(model, (next, previous) => {
 
 .ui-tabs.is-vertical .ui-tabs-trigger[aria-selected='true'] {
   border-color: var(--ui-accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-tabs-trigger {
+    transition: none;
+  }
 }
 </style>

@@ -49,7 +49,7 @@ function linkProps(item: NavigationItem): NavigationLinkProps {
   align-items: baseline;
   gap: 8px 28px;
   font-family: var(--ui-font-text);
-  font-size: 0.875rem;
+  font-size: 14px;
 }
 
 :deep(.ui-navigation-link) {

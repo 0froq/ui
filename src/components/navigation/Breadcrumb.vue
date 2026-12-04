@@ -88,6 +88,7 @@ function linkProps(item: NavigationItem): BreadcrumbLinkProps {
 :deep(.ui-breadcrumb-link) {
   color: inherit;
   text-decoration: none;
+  transition: color var(--ui-dur) var(--ui-ease);
 }
 
 :deep(.ui-breadcrumb-link:hover),
@@ -103,5 +104,11 @@ function linkProps(item: NavigationItem): BreadcrumbLinkProps {
 :deep(.ui-breadcrumb-link:focus-visible) {
   outline: 1px solid var(--ui-accent);
   outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :deep(.ui-breadcrumb-link) {
+    transition: none;
+  }
 }
 </style>

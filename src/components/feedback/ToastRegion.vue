@@ -84,7 +84,7 @@ const target = usePortalTarget(scope)
 }
 
 .ui-toast-viewport:focus-visible {
-  outline: 2px solid var(--ui-accent);
+  outline: 1px solid var(--ui-accent);
   outline-offset: 2px;
 }
 </style>

@@ -48,16 +48,33 @@ defineExpose({ clear })
   color: var(--ui-muted);
   font-family: var(--ui-font-text);
   font-size: 14px;
+  transition: border-color var(--ui-dur) var(--ui-ease);
 }
 
+.ui-file-control:where(:hover:not(:disabled)) {
+  border-color: color-mix(in srgb, var(--ui-fg) 45%, transparent);
+}
+
+/* The picker button is an action, so it wears Button's dashed frame and answers the
+   pointer the same way. */
 .ui-file-control::file-selector-button {
   margin-inline-end: 12px;
-  padding: 4px 8px;
-  border: 1px solid var(--ui-line);
-  border-radius: var(--ui-radius);
-  color: var(--ui-fg);
+  padding: 2px 8px;
+  border: 1px dashed currentColor;
+  border-radius: 0;
+  background: none;
+  color: var(--ui-muted);
   font: inherit;
   cursor: pointer;
+  transition:
+    color var(--ui-dur) var(--ui-ease),
+    border-color var(--ui-dur) var(--ui-ease);
+}
+
+.ui-file-control:hover::file-selector-button,
+.ui-file-control:focus-visible::file-selector-button {
+  border-style: solid;
+  color: var(--ui-fg);
 }
 
 .ui-file-control:focus-visible {
@@ -83,5 +100,12 @@ defineExpose({ clear })
   font-size: 11px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-file-control,
+  .ui-file-control::file-selector-button {
+    transition: none;
+  }
 }
 </style>

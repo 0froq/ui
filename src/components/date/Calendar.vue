@@ -125,14 +125,20 @@ defineExpose({ focus })
         class="ui-calendar-nav"
         :aria-label="prevLabel"
       >
-        <span aria-hidden="true">‹</span>
+        <span
+          class="ui-calendar-mark is-prev"
+          aria-hidden="true"
+        />
       </CalendarPrev>
       <CalendarHeading class="ui-calendar-heading" />
       <CalendarNext
         class="ui-calendar-nav"
         :aria-label="nextLabel"
       >
-        <span aria-hidden="true">›</span>
+        <span
+          class="ui-calendar-mark is-next"
+          aria-hidden="true"
+        />
       </CalendarNext>
     </CalendarHeader>
     <CalendarGrid
@@ -204,6 +210,7 @@ defineExpose({ focus })
   width: min(100%, 20rem);
   color: var(--ui-fg);
   font-family: var(--ui-font-text);
+  font-size: 14px;
 }
 
 .ui-calendar-header {
@@ -216,7 +223,7 @@ defineExpose({ focus })
 
 .ui-calendar-heading {
   font-family: var(--ui-font-meta);
-  font-size: 0.875em;
+  font-size: 12px;
 }
 
 .ui-calendar-grid {
@@ -232,8 +239,11 @@ defineExpose({ focus })
 .ui-calendar-weekday {
   padding: 8px 0;
   color: var(--ui-muted);
-  font-size: 0.75em;
+  font-family: var(--ui-font-meta);
+  font-size: 11px;
   font-weight: inherit;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 .ui-calendar-day,
@@ -260,8 +270,29 @@ defineExpose({ focus })
   width: 36px;
 }
 
-.ui-calendar[dir='rtl'] .ui-calendar-nav :deep(span) {
-  transform: scaleX(-1);
+/* The corner chevron the rest of the library turns: left for prev, right for next, and
+   mirrored as a pair under RTL. */
+.ui-calendar-mark {
+  width: 5px;
+  height: 5px;
+  border-inline-end: 1px solid currentColor;
+  border-block-end: 1px solid currentColor;
+}
+
+.ui-calendar-mark.is-prev {
+  transform: rotate(135deg);
+}
+
+.ui-calendar-mark.is-next {
+  transform: rotate(-45deg);
+}
+
+.ui-calendar[dir='rtl'] .ui-calendar-mark.is-prev {
+  transform: rotate(-45deg);
+}
+
+.ui-calendar[dir='rtl'] .ui-calendar-mark.is-next {
+  transform: rotate(135deg);
 }
 
 .ui-calendar-day[data-outside-view] {
@@ -292,7 +323,7 @@ defineExpose({ focus })
 .ui-calendar:focus-visible,
 .ui-calendar-day:focus-visible,
 .ui-calendar-nav:focus-visible {
-  outline: 2px solid var(--ui-accent);
+  outline: 1px solid var(--ui-accent);
   outline-offset: 2px;
 }
 </style>

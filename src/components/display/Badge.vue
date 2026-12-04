@@ -20,7 +20,7 @@ defineSlots<{ default?: () => unknown }>()
   border-radius: var(--ui-radius);
   color: var(--ui-muted);
   font-family: var(--ui-font-meta);
-  font-size: 10px;
+  font-size: 11px;
   line-height: 1.5;
 }
 

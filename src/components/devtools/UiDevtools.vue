@@ -373,7 +373,7 @@ onBeforeUnmount(() => {
 
 .ui-devtools-item:hover,
 .ui-devtools-item:focus-visible {
-  background: color-mix(in srgb, var(--ui-fg) 6%, transparent);
+  background: var(--ui-wash);
   outline: none;
 }
 

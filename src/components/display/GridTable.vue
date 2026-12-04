@@ -99,7 +99,7 @@ function clear() {
   overscroll-behavior-x: contain;
   border-bottom: 1px solid var(--ui-line);
   color: var(--ui-fg);
-  font: 12px/1.6 var(--ui-font-meta);
+  font: 14px/1.6 var(--ui-font-text);
 }
 
 .ui-grid-table-header {
@@ -133,24 +133,24 @@ function clear() {
   min-height: 40px;
   padding-inline: 12px;
   border-top: 1px solid var(--ui-line);
-  font-size: 12px;
+  font-size: 11px;
 }
 
 .ui-grid-table-header :deep(.ui-choice-word.is-active),
 .ui-grid-table-cell.is-current {
-  background: color-mix(in oklab, var(--ui-fg) 7%, transparent);
+  background: var(--ui-wash);
 }
 
 .ui-grid-table-cell.is-hover {
-  background: color-mix(in oklab, var(--ui-fg) 5%, transparent);
+  background: color-mix(in srgb, var(--ui-fg) 4%, transparent);
 }
 
 .ui-grid-table-cell.is-current.is-hover {
-  background: color-mix(in oklab, var(--ui-fg) 10%, transparent);
+  background: color-mix(in srgb, var(--ui-fg) 9%, transparent);
 }
 
 .ui-grid-table-row-header.is-hover {
-  --ui-grid-table-pin: color-mix(in oklab, var(--ui-fg) 5%, var(--ui-bg));
+  --ui-grid-table-pin: color-mix(in srgb, var(--ui-fg) 4%, var(--ui-bg));
 }
 
 .ui-grid-table-corner,

@@ -109,7 +109,10 @@ function focusCalendar(event: Event) {
           :aria-invalid="invalid || undefined"
         >
           <span :id="`${id}-value`">{{ display || placeholder }}</span>
-          <span aria-hidden="true">⌄</span>
+          <span
+            class="ui-date-picker-chevron"
+            aria-hidden="true"
+          />
         </PopoverTrigger>
         <button
           type="button"
@@ -118,7 +121,10 @@ function focusCalendar(event: Event) {
           :disabled="disabled || readonly || !model"
           @click="clear"
         >
-          <span aria-hidden="true">×</span>
+          <span
+            class="ui-date-picker-cross"
+            aria-hidden="true"
+          />
         </button>
       </div>
       <PopoverPortal
@@ -126,7 +132,7 @@ function focusCalendar(event: Event) {
         :disabled="!portalTo && !target"
       >
         <PopoverContent
-          class="ui-date-picker-content"
+          class="ui ui-date-picker-content"
           :aria-label="label"
           :dir="dir"
           align="start"
@@ -184,7 +190,7 @@ function focusCalendar(event: Event) {
 .ui-date-picker-trigger:focus-visible,
 .ui-date-picker-clear:focus-visible,
 .ui-date-picker-close:focus-visible {
-  outline: 2px solid var(--ui-accent);
+  outline: 1px solid var(--ui-accent);
   outline-offset: 2px;
 }
 
@@ -215,19 +221,68 @@ function focusCalendar(event: Event) {
   color: var(--ui-fg);
   font: inherit;
   font-family: var(--ui-font-text);
+  font-size: 14px;
   text-align: start;
   cursor: pointer;
 }
 
+/* The trigger says a layer lives behind it with the same corner Button uses. */
+.ui-date-picker-chevron {
+  width: 5px;
+  height: 5px;
+  border-inline-end: 1px solid currentColor;
+  border-block-end: 1px solid currentColor;
+  opacity: 0.6;
+  transform: rotate(45deg);
+  transition: transform var(--ui-dur) var(--ui-ease);
+}
+
+.ui-date-picker-trigger[data-state='open'] .ui-date-picker-chevron {
+  transform: rotate(225deg);
+}
+
 .ui-date-picker-clear,
 .ui-date-picker-close {
+  display: grid;
   padding: 8px 12px;
+  place-items: center;
   border: 0;
   border-radius: var(--ui-radius);
   background: transparent;
   color: var(--ui-muted);
   font: inherit;
   cursor: pointer;
+  transition: color var(--ui-dur) var(--ui-ease);
+}
+
+.ui-date-picker-clear:hover:not(:disabled),
+.ui-date-picker-close:hover {
+  color: var(--ui-fg);
+}
+
+.ui-date-picker-cross {
+  position: relative;
+  display: block;
+  width: 7px;
+  height: 7px;
+}
+
+.ui-date-picker-cross::before,
+.ui-date-picker-cross::after {
+  position: absolute;
+  top: 50%;
+  inset-inline: 0;
+  height: 1px;
+  background: currentColor;
+  content: '';
+}
+
+.ui-date-picker-cross::before {
+  transform: rotate(45deg);
+}
+
+.ui-date-picker-cross::after {
+  transform: rotate(-45deg);
 }
 
 .ui-date-picker-trigger:disabled,
@@ -243,11 +298,13 @@ function focusCalendar(event: Event) {
   max-height: calc(100dvh - 24px);
   padding: 12px;
   overflow-y: auto;
-  border: 1px solid var(--ui-line);
+  border: 0;
   border-radius: var(--ui-radius);
   background: var(--ui-bg);
-  box-shadow: none;
+  box-shadow: 0 0 0 1px var(--ui-line);
   color: var(--ui-fg);
+  font-family: var(--ui-font-text);
+  font-size: 14px;
 }
 
 .ui-date-picker-content :deep(.ui-calendar) {
@@ -267,5 +324,13 @@ function focusCalendar(event: Event) {
   font-size: 11px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-date-picker-chevron,
+  .ui-date-picker-clear,
+  .ui-date-picker-close {
+    transition: none;
+  }
 }
 </style>

@@ -273,7 +273,7 @@ onBeforeUnmount(() => resizeObserver?.disconnect())
   gap: 36px;
   min-width: 0;
   font-family: var(--ui-font-text);
-  font-size: 0.875rem;
+  font-size: 14px;
   line-height: 1.4;
 }
 
@@ -338,7 +338,6 @@ onBeforeUnmount(() => resizeObserver?.disconnect())
 .ui-sidebar-peek-body :deep(.ui-sidebar-link) {
   padding-block: 5px;
   color: var(--ui-fg);
-  font-size: 0.8125rem;
 }
 
 .ui-sidebar-branch.is-foldable > :deep(.ui-sidebar-link) {
@@ -372,6 +371,7 @@ onBeforeUnmount(() => resizeObserver?.disconnect())
   height: 5px;
   border-inline-end: 1px solid currentColor;
   border-block-end: 1px solid currentColor;
+  opacity: 0.6;
   transform: rotate(-45deg);
 }
 
@@ -388,7 +388,7 @@ onBeforeUnmount(() => resizeObserver?.disconnect())
   margin: 0;
   color: var(--ui-fg);
   font-family: var(--ui-font-display);
-  font-size: 1.875rem;
+  font-size: 28px;
   font-weight: 400;
   line-height: 1;
   letter-spacing: -0.025em;
@@ -410,7 +410,6 @@ onBeforeUnmount(() => resizeObserver?.disconnect())
 
 .ui-sidebar-branch.has-children > :deep(.ui-sidebar-link) {
   color: var(--ui-fg);
-  font-size: 0.875rem;
 }
 
 :deep(.ui-sidebar-link:hover) {
@@ -420,7 +419,7 @@ onBeforeUnmount(() => resizeObserver?.disconnect())
 
 :deep(.ui-sidebar-link[aria-current]) {
   color: var(--ui-fg);
-  background: color-mix(in srgb, var(--ui-fg) 6%, transparent);
+  background: var(--ui-wash);
 }
 
 :deep(.ui-sidebar-link[aria-current]::before),
@@ -439,10 +438,10 @@ onBeforeUnmount(() => resizeObserver?.disconnect())
 
 .ui-sidebar-selection {
   position: absolute;
-  top: 0;
-  left: 0;
+  inset-block-start: 0;
+  inset-inline-start: 0;
   border-radius: var(--ui-radius);
-  background: color-mix(in srgb, var(--ui-fg) 6%, transparent);
+  background: var(--ui-wash);
   pointer-events: none;
   transition:
     transform var(--ui-dur) var(--ui-ease),
@@ -483,7 +482,6 @@ onBeforeUnmount(() => resizeObserver?.disconnect())
   gap: 2px;
   margin: 2px 0 4px 10px;
   padding: 0;
-  font-size: 0.8125rem;
 }
 
 .ui-sidebar.is-nested .ui-sidebar-list {

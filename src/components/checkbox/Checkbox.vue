@@ -38,8 +38,8 @@ const { wrapperAttrs, controlAttrs } = useControlAttrs()
   color: var(--ui-fg);
   cursor: pointer;
   font-family: var(--ui-font-text);
-  font-size: 15px;
-  line-height: 1.4;
+  font-size: 14px;
+  line-height: 1.5;
 }
 
 .ui-check-input {
@@ -51,14 +51,17 @@ const { wrapperAttrs, controlAttrs } = useControlAttrs()
   clip: rect(0 0 0 0);
 }
 
+/* The frame is a hairline until the box is met or taken: --ui-fg while hovered or
+   checked, --ui-accent for the dot inside. */
 .ui-check-mark {
   display: grid;
   flex: none;
   width: 14px;
   height: 14px;
   place-items: center;
-  border: 1px solid var(--ui-fg);
+  border: 1px solid var(--ui-line);
   border-radius: var(--ui-radius);
+  transition: border-color var(--ui-dur) var(--ui-ease);
 }
 
 .ui-check-mark::after {
@@ -68,6 +71,12 @@ const { wrapperAttrs, controlAttrs } = useControlAttrs()
   background: var(--ui-accent);
   content: '';
   opacity: 0;
+  transition: opacity var(--ui-dur) var(--ui-ease);
+}
+
+.ui-check:hover:has(.ui-check-input:not(:disabled)) .ui-check-mark,
+.ui-check-input:checked + .ui-check-mark {
+  border-color: var(--ui-fg);
 }
 
 .ui-check-input:checked + .ui-check-mark::after {
@@ -86,5 +95,12 @@ const { wrapperAttrs, controlAttrs } = useControlAttrs()
 
 .ui-check-input:disabled + .ui-check-mark {
   border-color: var(--ui-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-check-mark,
+  .ui-check-mark::after {
+    transition: none;
+  }
 }
 </style>

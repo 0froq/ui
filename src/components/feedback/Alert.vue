@@ -40,7 +40,10 @@ const emit = defineEmits<{ dismiss: [] }>()
       :aria-label="dismissLabel"
       @click="emit('dismiss')"
     >
-      <span aria-hidden="true">×</span>
+      <span
+        class="ui-alert-cross"
+        aria-hidden="true"
+      />
     </button>
   </div>
 </template>
@@ -57,6 +60,7 @@ const emit = defineEmits<{ dismiss: [] }>()
   background: color-mix(in srgb, var(--ui-fg) 3%, transparent);
   color: var(--ui-fg);
   font-family: var(--ui-font-text);
+  font-size: 14px;
 }
 
 .ui-alert-content {
@@ -71,7 +75,6 @@ const emit = defineEmits<{ dismiss: [] }>()
 
 .ui-alert-description {
   color: var(--ui-muted);
-  font-size: 0.9em;
   line-height: 1.5;
 }
 
@@ -84,21 +87,57 @@ const emit = defineEmits<{ dismiss: [] }>()
 }
 
 .ui-alert-dismiss {
+  display: inline-grid;
   flex: none;
-  padding: 0 4px;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  place-items: center;
   border: 0;
   background: none;
   color: var(--ui-muted);
   cursor: pointer;
   font: inherit;
+  transition: color var(--ui-dur) var(--ui-ease);
 }
 
 .ui-alert-dismiss:hover {
   color: var(--ui-fg);
 }
 
+.ui-alert-cross {
+  position: relative;
+  display: block;
+  width: 7px;
+  height: 7px;
+}
+
+.ui-alert-cross::before,
+.ui-alert-cross::after {
+  position: absolute;
+  top: 50%;
+  inset-inline: 0;
+  height: 1px;
+  background: currentColor;
+  content: '';
+}
+
+.ui-alert-cross::before {
+  transform: rotate(45deg);
+}
+
+.ui-alert-cross::after {
+  transform: rotate(-45deg);
+}
+
 .ui-alert-dismiss:focus-visible {
   outline: 1px solid var(--ui-accent);
   outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-alert-dismiss {
+    transition: none;
+  }
 }
 </style>

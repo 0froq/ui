@@ -90,13 +90,13 @@ watch(model, open => {
   background-color: transparent;
   box-shadow: 0 0 20px 10px transparent;
   color: var(--ui-muted);
-  font: 15px/1.3 var(--ui-font-text);
+  font: 14px/1.5 var(--ui-font-text);
   text-align: start;
   cursor: pointer;
   transition:
-    color 0.4s var(--ui-ease),
-    background-color 0.4s var(--ui-ease),
-    box-shadow 0.4s var(--ui-ease);
+    color var(--ui-dur) var(--ui-ease),
+    background-color var(--ui-dur) var(--ui-ease),
+    box-shadow var(--ui-dur) var(--ui-ease);
 }
 
 :deep(.ui-collapsible-trigger:hover:not(:disabled)),
@@ -169,13 +169,13 @@ watch(model, open => {
 }
 
 .ui-collapsible-chevron {
-  width: 7px;
-  height: 7px;
+  width: 5px;
+  height: 5px;
   flex: none;
   margin-inline-end: 2px;
   border-inline-end: 1px solid currentColor;
   border-block-end: 1px solid currentColor;
-  opacity: 0.55;
+  opacity: 0.6;
   transform: rotate(-45deg);
   transition:
     transform 0.45s var(--ui-ease),

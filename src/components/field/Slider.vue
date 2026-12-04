@@ -52,14 +52,44 @@ function update(event: Event): void {
 </template>
 
 <style scoped>
+/* A hairline track with the library's capsule as the thumb, so the control reads in the
+   same voice as the accent marks elsewhere. */
 .ui-slider-control {
   box-sizing: border-box;
   width: 100%;
   height: 24px;
   margin: 0;
+  appearance: none;
   background: transparent;
-  accent-color: var(--ui-accent);
   cursor: pointer;
+}
+
+.ui-slider-control::-webkit-slider-runnable-track {
+  height: 1px;
+  background: var(--ui-line);
+}
+
+.ui-slider-control::-moz-range-track {
+  height: 1px;
+  background: var(--ui-line);
+}
+
+.ui-slider-control::-webkit-slider-thumb {
+  width: 3px;
+  height: 14px;
+  margin-block-start: -7px;
+  border: 0;
+  border-radius: 1px;
+  appearance: none;
+  background: var(--ui-accent);
+}
+
+.ui-slider-control::-moz-range-thumb {
+  width: 3px;
+  height: 14px;
+  border: 0;
+  border-radius: 1px;
+  background: var(--ui-accent);
 }
 
 .ui-slider-control:focus-visible {

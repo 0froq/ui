@@ -92,7 +92,7 @@ function error(event: Event): void {
   background: color-mix(in srgb, var(--ui-fg) 5%, transparent);
   color: var(--ui-muted);
   font-family: var(--ui-font-meta);
-  font-size: 12px;
+  font-size: 11px;
 }
 
 .ui-avatar-body :deep(img) {

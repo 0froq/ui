@@ -73,7 +73,7 @@ const dimensions = computed(() => ({ width: length(props.width), height: length(
   position: absolute;
   inset: 0;
   border-radius: var(--ui-radius);
-  background: color-mix(in srgb, var(--ui-fg) 7%, transparent);
+  background: var(--ui-wash);
   pointer-events: none;
 }
 

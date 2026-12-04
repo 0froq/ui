@@ -27,7 +27,10 @@ const emit = defineEmits<{ dismiss: [] }>()
         :aria-label="dismissLabel"
         @click="emit('dismiss')"
       >
-        <span aria-hidden="true">×</span>
+        <span
+          class="ui-banner-cross"
+          aria-hidden="true"
+        />
       </button>
     </div>
   </section>
@@ -49,7 +52,7 @@ const emit = defineEmits<{ dismiss: [] }>()
   background: var(--ui-faint);
   color: var(--ui-fg);
   font-family: var(--ui-font-text);
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 400;
   line-height: 1.5;
 }
@@ -94,7 +97,32 @@ const emit = defineEmits<{ dismiss: [] }>()
   color: var(--ui-muted);
   cursor: pointer;
   font: inherit;
-  font-size: 20px;
+  transition: color var(--ui-dur) var(--ui-ease);
+}
+
+.ui-banner-cross {
+  position: relative;
+  display: block;
+  width: 7px;
+  height: 7px;
+}
+
+.ui-banner-cross::before,
+.ui-banner-cross::after {
+  position: absolute;
+  top: 50%;
+  inset-inline: 0;
+  height: 1px;
+  background: currentColor;
+  content: '';
+}
+
+.ui-banner-cross::before {
+  transform: rotate(45deg);
+}
+
+.ui-banner-cross::after {
+  transform: rotate(-45deg);
 }
 
 .ui-banner :deep(a:hover),
@@ -104,7 +132,13 @@ const emit = defineEmits<{ dismiss: [] }>()
 
 .ui-banner :deep(a:focus-visible),
 .ui-banner-dismiss:focus-visible {
-  outline: 2px solid var(--ui-accent);
+  outline: 1px solid var(--ui-accent);
   outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-banner-dismiss {
+    transition: none;
+  }
 }
 </style>

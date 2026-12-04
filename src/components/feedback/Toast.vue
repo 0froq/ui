@@ -104,7 +104,10 @@ function escape(event: KeyboardEvent) {
       class="ui-toast-close"
       :aria-label="closeLabel"
     >
-      <span aria-hidden="true">×</span>
+      <span
+        class="ui-toast-cross"
+        aria-hidden="true"
+      />
     </ToastClose>
   </ToastRoot>
 </template>
@@ -122,6 +125,7 @@ function escape(event: KeyboardEvent) {
   box-shadow: none;
   color: var(--ui-fg);
   font-family: var(--ui-font-text);
+  font-size: 14px;
 }
 
 .ui-toast-body {
@@ -136,30 +140,78 @@ function escape(event: KeyboardEvent) {
   color: var(--ui-muted);
 }
 
-.ui-toast-close,
 .ui-toast-action {
+  justify-self: start;
   padding: 4px 8px;
   border: 1px solid var(--ui-line);
   border-radius: var(--ui-radius);
   background: transparent;
-  color: var(--ui-fg);
+  color: var(--ui-accent);
   font: inherit;
   cursor: pointer;
+  transition:
+    color var(--ui-dur) var(--ui-ease),
+    border-color var(--ui-dur) var(--ui-ease);
 }
 
-.ui-toast-action {
-  justify-self: start;
-  color: var(--ui-accent);
+.ui-toast-action:hover {
+  border-color: var(--ui-accent);
 }
 
 .ui-toast-close {
+  display: grid;
   flex: 0 0 auto;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  place-items: center;
+  border: 0;
+  background: none;
+  color: var(--ui-muted);
+  cursor: pointer;
+  transition: color var(--ui-dur) var(--ui-ease);
+}
+
+.ui-toast-close:hover {
+  color: var(--ui-fg);
+}
+
+.ui-toast-cross {
+  position: relative;
+  display: block;
+  width: 7px;
+  height: 7px;
+}
+
+.ui-toast-cross::before,
+.ui-toast-cross::after {
+  position: absolute;
+  top: 50%;
+  inset-inline: 0;
+  height: 1px;
+  background: currentColor;
+  content: '';
+}
+
+.ui-toast-cross::before {
+  transform: rotate(45deg);
+}
+
+.ui-toast-cross::after {
+  transform: rotate(-45deg);
 }
 
 .ui-toast:focus-visible,
 .ui-toast-close:focus-visible,
 .ui-toast-action:focus-visible {
-  outline: 2px solid var(--ui-accent);
+  outline: 1px solid var(--ui-accent);
   outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-toast-close,
+  .ui-toast-action {
+    transition: none;
+  }
 }
 </style>

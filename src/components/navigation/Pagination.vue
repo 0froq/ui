@@ -179,6 +179,10 @@ function controlProps(page: number, kind: 'page' | 'previous' | 'next'): Paginat
 
 :deep(.ui-pagination-control) {
   cursor: pointer;
+  transition:
+    color var(--ui-dur) var(--ui-ease),
+    border-color var(--ui-dur) var(--ui-ease),
+    background-color var(--ui-dur) var(--ui-ease);
 }
 
 :deep(.ui-pagination-control:hover:not(:disabled)) {
@@ -201,5 +205,11 @@ function controlProps(page: number, kind: 'page' | 'previous' | 'next'): Paginat
 :deep(.ui-pagination-control:focus-visible) {
   outline: 1px solid var(--ui-accent);
   outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :deep(.ui-pagination-control) {
+    transition: none;
+  }
 }
 </style>
