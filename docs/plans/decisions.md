@@ -87,7 +87,7 @@ decision: 每个组件先给外观（组件加 demo 摆到站上），维护者�
 | 批次 | 成员 | 为什么这一批 |
 | --- | --- | --- |
 | 0 基准复核 | Button、IconButton、ToggleButton、ToggleIconButton、Toggle、Menu、Select、Pick、CodeBlock | 已经 reviewed/stable，是其余组件的判断标准，先确认还作数 |
-| 1 字段表面 | TextInput、TextArea、NumberInput、DateInput、FileUpload、FormField、Slider，加 Select 触发、Combobox 输入、DatePicker 触发 | 十一个组件穿同一个下划线表面，改一处全动 |
+| 1 字段表面 | TextInput、TextArea、NumberInput、FileUpload、FormField、Slider，加 Select 触发、Combobox 输入、DatePicker 触发与原生形态 | 十件穿同一个字段表面，改一处全动 |
 | 2 列表窗口与行 | FloatingWindow、MenuItems、Menu、ContextMenu、Select 列表、Combobox 列表、Pick、ScrollSelect | 一个窗口两档、一套行语言，胶囊与 6% 底色共用 |
 | 3 动作框 | Button、IconButton、ToggleButton、ToggleIconButton | 虚线框、当前色、转角标记，四个共用一套 |
 | 4 选择标记 | Checkbox、RadioGroup、SegmentedControl、Choice、ChoiceCircle、Toggle、WordSwap | 方框、圆环、下划线、滑轨，都在表达「选中」 |
@@ -204,3 +204,44 @@ status: settled
 edges: needs->E1
 evidence: E1 规定虚线只表示占位与可编辑文字，而 `Toggle` 与 `Pick` 的 quiet 动作都把 hover 做成虚线转实线，等于拿线型当状态信号，和四个按钮刚删掉的做法冲突；但这两处是行内文字，没有框可以加粗、没有底色可以加深，只变颜色时 hover 几乎看不出来
 decision: 开例外，且只开在行内无框的场景：hover 时虚线转实线并同时加深到 `--ui-fg`；带框控件的静止态不允许虚线，hover 也不允许用线型变化
+
+## E18  组合框回到 Select 的值线，多选靠计数说明
+status: settled
+edges: needs->E6,needs->E16
+evidence: Combobox 原来自己画一个 `1px solid --ui-line` 的框、`10px 12px` 内距、写死 14px、右侧两个 36px 方块按钮，和
+Select 的一条下划线不是一套；多选还在字段下面另起一排带边框的 chip，同一个值说了两遍
+decision: 字段改成和 Select 触发面同一条值线（无框、无圆角、15px、`--ui-line` → hover `--ui-line-strong` → focus `--
+ui-accent`），清除叉与 chevron 落在这条线上且不再各占一个方块；去掉字段下方的 chip 行，多选时字段内以逗号分隔显示已选
+标签，标签行右侧用 11px 等宽计数说明这一项可以多选
+
+## E19  数字字段用细折角代替原生 spinner
+status: settled
+edges: needs->E2
+evidence: 原生 spinner 在 focus 时才出现、样式不受控，和字段的细线语言不搭；但直接去掉它又看不出这是数字字段、可步进
+decision: 隐藏原生 spinner，在字段末尾画两个 1px 细折角（和按钮的转角标记同一套画法），静止 `--ui-line-strong`、hover
+`--ui-muted`、focus `--ui-fg`、到界 `--ui-line`；折角不进 Tab 顺序，键盘路径仍是原生上下方向键；新增 `disabled` 同时锁
+住输入框与折角
+
+## E20  字段共用一条值线，可输入字段的 placeholder 必须是动作
+status: settled
+edges: needs->E18
+evidence: Combobox 与 Select 的触发面现在完全相同（同高度、同内距、同 chevron），代价是空态下鼠标用户分不出哪个能打字；唯一还剩下的区别是 placeholder 的措辞，写错了两者就撞脸
+decision: 把所有字段的值线写成一条规则（无框、无圆角、15px、`--ui-line` → `--ui-line-strong` → `--ui-accent`，多行文本才用整框），并把「可输入字段的 placeholder 必须是祈使动作，不能是陈述」写成硬性要求，落在 `AGENTS.md` 的字段表面一节和两份 Combobox 文档里；不为区分再加第二套外观
+
+## E21  日期字段两种形态合并进 DatePicker，删掉 DateInput
+status: settled
+edges: needs->E20
+evidence: 库里原本 DateInput 是原生 `<input type="date">`，DatePicker 是日历弹层，两件回答同一个问题却各有一套表面和文档；维护者要求像 Select 那样用一个组件的 `native` 表达两种实现
+decision: `DatePicker` 加 `native`，为 true 时在同一值线上渲染平台 `type="date"` 字段（min/max/name/form/disabled/readonly 变成平台属性，原生约束校验可用），为 false 时走日历弹层；删掉 `DateInput` 及其 demo 与四份文档，交叉引用与路线图改指 `DatePicker`；`DatePicker` 触发器同步换成字段值线（无框、15px、line→line-strong→accent，空态 placeholder 用 muted）
+
+## E22  文件字段一个框：空态虚线、有文件收成实线
+status: settled
+edges: needs->E1,needs->E2
+evidence: 原来原生 `::file-selector-button` 画了一个虚线按钮，下面又有一条下划线，两处在同时说「入口在这里」；选完文件后控件只回一句浏览器给的「No file chosen」，看不出文件是什么
+decision: 改成一个大框：空时虚线（库里虚线表示拖放与占位），里面是 `chooseText` 动作和可选 `hint`；有文件后收成实线，每项一行——扩展名徽章（`core/files.ts` 的 `fileKind`，PDF/IMG/SHEET/CODE/ZIP/AUDIO/VIDEO/DATA/TEXT，未知短扩展名原样显示，更长的读作 FILE）、文件名、`fileSize` 给出的大小，右上角一个移除叉；原生 input 以零不透明度覆盖整框，点击、拖放、键盘都落在真正的控件上；新增必需属性 `chooseText`、`clearLabel` 和可选 `hint`、`multiple`
+
+## E23  滑轨加填充段与数值读数
+status: settled
+edges: needs->E1
+evidence: 原来只有一条 1px 灰线和 3×14px 的 accent 胶囊，看不出已走了多少，也读不到当前值；维护者要求「加一些交互细节和设计感」
+decision: 滑块左侧那一段改成 `--ui-line-strong`（WebKit 用内联 `--ui-slider-filled` 百分比画渐变，Firefox 用 `::-moz-range-progress`），右侧留 `--ui-line`；胶囊悬停长到 18px、拖动中 22px，过渡 `var(--ui-dur)`；标签行右端加 11px 等宽数值读数，`aria-hidden`，因为原生 range 自己播报；禁用时胶囊转 `--ui-muted` 并整件降到 0.55

@@ -185,6 +185,14 @@ git subtree pull --prefix=vendor/ui https://github.com/0froq/ui.git main --squas
 
 悬停与选中的淡底色一律用 `--ui-wash`（就是 6% 的 `--ui-fg`）。更轻的地方用 4%，选中行用 9%，这两个还没收进 token。词表（`Pick`）的悬停用 4%，因为一行几个词挨得近，6% 会压过文字。不要把 `--ui-faint` 当悬停底，它是实心小面（`ProseKbd` 之类），铺在按钮下面会重。
 
+#### 字段表面
+
+所有字段值下方只画一条细线：无框、无圆角、`15px` `--ui-font-text`、`line-height` 1.5，状态阶梯是静止 `--ui-line` → hover `--ui-line-strong` → focus `--ui-accent`，报错时下划线留 accent、文字换 `--ui-danger`。多行文本是例外：`TextArea` 是一个「区域」，四边都要描，才用整框。
+
+`Select` 的触发面和 `Combobox` 的输入面是同一条线，必须有一样的高度、内距和 chevron。它们的差别只在里面那层：`Select` 是 `<button>`，值不可编辑；`Combobox` 是 `<input>`，有光标、有清除叉、能过滤。
+
+所以凡是可输入的字段，placeholder 必须是祈使动作（`Search…`、`Type to filter…`），不能是陈述（`Select a framework`）。表面既然一样，空态就是唯一能把「能打字」和「只能点」分开的地方，交给措辞，不要为此再加第二套外观。
+
 #### 圆角
 
 只用 `--ui-radius` 三档（`sm` 1px、`md` 2px、`lg` 10px），不写字面值。圆形例外，用 `50%`。
