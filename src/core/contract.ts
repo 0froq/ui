@@ -10,6 +10,7 @@ export const TOKENS = [
   'faint',
   'line',
   'wash',
+  'line-strong',
   'accent',
   'danger',
   'caution',
