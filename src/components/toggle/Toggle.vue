@@ -52,7 +52,7 @@ const model = defineModel<boolean>({ default: false })
   display: inline-grid;
   padding: 0;
   border: 0;
-  border-bottom: 1px dashed color-mix(in srgb, var(--ui-fg) 45%, transparent);
+  border-bottom: 1px dashed var(--ui-line-strong);
   background: none;
   color: inherit;
   cursor: pointer;
