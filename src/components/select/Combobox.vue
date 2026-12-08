@@ -66,6 +66,7 @@ function labelFor(value: string) {
   return props.options.find(option => option.value === value)?.label ?? value
 }
 function displayValue(value: unknown) {
+  if (Array.isArray(value)) return value.map(item => labelFor(String(item))).join(', ')
   return typeof value === 'string' ? labelFor(value) : ''
 }
 function update(next: unknown) {
@@ -99,11 +100,21 @@ function clear() {
     v-bind="wrapperAttrs()"
     class="ui-combobox-field"
   >
-    <label
-      :for="id"
-      class="ui-field-label"
-      >{{ label }}</label
-    >
+    <div class="ui-combobox-head">
+      <label
+        :for="id"
+        class="ui-field-label"
+        >{{ label }}</label
+      >
+      <!-- A count is the only thing that says "this one takes several" before you
+           open it. The selected labels then read as a plain list inside the field. -->
+      <span
+        v-if="multiple"
+        class="ui-combobox-count"
+        aria-hidden="true"
+        >{{ selectedValues.length }}</span
+      >
+    </div>
     <ComboboxRoot
       :model-value="value"
       :open="open && !disabled"
@@ -147,17 +158,6 @@ function clear() {
           />
         </ComboboxTrigger>
       </ComboboxAnchor>
-      <div
-        v-if="multiple && selectedValues.length"
-        class="ui-combobox-values"
-      >
-        <span
-          v-for="selected in selectedValues"
-          :key="selected"
-          class="ui-combobox-value"
-          >{{ labelFor(selected) }}</span
-        >
-      </div>
       <ComboboxPortal
         :to="portalTo ?? target"
         :disabled="!portalTo && !target"
@@ -216,30 +216,49 @@ function clear() {
   min-width: 0;
 }
 
+.ui-combobox-head {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+}
+
+.ui-combobox-count {
+  color: var(--ui-muted);
+  font-family: var(--ui-font-meta);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* The same value line Select draws: one hairline, 45% ink under the gaze, accent
+   while the field has focus. The box belongs to the framed presentation, not here. */
 .ui-combobox-anchor {
   display: flex;
+  gap: 2px;
   align-items: center;
-  border: 1px solid var(--ui-line);
-  border-radius: var(--ui-radius);
+  border-bottom: 1px solid var(--ui-line);
+  transition: border-color var(--ui-dur) var(--ui-ease);
+}
+
+.ui-combobox-anchor:where(:hover:not(:has(.ui-combobox-input:disabled))) {
+  border-bottom-color: var(--ui-line-strong);
 }
 
 .ui-combobox-anchor:focus-within {
-  outline: 1px solid var(--ui-accent);
-  outline-offset: 2px;
+  border-bottom-color: var(--ui-accent);
 }
 
 .ui-combobox-input {
   flex: 1;
   width: 100%;
   min-width: 0;
-  padding: 10px 12px;
+  padding: 6px 0 3px;
   border: 0;
   outline: none;
   background: transparent;
   color: var(--ui-fg);
   font: inherit;
   font-family: var(--ui-font-text);
-  font-size: 14px;
+  font-size: 15px;
 }
 
 .ui-combobox-input::placeholder,
@@ -249,12 +268,9 @@ function clear() {
 
 .ui-combobox-button {
   display: grid;
-  flex: 0 0 36px;
   place-items: center;
-  min-height: 36px;
-  padding: 0;
+  padding: 0 6px;
   border: 0;
-  border-radius: var(--ui-radius);
   background: transparent;
   color: var(--ui-muted);
   font: inherit;
@@ -263,7 +279,7 @@ function clear() {
 
 .ui-combobox-button:focus-visible {
   outline: 1px solid var(--ui-accent);
-  outline-offset: -2px;
+  outline-offset: 2px;
 }
 
 /* The trigger carries the mark Button puts on an overlay trigger; the clear button
@@ -329,20 +345,6 @@ function clear() {
 /*Row chrome matches Select/Menu.*/
 .ui-combobox-empty {
   padding: 12px;
-}
-
-.ui-combobox-values {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-
-.ui-combobox-value {
-  padding: 4px 8px;
-  border: 1px solid var(--ui-line);
-  border-radius: var(--ui-radius);
-  color: var(--ui-muted);
-  font-family: var(--ui-font-text);
 }
 
 /*Rows keep the floating-list language: muted -> fg under the gaze, a faint wash,

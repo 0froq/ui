@@ -29,7 +29,7 @@ props:
     description: Fallback text shown when no options match.
   - name: placeholder
     type: string
-    description: Placeholder for the text input.
+    description: Placeholder for the text input. Write an action ("Search frameworks"), never a statement ("Select a framework"); see below.
   - name: multiple
     type: boolean
     default: 'false'
@@ -62,13 +62,17 @@ Combobox selects from the supplied options; it is not a freeform text field. `v-
 
 A narrow TypeScript single-value model must include `''` to represent clearing, for example `ref<'' | 'vue' | 'react'>('vue')`. Multiple-value models use arrays. Keep option identifiers compatible with the consumer's model; the generic does not validate remote data or force the model shape to follow `multiple`.
 
-`v-model:search` controls the input's current text. It is not just a record of user-entered query text: Reka UI may reset it after an option is selected or the input loses focus, and in single mode it can display the selected option's label. Typing or deleting input text alone does not change or clear the selected value. Use the clear button, named by `clearLabel`, to clear both query and selection. Clearing focuses the input before the clear button becomes disabled, and closes the option list. In multiple mode, selected values appear as read-only chips; change them through the option list or clear the whole selection.
+`v-model:search` controls the input's current text. It is not just a record of user-entered query text: Reka UI may reset it after an option is selected or the input loses focus, and in single mode it can display the selected option's label. Typing or deleting input text alone does not change or clear the selected value. Use the clear button, named by `clearLabel`, to clear both query and selection. Clearing focuses the input before the clear button becomes disabled, and closes the option list. In multiple mode, the field shows the selected labels as a comma-separated list and the label carries a count of how many are selected; change them through the option list or clear the whole selection.
 
 `v-model:open` controls whether the option list is open. Set `ignoreFilter` when the consumer supplies already filtered or remote options; the consumer is responsible for request ordering and stale-response races. The `option` slot receives `{ option, selected }`; the `empty` slot replaces the fallback empty text.
 
 The `name` prop submits the selected identifier(s), not the search text. Undeclared native attributes are applied to the input; `class` and `style` are applied to the outer field wrapper. An `id` passed as an undeclared attribute is overwritten by the component's generated input ID, which is linked to the visible label. A native `required` attribute validates that the search input contains text, not that an option is selected. Use `Select`, `RadioGroup`, or consumer-owned validation when selection-required validation is needed.
 
 By default, the option list is teleported to the nearest consumer ancestor with class `.ui`; without one, it renders inline on the client. Import `tokens.css` and provide the `.ui` scope. A custom `portalTo` target must exist and provide the consumer's theme and UI tokens.
+
+The field matches the Select trigger exactly: one hairline under the value, no box, no radius, 15px `--ui-font-text`, `--ui-line-strong` under the gaze, and `--ui-accent` while focused. The clear cross and the chevron sit inside that line, so the surface carries no frame of its own.
+
+Because that surface is shared with Select, the placeholder is the only thing that tells a sighted pointer user this field takes typing. Write it as an action, `Search frameworks` or `Type to filter`, never as a statement like `Select a framework`; a statement makes an empty Combobox and an empty Select look the same.
 
 The list matches Menu and Select: a hairline (`--ui-line`), radius 0, no shadow, and 11px `--ui-font-meta`. A highlighted row is underlined, with no fill and no accent bar. The checked option keeps `--ui-fg` and a 5px accent dot in the start gutter. The `option` slot replaces the label only; it does not draw that mark. See [Language](/docs/language).
 

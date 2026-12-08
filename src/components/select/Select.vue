@@ -120,7 +120,12 @@ function preventRepeatedSelection(event: MouseEvent): void {
             @selectstart.prevent
             @dblclick.prevent.stop
           >
-            <FloatingWindow kind="list">
+            <!-- The portal lands outside the element that carries the accent, so the
+                 list has to be told again or its checked bar falls back to the theme. -->
+            <FloatingWindow
+              kind="list"
+              :style="accent ? { '--ui-accent': accent } : undefined"
+            >
               <SelectViewport>
                 <SelectItem
                   v-for="option in options"
@@ -163,14 +168,14 @@ function preventRepeatedSelection(event: MouseEvent): void {
   min-width: 0;
 }
 
-/* Both presentations paint one surface in the quiet-control type scale (14px, the
-   size Pick's words use): the hairline value line, or a framed field on the 2px
-   control radius Combobox wears. The trailing padding holds the shared chevron. */
+/* Both presentations paint one surface in the field type scale: the hairline value
+   line, or a framed field on the control radius. The trailing padding holds the
+   shared chevron. */
 .ui-select-input {
   box-sizing: border-box;
   width: 100%;
   min-width: 0;
-  padding-block: 6px;
+  padding-block: 6px 3px;
   padding-inline: 0 28px;
   border: 0;
   border-bottom: 1px solid var(--ui-line);
@@ -180,7 +185,7 @@ function preventRepeatedSelection(event: MouseEvent): void {
   color: var(--ui-fg);
   font: inherit;
   font-family: var(--ui-font-text);
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1.5;
   text-align: start;
   text-overflow: ellipsis;
@@ -201,7 +206,7 @@ function preventRepeatedSelection(event: MouseEvent): void {
    accent on focus or while the list is open. `:where` keeps hover below focus, so a
    pointer resting on a focused control never pulls the accent off the rule. */
 .ui-select-input:where(:hover:not(:disabled)) {
-  border-color: color-mix(in srgb, var(--ui-fg) 45%, transparent);
+  border-color: var(--ui-line-strong);
 }
 
 .ui-select-input:focus-visible,
@@ -218,11 +223,12 @@ function preventRepeatedSelection(event: MouseEvent): void {
 .ui-select-input:disabled {
   color: var(--ui-muted);
   cursor: not-allowed;
+  opacity: 0.55;
 }
 
 .ui-select-input[aria-invalid='true'] {
-  color: var(--ui-accent);
   border-bottom-color: var(--ui-accent);
+  color: var(--ui-danger);
 }
 
 .ui-select-input.is-framed[aria-invalid='true'] {
