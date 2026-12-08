@@ -1,6 +1,7 @@
 export { TOKENS, tokenVar } from './contract'
 export type { TokenName } from './contract'
 export { calendarDateBounds, formatCalendarDate, parseCalendarDate } from './date'
+export { fileKind, fileSize } from './files'
 export { targetIndex, wrap } from './keys'
 export { prefersReducedMotion } from './motion'
 export { currentPage, pageCount, paginationEntries } from './pagination'

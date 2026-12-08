@@ -30,6 +30,13 @@ function update(event: Event): void {
   const next = (event.currentTarget as HTMLInputElement).valueAsNumber
   if (Number.isFinite(next)) model.value = next
 }
+/** How far along the track the thumb sits, for the filled part of the line. */
+const filled = computed(() => {
+  const span = maximum.value - minimum.value
+  return span > 0 ? ((value.value - minimum.value) / span) * 100 : 0
+})
+/** The readout keeps two decimals at most, so `step="any"` does not print noise. */
+const readout = computed(() => String(Math.round(value.value * 100) / 100))
 </script>
 
 <template>
@@ -37,7 +44,15 @@ function update(event: Event): void {
     v-bind="wrapperAttrs()"
     class="ui-field"
   >
-    <span class="ui-field-label">{{ label }}</span>
+    <span class="ui-slider-head">
+      <span class="ui-field-label">{{ label }}</span>
+      <!-- The input announces its own value, so the readout is for the eye only. -->
+      <span
+        class="ui-slider-readout"
+        aria-hidden="true"
+        >{{ readout }}</span
+      >
+    </span>
     <input
       v-bind="controlAttrs()"
       class="ui-slider-control"
@@ -46,15 +61,19 @@ function update(event: Event): void {
       :min="minimum"
       :max="maximum"
       :step="increment"
+      :style="{ '--ui-slider-filled': `${filled}%` }"
       @input="update"
     />
   </label>
 </template>
 
 <style scoped>
-/* A hairline track with the library's capsule as the thumb, so the control reads in the
-   same voice as the accent marks elsewhere. */
+/* One hairline track, the reached part in 45% ink, and the library's accent capsule
+   as the thumb. The capsule is grabbed: it grows on the gaze and stretches while the
+   pointer holds it, so the only oversized shape in the library is the one you drag. */
 .ui-slider-control {
+  --ui-slider-filled: 0%;
+
   box-sizing: border-box;
   width: 100%;
   height: 24px;
@@ -66,12 +85,21 @@ function update(event: Event): void {
 
 .ui-slider-control::-webkit-slider-runnable-track {
   height: 1px;
-  background: var(--ui-line);
+  background: linear-gradient(
+    to right,
+    var(--ui-line-strong) var(--ui-slider-filled),
+    var(--ui-line) var(--ui-slider-filled)
+  );
 }
 
 .ui-slider-control::-moz-range-track {
   height: 1px;
   background: var(--ui-line);
+}
+
+.ui-slider-control::-moz-range-progress {
+  height: 1px;
+  background: var(--ui-line-strong);
 }
 
 .ui-slider-control::-webkit-slider-thumb {
@@ -82,6 +110,7 @@ function update(event: Event): void {
   border-radius: 1px;
   appearance: none;
   background: var(--ui-accent);
+  transition: height var(--ui-dur) var(--ui-ease);
 }
 
 .ui-slider-control::-moz-range-thumb {
@@ -90,6 +119,25 @@ function update(event: Event): void {
   border: 0;
   border-radius: 1px;
   background: var(--ui-accent);
+  transition: height var(--ui-dur) var(--ui-ease);
+}
+
+.ui-slider-control:hover:not(:disabled)::-webkit-slider-thumb {
+  height: 18px;
+  margin-block-start: -9px;
+}
+
+.ui-slider-control:hover:not(:disabled)::-moz-range-thumb {
+  height: 18px;
+}
+
+.ui-slider-control:active:not(:disabled)::-webkit-slider-thumb {
+  height: 22px;
+  margin-block-start: -11px;
+}
+
+.ui-slider-control:active:not(:disabled)::-moz-range-thumb {
+  height: 22px;
 }
 
 .ui-slider-control:focus-visible {
@@ -98,8 +146,30 @@ function update(event: Event): void {
 }
 
 .ui-slider-control:disabled {
-  color: var(--ui-muted);
   cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.ui-slider-control:disabled::-webkit-slider-thumb {
+  background: var(--ui-muted);
+}
+
+.ui-slider-control:disabled::-moz-range-thumb {
+  background: var(--ui-muted);
+}
+
+.ui-slider-head {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.ui-slider-readout {
+  color: var(--ui-muted);
+  font-family: var(--ui-font-meta);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
 }
 
 .ui-field {

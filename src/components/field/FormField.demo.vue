@@ -1,56 +1,53 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, reactive, ref } from 'vue'
+import Checkbox from '../checkbox/Checkbox.vue'
 import FormField from './FormField.vue'
 
-const value = ref('')
+const channels = reactive({ email: true, sms: false, push: false })
 const touched = ref(false)
 const error = computed(() =>
-  touched.value && !value.value.trim() ? 'Enter a document title.' : undefined,
+  touched.value && !Object.values(channels).some(Boolean)
+    ? 'Pick at least one channel.'
+    : undefined,
 )
+function markTouched(): void {
+  touched.value = true
+}
 </script>
 
 <template>
+  <!-- FormField is a place for the label, the description and the error. The control
+       inside owns its own look, which is why this demo wraps a group of checkboxes
+       rather than another text field. -->
   <FormField
-    label="Document title"
-    description="Shown in navigation and search."
+    label="Notify me about"
+    description="One message per release, no more."
     :error="error"
-    required
   >
-    <template #default="{ controlProps }">
-      <input
-        v-bind="controlProps"
-        v-model="value"
-        class="demo-control"
-        type="text"
-        name="title"
-        @blur="touched = true"
+    <div
+      class="demo-channels"
+      @change="markTouched"
+    >
+      <Checkbox
+        v-model="channels.email"
+        label="Email"
       />
-    </template>
+      <Checkbox
+        v-model="channels.sms"
+        label="SMS"
+      />
+      <Checkbox
+        v-model="channels.push"
+        label="Push"
+      />
+    </div>
   </FormField>
 </template>
 
 <style scoped>
-.demo-control {
-  width: 100%;
-  padding: 8px 0;
-  border: 0;
-  border-bottom: 1px solid var(--ui-line);
-  border-radius: 0;
-  appearance: none;
-  background: none;
-  color: var(--ui-fg);
-  font: inherit;
-  font-family: var(--ui-font-text);
-  font-size: 16px;
-}
-
-.demo-control:focus {
-  border-bottom-color: var(--ui-accent);
-  outline: none;
-}
-
-.demo-control[aria-invalid='true'] {
-  border-bottom-color: var(--ui-accent);
-  color: var(--ui-accent);
+.demo-channels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
 }
 </style>

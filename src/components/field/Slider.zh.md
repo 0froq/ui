@@ -29,6 +29,8 @@ Slider 使用原生 `<input type="range">`，包含一个滑块，不提供双�
 
 `min` 默认 0，非有限数值回退为 0。`max` 默认 100；非有限数值回退为规范化后的 `min` 与 100 中较大的值，有限且小于 `min` 时则规范化为 `min`。`step` 默认 1；非有限或非正数值回退为 1。设置 `step="any"` 可使用原生的任意步进值。
 
+轨道是一条细线：滑块左侧用 `--ui-line-strong`，右侧用 `--ui-line`，滑块本身是 accent 胶囊。胶囊悬停时长高，拖动中拉开。标签行右端有一个数值读数，muted 色、等宽数字；它对辅助技术隐藏，因为原生 range 自己会播报数值。
+
 `class` 和 `style` 会应用到外层 label。其他未声明的原生属性，包括 `name`、`disabled` 和 `aria-valuetext`，会转发给 input。原生 range 输入不支持 `readonly`。重置外层表单不会自动重置 Vue model。
 
 组件没有插槽。样式只使用 UI 库 token，不依赖字体、路由或业务状态。在调用方引入 `tokens.css`，并将组件放在带有 `class="ui"` 的元素内。

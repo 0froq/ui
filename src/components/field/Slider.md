@@ -29,6 +29,8 @@ Slider wraps a native `<input type="range">` with one thumb. It does not provide
 
 `min` defaults to 0 and a non-finite value becomes 0. `max` defaults to 100; a non-finite value becomes the greater of normalized `min` and 100, and a finite value below `min` becomes `min`. `step` defaults to 1; non-finite or non-positive numeric values become 1. Set `step="any"` to allow any native range value.
 
+The track is one hairline: the part left of the thumb carries `--ui-line-strong`, the rest `--ui-line`, and the thumb is the accent capsule. The capsule grows on hover and stretches while dragged. A value readout sits at the end of the label row, muted and tabular; it is hidden from assistive technology because the input announces its own value.
+
 `class` and `style` apply to the outer label. Other undeclared native attributes, including `name`, `disabled`, and `aria-valuetext`, are forwarded to the input. Native range inputs do not support `readonly`. Resetting the surrounding form does not automatically reset the Vue model.
 
 The component has no slots. Its styles use the UI library tokens and do not depend on fonts, routes, or business state. Import `tokens.css` in the caller and place the component inside an element with `class="ui"`.

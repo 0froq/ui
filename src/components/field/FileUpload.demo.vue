@@ -9,10 +9,12 @@ const resetKey = ref(0)
 
 <template>
   <FileUpload
-    label="Attach images"
-    name="images"
-    accept="image/*"
+    label="Attachments"
+    name="attachments"
     multiple
+    choose-text="Choose files, or drop them here"
+    hint="PDF, images, spreadsheets, ZIP up to 10 MB"
+    clear-label="Remove every file"
     :reset-key="resetKey"
     @change="files = $event"
   />

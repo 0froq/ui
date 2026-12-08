@@ -34,8 +34,8 @@ const { wrapperAttrs, controlAttrs } = useControlAttrs()
 
 <style scoped>
 .ui-field-control[aria-invalid='true'] {
-  color: var(--ui-accent);
   border-bottom-color: var(--ui-accent);
+  color: var(--ui-danger);
 }
 
 .ui-field {
@@ -54,7 +54,7 @@ const { wrapperAttrs, controlAttrs } = useControlAttrs()
 
 .ui-field-control {
   width: 100%;
-  padding: 8px 0;
+  padding: 6px 0 3px;
   border: 0;
   border-bottom: 1px solid var(--ui-line);
   border-radius: 0;
@@ -63,14 +63,14 @@ const { wrapperAttrs, controlAttrs } = useControlAttrs()
   color: var(--ui-fg);
   font: inherit;
   font-family: var(--ui-font-text);
-  font-size: 14px;
+  font-size: 15px;
   transition: border-color var(--ui-dur) var(--ui-ease);
 }
 
 /* Idle hairline, 45% ink under the gaze, accent on focus: the ladder Select's value
    line uses, so one field surface behaves the same everywhere. */
 .ui-field-control:where(:hover:not(:disabled)) {
-  border-color: color-mix(in srgb, var(--ui-fg) 45%, transparent);
+  border-color: var(--ui-line-strong);
 }
 
 .ui-field-control:focus {
@@ -81,6 +81,7 @@ const { wrapperAttrs, controlAttrs } = useControlAttrs()
 .ui-field-control:disabled {
   color: var(--ui-muted);
   cursor: not-allowed;
+  opacity: 0.55;
 }
 
 /* A typed field keeps 16px on touch, where the platform zooms the viewport below it. */
