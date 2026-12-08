@@ -144,7 +144,7 @@ These wrappers do not implement checkbox/radio menu items, router links, interac
 | ----------- | ------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
 | FormField   | `field`; stable label/description/error IDs, typed control slot props, no validation engine | Label activation, required/error association, custom native control binding               |
 | NumberInput | `field`; native number input, optional numeric model, native min/max/step constraints       | Empty/invalid drafts, decimals, arrows, required/bounds and form state reset              |
-| DateInput   | `field`; native date-only ISO string, consumer min/max/step/native attrs                    | Localized display, clear/bounds, mobile date UI, no timezone conversion                   |
+| DatePicker  | `date`; calendar popover by default, `native` for the platform `type="date"` field          | Calendar keyboard, bounds/disabled days, native flavor round trip, no timezone conversion |
 | Slider      | `field`; native single-thumb range, normalized finite limits, native stepping               | Arrow/Home/End, off-step external values, labels, disabled and form submission            |
 | FileUpload  | `field`; visible native file input, change File[], explicit clear/resetKey                  | Select/cancel/reselect, multiple/accept hint, disabled, required and form reset           |
 | RadioGroup  | `radio`; native fieldset/legend/input radios and form name/required association             | Native keyboard, disabled options/group, native validation, external form and model reset |

@@ -20,6 +20,8 @@ const props = withDefaults(
     min?: string
     max?: string
     today?: string
+    /** Renders the platform `type="date"` field instead of the calendar popover. */
+    native?: boolean
     isDateDisabled?: (date: string) => boolean
     disabled?: boolean
     readonly?: boolean
@@ -55,6 +57,9 @@ const trigger = useTemplateRef<ComponentPublicInstance>('trigger')
 const calendar = useTemplateRef<InstanceType<typeof Calendar>>('calendar')
 const target = usePortalTarget(scope)
 const { wrapperAttrs, controlAttrs } = useControlAttrs()
+function updateNative(event: Event): void {
+  model.value = (event.currentTarget as HTMLInputElement).value
+}
 const display = computed(() => formatCalendarDate(model.value, props.locale))
 const invalid = computed(() => {
   const date = parseCalendarDate(model.value)
@@ -83,7 +88,33 @@ function focusCalendar(event: Event) {
 </script>
 
 <template>
+  <!-- The native flavor wears the same value line and leaves display and picking to
+       the platform. It is the escape hatch for mobile keyboards and for native form
+       validation, not a second design. -->
+  <label
+    v-if="native"
+    v-bind="wrapperAttrs()"
+    class="ui-date-picker"
+  >
+    <span class="ui-field-label">{{ label }}</span>
+    <input
+      v-bind="controlAttrs()"
+      class="ui-date-picker-native"
+      type="date"
+      :value="model"
+      :min="min"
+      :max="max"
+      :disabled="disabled"
+      :readonly="readonly"
+      :name="name"
+      :form="form"
+      :dir="dir"
+      :aria-invalid="invalid || undefined"
+      @input="updateNative"
+    />
+  </label>
   <div
+    v-else
     ref="scope"
     v-bind="wrapperAttrs()"
     class="ui-date-picker"
@@ -108,7 +139,11 @@ function focusCalendar(event: Event) {
           :aria-labelledby="`${id}-label ${id}-value`"
           :aria-invalid="invalid || undefined"
         >
-          <span :id="`${id}-value`">{{ display || placeholder }}</span>
+          <span
+            :id="`${id}-value`"
+            :class="{ 'is-placeholder': !display }"
+            >{{ display || placeholder }}</span
+          >
           <span
             class="ui-date-picker-chevron"
             aria-hidden="true"
@@ -200,11 +235,22 @@ function focusCalendar(event: Event) {
   min-width: 0;
 }
 
+/* The same value line Select and Combobox draw: one hairline, 45% ink under the
+   gaze, accent while the field is focused or the calendar is open. */
 .ui-date-picker-control {
   display: flex;
+  gap: 2px;
   align-items: center;
-  border: 1px solid var(--ui-line);
-  border-radius: var(--ui-radius);
+  border-bottom: 1px solid var(--ui-line);
+  transition: border-color var(--ui-dur) var(--ui-ease);
+}
+
+.ui-date-picker-control:where(:hover:not(:has(:disabled))) {
+  border-bottom-color: var(--ui-line-strong);
+}
+
+.ui-date-picker-control:focus-within {
+  border-bottom-color: var(--ui-accent);
 }
 
 .ui-date-picker-trigger {
@@ -214,16 +260,70 @@ function focusCalendar(event: Event) {
   justify-content: space-between;
   gap: 12px;
   min-width: 0;
-  padding: 10px 12px;
+  padding: 6px 0 3px;
   border: 0;
-  border-radius: var(--ui-radius);
   background: transparent;
   color: var(--ui-fg);
   font: inherit;
   font-family: var(--ui-font-text);
-  font-size: 14px;
+  font-size: 15px;
   text-align: start;
   cursor: pointer;
+}
+
+.ui-date-picker-trigger .is-placeholder {
+  color: var(--ui-muted);
+}
+
+/* The platform field keeps our value line and its own picker glyph. `appearance`
+   clears Safari's inner rounding, the glyph stays because it is the only thing that
+   opens the platform picker by itself. */
+.ui-date-picker-native {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  padding: 6px 0 3px;
+  border: 0;
+  border-bottom: 1px solid var(--ui-line);
+  border-radius: 0;
+  appearance: none;
+  background: none;
+  color: var(--ui-fg);
+  font: inherit;
+  font-family: var(--ui-font-text);
+  font-size: 15px;
+  line-height: 1.5;
+  transition: border-color var(--ui-dur) var(--ui-ease);
+}
+
+.ui-date-picker-native:where(:hover:not(:disabled)) {
+  border-bottom-color: var(--ui-line-strong);
+}
+
+.ui-date-picker-native:focus {
+  border-bottom-color: var(--ui-accent);
+  outline: none;
+}
+
+.ui-date-picker-native:disabled {
+  color: var(--ui-muted);
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.ui-date-picker-native::-webkit-calendar-picker-indicator {
+  opacity: 0.55;
+  cursor: pointer;
+}
+
+.ui-date-picker-native:disabled::-webkit-calendar-picker-indicator {
+  cursor: not-allowed;
+}
+
+@media (hover: none) {
+  .ui-date-picker-native {
+    font-size: 16px;
+  }
 }
 
 /* The trigger says a layer lives behind it with the same corner Button uses. */
@@ -241,7 +341,18 @@ function focusCalendar(event: Event) {
   transform: rotate(225deg);
 }
 
-.ui-date-picker-clear,
+.ui-date-picker-clear {
+  display: grid;
+  padding: 0 6px;
+  place-items: center;
+  border: 0;
+  background: transparent;
+  color: var(--ui-muted);
+  font: inherit;
+  cursor: pointer;
+  transition: color var(--ui-dur) var(--ui-ease);
+}
+
 .ui-date-picker-close {
   display: grid;
   padding: 8px 12px;
@@ -287,7 +398,7 @@ function focusCalendar(event: Event) {
 
 .ui-date-picker-trigger:disabled,
 .ui-date-picker-clear:disabled {
-  opacity: 0.5;
+  opacity: 0.55;
   cursor: not-allowed;
 }
 
@@ -327,6 +438,7 @@ function focusCalendar(event: Event) {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .ui-date-picker-native,
   .ui-date-picker-chevron,
   .ui-date-picker-clear,
   .ui-date-picker-close {

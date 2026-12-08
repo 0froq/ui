@@ -45,6 +45,10 @@ props:
   - name: max
     type: string
     description: Inclusive maximum selectable date in YYYY-MM-DD form.
+  - name: native
+    type: boolean
+    default: 'false'
+    description: Renders the platform `type="date"` field instead of the calendar popover.
   - name: today
     type: string
     description: Optional caller-supplied YYYY-MM-DD marker; no local-today value is inferred by the component.
@@ -83,7 +87,11 @@ DatePicker displays a locale-formatted field and opens a single-month, six-week 
 
 Selecting a day closes the popover, including selecting the same day again. The picker prevents deselection by clicking the selected day; use the clear button, labeled by `clearLabel`, to set the model to `''` and close the popup. `readonly` still allows opening and browsing but prevents selection and clearing. `disabled` closes the displayed popup and disables the trigger and clear control; it does not automatically rewrite `v-model:open`. That separate boolean model defaults to `false`.
 
-`min`, `max`, and `isDateDisabled` constrain calendar selection. A non-empty invalid Gregorian date, invalid bound, or `min` later than `max` throws a `RangeError`; years 0001 through 9999 are supported. Values supplied externally that fall outside the bounds or match a disabled date are retained rather than corrected. With `name`, DatePicker submits the selected ISO string through a hidden input, optionally associated to a form using `form`. It does not provide native `required`, `min`, or `max` form validation; use `DateInput` or consumer-owned validation if native validation is required.
+`native` swaps the whole affordance for the platform `type="date"` field on the same value line: no calendar popover, no chevrons, display and picking belong to the browser, and `min`, `max`, `name`, `form`, `disabled`, and `readonly` become the platform's own attributes, so native constraint validation works. The calendar copy props are still part of the contract and are unused in that mode. Use it where the platform picker is the better answer: mobile, or a form that relies on native validation.
+
+The trigger draws the same value line Select and Combobox use: one hairline under the value, no box, no radius, 15px `--ui-font-text`, `--ui-line-strong` under the gaze, and `--ui-accent` while focused or open. The empty state shows the placeholder in `--ui-muted`.
+
+`min`, `max`, and `isDateDisabled` constrain calendar selection. A non-empty invalid Gregorian date, invalid bound, or `min` later than `max` throws a `RangeError`; years 0001 through 9999 are supported. Values supplied externally that fall outside the bounds or match a disabled date are retained rather than corrected. With `name`, DatePicker submits the selected ISO string through a hidden input, optionally associated to a form using `form`. The calendar presentation does not provide native `required`, `min`, or `max` form validation; use `native` or consumer-owned validation when native validation is required.
 
 `class` and `style` are applied to the outer field wrapper. Other undeclared attributes are applied to the trigger button; an `id` therefore labels that button, not the hidden input. `name` and `form` are explicit props for the hidden input. The `day` slot receives `{ date, day, selected, disabled, today }` and renders inside a day button, so its content should remain non-interactive.
 

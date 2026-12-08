@@ -45,6 +45,10 @@ props:
   - name: max
     type: string
     description: 可选最晚日期（含），格式为 `YYYY-MM-DD`。
+  - name: native
+    type: boolean
+    default: 'false'
+    description: 渲染平台原生 `type="date"` 字段，不使用日历弹层。
   - name: today
     type: string
     description: 可选的调用方指定日期标记；组件不会自行决定本地今天。
@@ -85,7 +89,11 @@ DatePicker 的日期值是 Gregorian `YYYY-MM-DD` 字符串，空字符串表示
 
 选择日期（包括再次选择当前日期）、清空或关闭都会关闭弹层。打开时焦点进入当前可用日期；Escape、外部点击或关闭按钮会关闭弹层。关闭后焦点返回触发器；由外部交互触发关闭时保留外部目标的焦点。日期网格支持方向键、Enter/Space 与原生 Tab 导航。
 
-提供 `name` 时，组件渲染值为 ISO 日期字符串的隐藏 input，`form` 可指定其关联表单。该字段不提供浏览器原生 `required`、`min` 或 `max` 校验；需要日期输入或原生校验时使用 `DateInput`，或由调用方自行校验。`class` 和 `style` 应用于外层容器；其他未声明属性会传给触发器按钮。portal 默认挂到最近的 `.ui` 容器；自定义 portal 目标需由调用方提供主题 token。SSR 时弹出内容不会渲染，客户端打开后才挂载。组件使用 UI 库 token；引入 `@froq/ui/tokens.css`，并置于带有 `class="ui"` 的元素内。
+`native` 把整个交互换成平台原生的 `type="date"` 字段，表面仍是同一条值线：没有日历弹层，没有自绘 chevron，显示和选择都交给浏览器，`min`、`max`、`name`、`form`、`disabled`、`readonly` 变成平台自带属性，因此原生约束校验可用。日历所需的那几个文案属性仍属于契约，在这个形态下不使用。平台选择器更合适时用它：移动端，或依赖原生校验的表单。
+
+触发器与 Select、Combobox 共用同一条值线：值下方一条细线，没有框、没有圆角，15px `--ui-font-text`，悬停转 `--ui-line-strong`，聚焦或展开时转 `--ui-accent`。空态以 `--ui-muted` 显示 placeholder。
+
+提供 `name` 时，组件渲染值为 ISO 日期字符串的隐藏 input，`form` 可指定其关联表单。日历这一形态不提供浏览器原生 `required`、`min` 或 `max` 校验；需要原生校验时打开 `native`，或由调用方自行校验。`class` 和 `style` 应用于外层容器；其他未声明属性会传给触发器按钮。portal 默认挂到最近的 `.ui` 容器；自定义 portal 目标需由调用方提供主题 token。SSR 时弹出内容不会渲染，客户端打开后才挂载。组件使用 UI 库 token；引入 `@froq/ui/tokens.css`，并置于带有 `class="ui"` 的元素内。
 
 ## 用法
 
