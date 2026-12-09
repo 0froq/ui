@@ -110,7 +110,7 @@ const readout = computed(() => String(Math.round(value.value * 100) / 100))
   border-radius: 1px;
   appearance: none;
   background: var(--ui-accent);
-  transition: height var(--ui-dur) var(--ui-ease);
+  transition: transform var(--ui-dur) var(--ui-ease);
 }
 
 .ui-slider-control::-moz-range-thumb {
@@ -119,25 +119,26 @@ const readout = computed(() => String(Math.round(value.value * 100) / 100))
   border: 0;
   border-radius: 1px;
   background: var(--ui-accent);
-  transition: height var(--ui-dur) var(--ui-ease);
+  transition: transform var(--ui-dur) var(--ui-ease);
 }
 
+/* The capsule grows from its own centre. Changing the height instead pushed the top
+   and the bottom apart at different rates, because the centring margin snapped while
+   the height animated. */
 .ui-slider-control:hover:not(:disabled)::-webkit-slider-thumb {
-  height: 18px;
-  margin-block-start: -9px;
+  transform: scaleY(1.3);
 }
 
 .ui-slider-control:hover:not(:disabled)::-moz-range-thumb {
-  height: 18px;
+  transform: scaleY(1.3);
 }
 
 .ui-slider-control:active:not(:disabled)::-webkit-slider-thumb {
-  height: 22px;
-  margin-block-start: -11px;
+  transform: scaleY(1.6);
 }
 
 .ui-slider-control:active:not(:disabled)::-moz-range-thumb {
-  height: 22px;
+  transform: scaleY(1.6);
 }
 
 .ui-slider-control:focus-visible {

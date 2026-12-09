@@ -33,7 +33,7 @@ events:
     description: Native cancel event forwarded to the file input. It is not treated as a change with an empty file list.
 ---
 
-FileUpload renders one box with a visible `label`. Empty, the box is a dashed target holding `chooseText` and an optional `hint`; once files are chosen it closes to a solid line and lists each file as a kind badge, the name, and the size. The badge comes from the extension (`PDF`, `IMG`, `SHEET`, `CODE`, …); a short unknown extension is shown as-is and anything longer reads `FILE`.
+FileUpload renders one box with a visible `label`. Empty, the box is a dashed target holding `chooseText` and an optional `hint`; once files are chosen it closes to a solid line and lists each file as a kind badge, the name, and the size. The swap is animated: the state that goes away collapses to zero height while the one that arrives grows, so the box does not jump. The badge comes from the extension (`PDF`, `IMG`, `SHEET`, `CODE`, …); a short unknown extension is shown as-is and anything longer reads `FILE`.
 
 It has no `v-model`; listen for the component `change` event to receive a `File[]`. The `clear()` method is exposed on the component instance. Changing `resetKey` or calling `clear()` empties the native input and emits `change` with `[]`. The native input covers the whole box at zero opacity, so a click anywhere, a drop, and the keyboard all reach the real control.
 

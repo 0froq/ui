@@ -54,40 +54,56 @@ defineExpose({ clear })
         :multiple="multiple"
         @change="change"
       />
-      <template v-if="!files.length">
-        <span class="ui-file-choose">{{ chooseText }}</span>
-        <span
-          v-if="hint"
-          class="ui-file-hint"
-          >{{ hint }}</span
-        >
-      </template>
-      <template v-else>
-        <span
-          v-for="file in files"
-          :key="`${file.name}:${file.size}:${file.lastModified}`"
-          class="ui-file-row"
-        >
+      <!-- Both states stay mounted so the box can animate between them. The one
+           that is collapsed is zero height and hidden from the a11y tree, so the
+           label never announces the state you cannot see. -->
+      <span
+        class="ui-file-collapse"
+        :class="{ 'is-collapsed': files.length > 0 }"
+        :aria-hidden="files.length > 0 || undefined"
+      >
+        <span class="ui-file-empty">
+          <span class="ui-file-choose">{{ chooseText }}</span>
           <span
-            class="ui-file-kind"
-            aria-hidden="true"
-            >{{ fileKind(file.name) }}</span
+            v-if="hint"
+            class="ui-file-hint"
+            >{{ hint }}</span
           >
-          <span class="ui-file-name">{{ file.name }}</span>
-          <span class="ui-file-size">{{ fileSize(file.size) }}</span>
         </span>
-        <button
-          type="button"
-          class="ui-file-clear"
-          :aria-label="clearLabel"
-          @click.stop.prevent="clear"
-        >
+      </span>
+      <span
+        class="ui-file-collapse"
+        :class="{ 'is-collapsed': files.length === 0 }"
+        :aria-hidden="files.length === 0 || undefined"
+      >
+        <span class="ui-file-list">
           <span
-            class="ui-file-cross"
-            aria-hidden="true"
-          />
-        </button>
-      </template>
+            v-for="file in files"
+            :key="`${file.name}:${file.size}:${file.lastModified}`"
+            class="ui-file-row"
+          >
+            <span
+              class="ui-file-kind"
+              aria-hidden="true"
+              >{{ fileKind(file.name) }}</span
+            >
+            <span class="ui-file-name">{{ file.name }}</span>
+            <span class="ui-file-size">{{ fileSize(file.size) }}</span>
+          </span>
+        </span>
+      </span>
+      <button
+        type="button"
+        class="ui-file-clear"
+        :aria-label="clearLabel"
+        :aria-hidden="files.length === 0 || undefined"
+        @click.stop.prevent="clear"
+      >
+        <span
+          class="ui-file-cross"
+          aria-hidden="true"
+        />
+      </button>
     </span>
   </label>
 </template>
@@ -110,7 +126,6 @@ defineExpose({ clear })
 .ui-file-frame {
   position: relative;
   display: grid;
-  gap: 0.3em;
   padding: 0.9em 1em;
   border: 1px dashed var(--ui-line);
   border-radius: var(--ui-radius);
@@ -119,8 +134,41 @@ defineExpose({ clear })
   font-size: 15px;
   line-height: 1.5;
   transition:
+    padding var(--ui-dur) var(--ui-ease),
     border-color var(--ui-dur) var(--ui-ease),
     background-color var(--ui-dur) var(--ui-ease);
+}
+
+/* A height the browser can animate: the row track goes from one fraction to zero while
+   the content keeps its own size and gets clipped. */
+.ui-file-collapse {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition: grid-template-rows var(--ui-dur) var(--ui-ease);
+}
+
+.ui-file-collapse.is-collapsed {
+  grid-template-rows: 0fr;
+}
+
+.ui-file-collapse > * {
+  min-height: 0;
+  overflow: hidden;
+  transition: opacity var(--ui-dur) var(--ui-ease);
+}
+
+.ui-file-collapse.is-collapsed > * {
+  opacity: 0;
+}
+
+.ui-file-empty {
+  display: grid;
+  gap: 0.3em;
+}
+
+.ui-file-list {
+  display: grid;
+  gap: 0.3em;
 }
 
 .ui-file-frame:hover {
@@ -217,8 +265,8 @@ defineExpose({ clear })
 
 .ui-file-clear {
   position: absolute;
-  inset-block-start: 0.5em;
-  inset-inline-end: 0.5em;
+  inset-block-start: 0.55em;
+  inset-inline-end: 0.55em;
   display: grid;
   padding: 0.25em;
   place-items: center;
@@ -227,7 +275,14 @@ defineExpose({ clear })
   background: none;
   color: var(--ui-muted);
   cursor: pointer;
-  transition: color var(--ui-dur) var(--ui-ease);
+  transition:
+    color var(--ui-dur) var(--ui-ease),
+    opacity var(--ui-dur) var(--ui-ease);
+}
+
+.ui-file-frame:not(.is-filled) .ui-file-clear {
+  opacity: 0;
+  pointer-events: none;
 }
 
 .ui-file-clear:hover,
@@ -271,6 +326,8 @@ defineExpose({ clear })
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .ui-file-collapse,
+  .ui-file-collapse > *,
   .ui-file-frame,
   .ui-file-clear {
     transition: none;
