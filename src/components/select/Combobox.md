@@ -70,7 +70,7 @@ The `name` prop submits the selected identifier(s), not the search text. Undecla
 
 By default, the option list is teleported to the nearest consumer ancestor with class `.ui`; without one, it renders inline on the client. Import `tokens.css` and provide the `.ui` scope. A custom `portalTo` target must exist and provide the consumer's theme and UI tokens.
 
-The field matches the Select trigger exactly: one hairline under the value, no box, no radius, 15px `--ui-font-text`, `--ui-line-strong` under the gaze, and `--ui-accent` while focused. The clear cross and the chevron sit inside that line, so the surface carries no frame of its own. Clicking the field opens the list, as Select's trigger does; the chevron toggles it. Focusing the field does not open the list, so tabbing through a form leaves it closed.
+The field matches the Select trigger exactly: one hairline under the value, no box, no radius, 15px `--ui-font-text`, `--ui-line-strong` under the gaze, and `--ui-accent` while focused. The clear cross and the chevron sit inside that line, so the surface carries no frame of its own. Clicking the field opens the list, as Select's trigger does; the chevron toggles it. Focusing the field does not open the list, so tabbing through a form leaves it closed. The field fills its container up to 16rem. The list is at least that wide, grows to fit its longest row, and stops at the viewport.
 
 Because that surface is shared with Select, the placeholder is the only thing that tells a sighted pointer user this field takes typing. Write it as an action, `Search frameworks` or `Type to filter`, never as a statement like `Select a framework`; a statement makes an empty Combobox and an empty Select look the same.
 

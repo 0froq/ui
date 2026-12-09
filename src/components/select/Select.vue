@@ -124,6 +124,7 @@ function preventRepeatedSelection(event: MouseEvent): void {
                  list has to be told again or its checked bar falls back to the theme. -->
             <FloatingWindow
               kind="list"
+              class="ui-select-content"
               :style="accent ? { '--ui-accent': accent } : undefined"
             >
               <SelectViewport>
@@ -349,7 +350,7 @@ function preventRepeatedSelection(event: MouseEvent): void {
 .ui-field {
   display: grid;
   gap: 8px;
-  max-width: 20rem;
+  max-width: 16rem;
 }
 
 .ui-field-label {
@@ -358,5 +359,19 @@ function preventRepeatedSelection(event: MouseEvent): void {
   font-size: 11px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
+}
+</style>
+
+<!-- The list teleports past this scope, and it has to beat the window's own width,
+     so the override is global and names the window class. At least the trigger's width,
+     wider only when a row needs it, and never wider than the viewport. -->
+<style>
+.ui-window.is-list.ui-select-content {
+  /* The fallback holds until reka measures the trigger and sets this inline. */
+  --reka-select-trigger-width: 9.5rem;
+
+  width: max-content;
+  min-width: min(var(--reka-select-trigger-width), calc(100vw - 24px));
+  max-width: calc(100vw - 24px);
 }
 </style>

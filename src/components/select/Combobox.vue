@@ -237,6 +237,7 @@ function clear() {
   display: grid;
   gap: 8px;
   min-width: 0;
+  max-width: 16rem;
 }
 
 .ui-combobox-head {
@@ -433,10 +434,15 @@ function clear() {
 
 <!-- The window teleports past the component scope, so its size override is global. -->
 <style>
-/* The searchable list is wider than a menu and stops shorter than the viewport. The
-   window class is in the selector so this outranks the window's own limits. */
+/* At least the field's width, wider only when a row needs it, and never wider than the
+   viewport. The window class is in the selector so this outranks the window's own limits. */
 .ui-window.is-list.ui-combobox-content {
-  width: min(20rem, calc(100vw - 24px));
+  /* The fallback holds until reka measures the field and sets this inline. */
+  --reka-combobox-trigger-width: 9.5rem;
+
+  width: max-content;
+  min-width: min(var(--reka-combobox-trigger-width), calc(100vw - 24px));
+  max-width: calc(100vw - 24px);
   max-height: min(20rem, calc(100dvh - 24px));
 }
 </style>

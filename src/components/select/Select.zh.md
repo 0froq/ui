@@ -74,7 +74,7 @@ const tone = ref('plain')
 
 ## 外观
 
-两种模式绘制同一个表面，使用安静控件的字号：`--ui-font-text`、14px，与 Pick 的文字同级。默认是细线下划线；设置 `framed` 时改为完整 `--ui-line` 描边，并采用 Combobox 的 2px 控件圆角。箭头沿用 Button 给浮层触发按钮的标记，距行末 12px，尾部 28px padding 为它留位；箭头忽略指针事件，鼠标、键盘、触摸和辅助技术交互仍由 select 处理。悬停时线抬到 45% 墨色，聚焦和自定义列表展开时变为 `--ui-accent`，禁用时文字为 `--ui-muted`。表面上不使用 token 之外的颜色。
+两种模式绘制同一个表面，使用安静控件的字号：`--ui-font-text`、14px，与 Pick 的文字同级。默认是细线下划线；设置 `framed` 时改为完整 `--ui-line` 描边，并采用 Combobox 的 2px 控件圆角。箭头沿用 Button 给浮层触发按钮的标记，距行末 12px，尾部 28px padding 为它留位；箭头忽略指针事件，鼠标、键盘、触摸和辅助技术交互仍由 select 处理。悬停时线抬到 45% 墨色，聚焦和自定义列表展开时变为 `--ui-accent`，禁用时文字为 `--ui-muted`。表面上不使用 token 之外的颜色。字段撑满容器，最宽 16rem。列表至少和字段一样宽，某行更长时再加宽，但不超过视口。
 
 自定义列表与 Menu 相同：`--ui-line` 细线、圆角 0、无阴影、12px `--ui-font-meta`。高亮行为 `--ui-fg` 文字加 6% `--ui-fg` 底色。选中行保持 `--ui-fg` 文字，并在起始侧槽位放 3px `--ui-accent` 竖条。选中和禁用是独立状态。方向键、文字搜索、Enter/Space、Esc 及点击外部关闭由 Reka UI 处理。下拉内容即使通过 portal 渲染，也保留在控件的 token 作用域内。减少动态效果设置会禁用自定义列表的过渡。见[语言](/docs/language)。
 
