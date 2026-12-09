@@ -1,18 +1,14 @@
 <script setup lang="ts">
 import CheckboxDemo from '../../../../src/components/checkbox/Checkbox.demo.vue'
 import ChoiceDemo from '../../../../src/components/radio/Choice.demo.vue'
-import ChoiceCircleDemo from '../../../../src/components/radio/ChoiceCircle.demo.vue'
 import RadioGroupDemo from '../../../../src/components/radio/RadioGroup.demo.vue'
-import SegmentedControlDemo from '../../../../src/components/radio/SegmentedControl.demo.vue'
 import ToggleDemo from '../../../../src/components/toggle/Toggle.demo.vue'
 
 /** Batch 4 of the appearance review: the marks that say something is selected. */
 const choice = [
   { name: 'Checkbox', demo: CheckboxDemo },
   { name: 'RadioGroup', demo: RadioGroupDemo },
-  { name: 'Choice', demo: ChoiceDemo },
-  { name: 'ChoiceCircle', demo: ChoiceCircleDemo },
-  { name: 'SegmentedControl', demo: SegmentedControlDemo },
+  { name: 'Choice', note: 'rule, circle and framed are one component.', demo: ChoiceDemo },
   { name: 'Toggle', note: 'Reviewed already. Here as the reference.', demo: ToggleDemo },
 ]
 </script>

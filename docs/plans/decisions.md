@@ -90,7 +90,7 @@ decision: 每个组件先给外观（组件加 demo 摆到站上），维护者�
 | 1 字段表面 | TextInput、TextArea、NumberInput、FileUpload、FormField、Slider，加 Select 触发、Combobox 输入、DatePicker 触发与原生形态 | 十件穿同一个字段表面，改一处全动 |
 | 2 列表窗口与行 | FloatingWindow、MenuItems、Menu、ContextMenu、Select 列表、Combobox 列表、Pick、ScrollSelect | 一个窗口两档、一套行语言，胶囊与 6% 底色共用 |
 | 3 动作框 | Button、IconButton、ToggleButton、ToggleIconButton | 虚线框、当前色、转角标记，四个共用一套 |
-| 4 选择标记 | Checkbox、RadioGroup、SegmentedControl、Choice、ChoiceCircle、Toggle、WordSwap | 方框、圆环、下划线、滑轨，都在表达「选中」 |
+| 4 选择标记 | Checkbox、RadioGroup、Choice、Toggle、WordSwap | 方框、圆框、词的三种标记，都在表达「选中」 |
 | 5 模态外壳 | DialogFrame、Dialog、AlertDialog、Drawer | 一个外壳四个用法，标题、关闭、页脚共用 |
 | 6 浮层面板 | Tooltip、HoverCard、Popover、DatePicker 面板 | 都要接到 FloatingWindow 的 panel 档，现在那档没人用 |
 | 7 正文排版 | Prose 加 25 个元素组件 | 一套排版，26 个一起看才看得出节奏 |
@@ -251,3 +251,9 @@ status: settled
 edges: needs->E6
 evidence: DatePicker 的箭头会转、面板却看不见。面板确实挂载了（日历 320×355，位置正确），但 computed z-index 是 `auto`，被文档站 `.l-shell`（`position: relative; z-index: 1`）盖住。两层原因：reka 的 PopperContent 把内容元素 `getComputedStyle(el).zIndex` 抄到外层 wrapper 上，静止元素算出来是 `auto`；而那层内容 div 是 reka 自己的模板画的，不带本组件的 scope 标记，所以写在 `<style scoped>` 里的 `position` 和 `z-index` 根本落不到它身上。用了 `as-child` 的 Select、Combobox、Menu 不受影响，浮动样式直接落在 `.ui-window` 上
 decision: 不经 `as-child` 的 popper 内容类（`.ui-popover-content`、`.ui-tooltip-content`、`.ui-hover-card-content`、`.ui-date-picker-content`）的表面规则写在非 scoped 的 `<style>` 里，并显式带 `position: relative` 和 `z-index: 1001`，让 computed 值回到 1001 被抄到 wrapper 上；新加这类面板时同样要写
+
+## E25  三个单选标记收成 Choice 的三种 flavor
+status: settled
+edges: needs->E16
+evidence: Choice、ChoiceCircle、SegmentedControl 都是「从一排里选一个」，底层都是单选，标记分别是滑动横线、手绘椭圆、按钮框；维护者要求前两个合成一个并在 prop 上区分，第三个调一下样式也能收进来
+decision: 收到 `Choice`，用 `flavor`：`rule`（默认，滑动的 accent 线）、`circle`（手绘圈）、`framed`（按钮表面，含横排与竖排）；删掉 `ChoiceCircle` 与 `SegmentedControl` 及其文档和导出；`name` 用隐藏 input 提交值，但它不是原生 radio，必填校验仍归 `RadioGroup`；`dir` 与 `loop` 没有带过来，方向键始终循环

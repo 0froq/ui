@@ -36,7 +36,7 @@ RadioGroup 渲染原生 `<fieldset>` 和 `<legend>`，内部是带标签的 radi
 
 未声明的属性会应用到根 fieldset，而不是每个 input。根 `id` 属于 fieldset；每个 input 都通过外层原生 label 与文字关联，调用方无需为 input 提供 ID。组件没有自定义插槽或事件。重置原生表单不会更新 Vue 模型，消费端也需要重置自己的状态。
 
-与不包含原生表单值或必填校验的自定义按钮单选控件 `Choice`、`ChoiceCircle` 不同，RadioGroup 提供原生 radio input 和表单行为。它不会自动迁移或替换这些组件的 API。
+与不包含原生表单控件或必填校验的自定义按钮单选 `Choice` 不同，RadioGroup 提供原生 radio input 和表单行为。它不会自动迁移或替换那个组件的 API。
 
 ## 用法
 

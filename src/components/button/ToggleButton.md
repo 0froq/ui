@@ -30,7 +30,7 @@ slots:
 
 ToggleButton is a state, not an action. Activating it flips a boolean the caller owns through `v-model` and announces itself with `aria-pressed`. The frame follows the same ladder as `Button`: `--ui-line` at rest, `currentColor` on hover, `--ui-fg` when pressed. Pressed, the label takes the `tone` colour and the surface gets a 10% wash of it, which is what makes `tone` readable on a framed button. Provide `off` and `on` slots to swap the word between states (they share one grid cell so the button keeps a stable width), or a single default slot for a label that does not change.
 
-For a one-shot action use `Button`; for an icon-only version of this state use `ToggleIconButton`; for one value out of a short set use `SegmentedControl`.
+For a one-shot action use `Button`; for an icon-only version of this state use `ToggleIconButton`; for one value out of a short set use `Choice` with `flavor="framed"`.
 
 ## Usage
 

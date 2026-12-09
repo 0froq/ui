@@ -36,7 +36,7 @@ The `name` is the actual native form submission key. If it is omitted or empty, 
 
 Undeclared attributes are applied to the root fieldset, not to each input. The root `id` belongs to the fieldset; each input is associated with its text through a wrapping native label, so callers do not need to provide input IDs. The component has no custom slots or events. Resetting the native form does not update the Vue model; the consumer must reset its state as well.
 
-Unlike `Choice` and `ChoiceCircle`, which are custom button radio controls without native form values or required validation, RadioGroup provides native radio inputs and form behavior. It does not automatically migrate or replace the APIs of those components.
+Unlike `Choice`, a custom button radio without native form controls or required validation, RadioGroup provides native radio inputs and form behavior. It does not automatically migrate or replace that component's API.
 
 ## Usage
 
