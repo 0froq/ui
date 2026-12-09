@@ -404,6 +404,10 @@ function focusCalendar(event: Event) {
 
 .ui-date-picker-content {
   z-index: 1001;
+  /* Reka copies this element's computed z-index onto the popper wrapper, and a
+     static element computes to `auto`. Positioned here so the wrapper lands at
+     1001 instead of being painted under the page shell. */
+  position: relative;
   box-sizing: border-box;
   width: min(22rem, calc(100vw - 24px));
   max-height: calc(100dvh - 24px);

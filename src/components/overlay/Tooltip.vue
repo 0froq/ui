@@ -76,6 +76,11 @@ const delay = computed(() =>
 .ui-tooltip-content {
   box-sizing: border-box;
   z-index: 1001;
+  /* Reka copies this element's computed z-index onto the popper wrapper, and a
+     static element computes to `auto`. Positioned here so the wrapper lands at
+     1001 instead of being painted under the page shell. */
+  position: relative;
+
   max-width: min(24rem, calc(100vw - 24px));
   padding: 6px 10px;
   overflow-wrap: anywhere;
