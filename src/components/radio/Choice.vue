@@ -326,8 +326,10 @@ onBeforeUnmount(() => {
     background-color var(--ui-dur) var(--ui-ease);
 }
 
+/* Dimmer than an unselected word, which is already muted. The colour stays, so a
+   chosen word in a locked group is still the chosen one, only faded. */
 .ui-choice-word:disabled {
-  color: var(--ui-muted);
+  opacity: 0.4;
   cursor: not-allowed;
 }
 
@@ -345,7 +347,7 @@ onBeforeUnmount(() => {
   padding: 4px 8px;
 }
 
-.is-rule .ui-choice-word:hover,
+.is-rule .ui-choice-word:hover:not(:disabled),
 .is-rule .ui-choice-word.is-active {
   color: var(--ui-fg);
 }
@@ -375,7 +377,7 @@ onBeforeUnmount(() => {
   text-transform: uppercase;
 }
 
-.is-circle .ui-choice-word:hover,
+.is-circle .ui-choice-word:hover:not(:disabled),
 .is-circle .ui-choice-word:focus-visible,
 .is-circle .ui-choice-word.is-active {
   color: var(--ui-fg);
