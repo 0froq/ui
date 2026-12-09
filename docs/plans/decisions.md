@@ -246,8 +246,8 @@ edges: needs->E1
 evidence: 原来只有一条 1px 灰线和 3×14px 的 accent 胶囊，看不出已走了多少，也读不到当前值；维护者要求「加一些交互细节和设计感」
 decision: 滑块左侧那一段改成 `--ui-line-strong`（WebKit 用内联 `--ui-slider-filled` 百分比画渐变，Firefox 用 `::-moz-range-progress`），右侧留 `--ui-line`；胶囊悬停长到 18px、拖动中 22px，过渡 `var(--ui-dur)`；标签行右端加 11px 等宽数值读数，`aria-hidden`，因为原生 range 自己播报；禁用时胶囊转 `--ui-muted` 并整件降到 0.55
 
-## E24  传送到 popper 面板的样式必须是定位元素
+## E24  传送到 popper 面板的样式必须是定位元素，且不能写在 scoped 里
 status: settled
 edges: needs->E6
-evidence: DatePicker 的箭头会转、面板却看不见。根因在 reka 的 PopperContent：它把内容元素 `getComputedStyle(el).zIndex` 抄到外层 wrapper 上，而静止元素的 computed z-index 是 `auto`，于是 wrapper 以 auto 参与根层叠上下文，被文档站 `.l-shell`（`position: relative; z-index: 1`）整个盖住。用了 `as-child` 的 Select、Combobox、Menu 不受影响，因为浮动样式直接落在 `.ui-window` 上、它自带 z-index
-decision: 所有不经 `as-child` 的 popper 内容类（`.ui-popover-content`、`.ui-tooltip-content`、`.ui-hover-card-content`、`.ui-date-picker-content`）都显式写 `position: relative`，让 computed z-index 回到 1001 并被抄到 wrapper 上；新加这类面板时同样要写
+evidence: DatePicker 的箭头会转、面板却看不见。面板确实挂载了（日历 320×355，位置正确），但 computed z-index 是 `auto`，被文档站 `.l-shell`（`position: relative; z-index: 1`）盖住。两层原因：reka 的 PopperContent 把内容元素 `getComputedStyle(el).zIndex` 抄到外层 wrapper 上，静止元素算出来是 `auto`；而那层内容 div 是 reka 自己的模板画的，不带本组件的 scope 标记，所以写在 `<style scoped>` 里的 `position` 和 `z-index` 根本落不到它身上。用了 `as-child` 的 Select、Combobox、Menu 不受影响，浮动样式直接落在 `.ui-window` 上
+decision: 不经 `as-child` 的 popper 内容类（`.ui-popover-content`、`.ui-tooltip-content`、`.ui-hover-card-content`、`.ui-date-picker-content`）的表面规则写在非 scoped 的 `<style>` 里，并显式带 `position: relative` 和 `z-index: 1001`，让 computed 值回到 1001 被抄到 wrapper 上；新加这类面板时同样要写

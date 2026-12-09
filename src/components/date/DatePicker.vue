@@ -402,30 +402,6 @@ function focusCalendar(event: Event) {
   cursor: not-allowed;
 }
 
-.ui-date-picker-content {
-  z-index: 1001;
-  /* Reka copies this element's computed z-index onto the popper wrapper, and a
-     static element computes to `auto`. Positioned here so the wrapper lands at
-     1001 instead of being painted under the page shell. */
-  position: relative;
-  box-sizing: border-box;
-  width: min(22rem, calc(100vw - 24px));
-  max-height: calc(100dvh - 24px);
-  padding: 12px;
-  overflow-y: auto;
-  border: 0;
-  border-radius: var(--ui-radius);
-  background: var(--ui-bg);
-  box-shadow: 0 0 0 1px var(--ui-line);
-  color: var(--ui-fg);
-  font-family: var(--ui-font-text);
-  font-size: 14px;
-}
-
-.ui-date-picker-content :deep(.ui-calendar) {
-  width: 100%;
-}
-
 .ui-date-picker-close {
   display: block;
   margin-block-start: 8px;
@@ -448,5 +424,32 @@ function focusCalendar(event: Event) {
   .ui-date-picker-close {
     transition: none;
   }
+}
+</style>
+
+<!-- The calendar panel teleports into reka's own template, which carries no scope
+     attribute, so these rules are global. `position` is load-bearing: reka copies this
+     element's computed z-index onto the popper wrapper, and a static element computes
+     to `auto`, which the page shell paints over. -->
+<style>
+.ui-date-picker-content {
+  box-sizing: border-box;
+  position: relative;
+  z-index: 1001;
+  width: min(22rem, calc(100vw - 24px));
+  max-height: calc(100dvh - 24px);
+  padding: 12px;
+  overflow-y: auto;
+  border: 0;
+  border-radius: var(--ui-radius);
+  background: var(--ui-bg);
+  box-shadow: 0 0 0 1px var(--ui-line);
+  color: var(--ui-fg);
+  font-family: var(--ui-font-text);
+  font-size: 14px;
+}
+
+.ui-date-picker-content .ui-calendar {
+  width: 100%;
 }
 </style>
