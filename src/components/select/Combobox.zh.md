@@ -70,7 +70,7 @@ Combobox 用于在固定选项中搜索和选择，不支持自由创建选项�
 
 `option` 插槽接收 `{ option, selected }`，用于替换选项标签；不要放入按钮等交互后代。`empty` 插槽用于替换无匹配结果提示。组件的选项列表默认 Teleport 到最近的消费者 `class="ui"` 元素；找不到时以内联方式渲染。自定义 `portalTo` 目标需由调用方提供 UI token 和主题样式。样式和字体作用域由调用方提供；组件不会自行添加 `.ui`。
 
-输入框与 Select 触发面完全相同：值下方一条细线，没有框、没有圆角，15px `--ui-font-text`，悬停转 `--ui-line-strong`，聚焦转 `--ui-accent`。清除叉和 chevron 都落在这条线上，表面不再自带边框。
+输入框与 Select 触发面完全相同：值下方一条细线，没有框、没有圆角，15px `--ui-font-text`，悬停转 `--ui-line-strong`，聚焦转 `--ui-accent`。清除叉和 chevron 都落在这条线上，表面不再自带边框。点击输入区域会打开列表，和 Select 的触发面一样；chevron 负责开关。仅聚焦不会打开，所以用 Tab 走过一个表单时列表保持收起。
 
 正因为和 Select 共用同一个表面，placeholder 是鼠标用户唯一能看出「这里可以打字」的地方。它必须写成动作（「搜索框架」「输入以筛选」），不要写成陈述（「选择一个框架」）；用陈述时空的 Combobox 和空的 Select 会长得一样。
 

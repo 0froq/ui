@@ -134,11 +134,15 @@ function clear() {
         >{{ selectedValues.length }}</span
       >
     </div>
+    <!-- Clicking the field opens the list, the way Select's whole trigger does. The
+         chevron still toggles. Focus alone does not open it, so tabbing through a form
+         leaves the list closed. -->
     <ComboboxRoot
       :model-value="value"
       :open="open && !disabled"
       :multiple="multiple"
       :disabled="disabled"
+      open-on-click
       :ignore-filter="ignoreFilter || multiple"
       :name="name"
       :dir="dir"
