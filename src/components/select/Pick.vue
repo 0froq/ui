@@ -254,7 +254,7 @@ watch(
   inset-inline-start: 0;
   width: 3px;
   height: 10px;
-  border-radius: 1px;
+  border-radius: var(--ui-radius-sm);
   background: var(--ui-line);
   content: '';
   transform: translate(-30%, -50%);

@@ -430,7 +430,7 @@ onBeforeUnmount(() => resizeObserver?.disconnect())
   width: 3px;
   height: 14px;
   max-height: calc(100% - 12px);
-  border-radius: 1px;
+  border-radius: var(--ui-radius-sm);
   background: var(--ui-accent);
   transform: translate(-30%, -50%);
   content: '';

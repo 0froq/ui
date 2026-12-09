@@ -182,7 +182,7 @@ const parts = computed(() =>
   inset-inline-start: 0;
   width: 3px;
   height: 10px;
-  border-radius: 1px;
+  border-radius: var(--ui-radius-sm);
   background: var(--ui-accent);
   transform: translate(-30%, -50%);
 }

@@ -107,7 +107,7 @@ const readout = computed(() => String(Math.round(value.value * 100) / 100))
   height: 14px;
   margin-block-start: -7px;
   border: 0;
-  border-radius: 1px;
+  border-radius: var(--ui-radius-sm);
   appearance: none;
   background: var(--ui-accent);
   transition: transform var(--ui-dur) var(--ui-ease);
@@ -117,7 +117,7 @@ const readout = computed(() => String(Math.round(value.value * 100) / 100))
   width: 3px;
   height: 14px;
   border: 0;
-  border-radius: 1px;
+  border-radius: var(--ui-radius-sm);
   background: var(--ui-accent);
   transition: transform var(--ui-dur) var(--ui-ease);
 }
