@@ -51,8 +51,8 @@ const { wrapperAttrs, controlAttrs } = useControlAttrs()
   clip: rect(0 0 0 0);
 }
 
-/* The frame is a hairline until the box is met or taken: --ui-fg while hovered or
-   checked, --ui-accent for the dot inside. */
+/* The frame is a hairline until the box is met or taken. Checked, it holds a smaller
+   copy of itself: the same square, not a dot, since the round mark belongs to the radio. */
 .ui-check-mark {
   display: grid;
   flex: none;
@@ -65,9 +65,9 @@ const { wrapperAttrs, controlAttrs } = useControlAttrs()
 }
 
 .ui-check-mark::after {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
+  width: 8px;
+  height: 8px;
+  border-radius: var(--ui-radius-sm);
   background: var(--ui-accent);
   content: '';
   opacity: 0;
