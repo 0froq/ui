@@ -287,8 +287,8 @@ function preventRepeatedSelection(event: MouseEvent): void {
   align-items: center;
   gap: 8px;
   margin: 0;
-  padding-block: 6px;
-  padding-inline: 10px;
+  padding-block: 0.5em;
+  padding-inline: 0.75em;
   border-radius: 0;
   color: var(--ui-muted);
   outline: none;

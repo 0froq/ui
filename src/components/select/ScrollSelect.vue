@@ -508,7 +508,7 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', onOutside))
    floating lists in Menu/Select use. */
 .is-open .ui-scroll-select-option {
   height: 24px;
-  padding: 0 10px;
+  padding: 0 0.75em;
 }
 
 .ui-scroll-select-word {
