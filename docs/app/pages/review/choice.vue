@@ -8,7 +8,7 @@ import ToggleDemo from '../../../../src/components/toggle/Toggle.demo.vue'
 const choice = [
   { name: 'Checkbox', demo: CheckboxDemo },
   { name: 'RadioGroup', demo: RadioGroupDemo },
-  { name: 'Choice', note: 'rule, circle and framed are one component.', demo: ChoiceDemo },
+  { name: 'Choice', note: 'A line or a ring, in a row or a column.', demo: ChoiceDemo },
   { name: 'Toggle', note: 'Reviewed already. Here as the reference.', demo: ToggleDemo },
 ]
 </script>

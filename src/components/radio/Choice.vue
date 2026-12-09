@@ -8,6 +8,7 @@ interface Rule {
   left: number
   top: number
   width: number
+  height: number
 }
 
 const props = withDefaults(
@@ -15,10 +16,11 @@ const props = withDefaults(
     options: ChoiceOption<T>[]
     label?: string
     disabled?: boolean
-    /** `rule` slides an accent line under the word, `circle` draws a ring around it,
-     *  `framed` paints the button surface. */
-    flavor?: 'rule' | 'circle' | 'framed'
+    /** `rule` slides a line along the word, `circle` draws a ring around it. */
+    flavor?: 'rule' | 'circle'
     orientation?: 'horizontal' | 'vertical'
+    /** The line and the ring. Defaults to the accent. */
+    color?: string
     /** Submits the chosen value through a hidden input. Not a native radio. */
     name?: string
   }>(),
@@ -37,7 +39,7 @@ const { values, signature, isDisabled, tabindex, onKeydown } = useChoice(
 const words: HTMLElement[] = []
 const optionsRow = ref<HTMLElement>()
 const mark = ref<HTMLElement>()
-const rest = reactive({ x: 0, y: 0, w: 0 })
+const rest = reactive({ x: 0, y: 0, w: 0, h: 0 })
 const box = reactive({ x: 0, y: 0, w: 0, h: 0 })
 const placed = ref(false)
 const drawn = ref(0)
@@ -53,16 +55,17 @@ function wordOf(value: T): HTMLElement | undefined {
   )
 }
 
-/* Measure the span inside the button, relative to the options row, so the rule hugs the word
-   rather than the taller padded button. */
-function measure(word: HTMLElement, left?: number, width?: number): Rule {
+/* The line sits against the word: under it in a row, at its leading edge in a column. The
+   gap keeps it off the glyphs either way. */
+const gap = 6
+function measure(word: HTMLElement): Rule {
   const row = optionsRow.value?.getBoundingClientRect()
   const rect = word.getBoundingClientRect()
-  return {
-    left: left ?? rect.left - (row?.left ?? 0),
-    top: rect.bottom - (row?.top ?? 0) + 3,
-    width: width ?? rect.width,
-  }
+  const left = rect.left - (row?.left ?? 0)
+  const top = rect.top - (row?.top ?? 0)
+  if (props.orientation === 'vertical')
+    return { left: left - gap, top, width: 1, height: rect.height }
+  return { left, top: rect.bottom - (row?.top ?? 0) + 3, width: rect.width, height: 1 }
 }
 
 function current(el: HTMLElement): Rule {
@@ -71,11 +74,19 @@ function current(el: HTMLElement): Rule {
     left: el.offsetLeft,
     top: el.offsetTop,
     width: Number.parseFloat(style.width) || el.offsetWidth,
+    height: Number.parseFloat(style.height) || el.offsetHeight,
   }
 }
 
 function frame(rule: Rule, offset: number, easing: string): Keyframe {
-  return { left: `${rule.left}px`, top: `${rule.top}px`, width: `${rule.width}px`, offset, easing }
+  return {
+    left: `${rule.left}px`,
+    top: `${rule.top}px`,
+    width: `${rule.width}px`,
+    height: `${rule.height}px`,
+    offset,
+    easing,
+  }
 }
 
 function settle(): void {
@@ -88,6 +99,7 @@ function settle(): void {
   rest.x = rule.left
   rest.y = rule.top
   rest.w = rule.width
+  rest.h = rule.height
   placed.value = true
 }
 
@@ -113,16 +125,33 @@ function travel(from: T, to: T): void {
     return
   }
   const start = motion?.playState === 'running' ? current(el) : measure(a)
+  const end = measure(b)
   motion?.cancel()
   settle()
   if (prefersReducedMotion()) return
-  const left = Math.min(measure(a).left, measure(b).left)
-  const right = Math.max(measure(a).left + measure(a).width, measure(b).left + measure(b).width)
+  // Stretch across both words, then settle on the new one. A column stretches in height.
+  const span: Rule =
+    props.orientation === 'vertical'
+      ? {
+          left: end.left,
+          top: Math.min(start.top, end.top),
+          width: 1,
+          height:
+            Math.max(start.top + start.height, end.top + end.height) - Math.min(start.top, end.top),
+        }
+      : {
+          left: Math.min(start.left, end.left),
+          top: end.top,
+          width:
+            Math.max(start.left + start.width, end.left + end.width) -
+            Math.min(start.left, end.left),
+          height: 1,
+        }
   motion = el.animate(
     [
       frame(start, 0, 'cubic-bezier(0.5, 0, 0.75, 0)'),
-      frame(measure(b, left, right - left), 0.46, 'cubic-bezier(0.16, 1, 0.3, 1)'),
-      frame(measure(b), 1, 'cubic-bezier(0.7, 0, 0.84, 0)'),
+      frame(span, 0.46, 'cubic-bezier(0.16, 1, 0.3, 1)'),
+      frame(end, 1, 'cubic-bezier(0.7, 0, 0.84, 0)'),
     ],
     { duration: 640 },
   )
@@ -168,6 +197,7 @@ onBeforeUnmount(() => {
   <div
     class="ui-choice"
     :class="[`is-${flavor}`, { 'is-vertical': orientation === 'vertical' }]"
+    :style="color ? { '--choice-mark': color } : undefined"
   >
     <span
       v-if="label"
@@ -220,7 +250,12 @@ onBeforeUnmount(() => {
         v-show="flavor === 'rule' && placed"
         ref="mark"
         class="ui-choice-mark"
-        :style="{ left: `${rest.x}px`, top: `${rest.y}px`, width: `${rest.w}px` }"
+        :style="{
+          left: `${rest.x}px`,
+          top: `${rest.y}px`,
+          width: `${rest.w}px`,
+          height: `${rest.h}px`,
+        }"
         aria-hidden="true"
       />
       <svg
@@ -248,19 +283,15 @@ onBeforeUnmount(() => {
 </template>
 
 <style scoped>
-/* One single-choice group, three marks. `rule` underlines the word, `circle` draws a ring
-   around it, `framed` wears the button surface. */
+/* One single-choice group, two marks. `rule` lays a line along the word, `circle` draws a
+   ring around it. Both read --choice-mark, so a caller colours them together. */
 .ui-choice {
+  --choice-mark: var(--ui-accent);
+
   display: flex;
   flex-wrap: wrap;
   gap: 8px 32px;
   align-items: baseline;
-}
-
-.ui-choice.is-framed {
-  display: grid;
-  gap: 8px;
-  justify-items: start;
 }
 
 .ui-choice-label {
@@ -280,10 +311,6 @@ onBeforeUnmount(() => {
 .is-vertical .ui-choice-options {
   flex-direction: column;
   align-items: flex-start;
-}
-
-.is-framed.is-vertical .ui-choice-options {
-  align-items: stretch;
 }
 
 .ui-choice-word {
@@ -330,8 +357,7 @@ onBeforeUnmount(() => {
 
 .ui-choice-mark {
   position: absolute;
-  height: 1px;
-  background: var(--ui-accent);
+  background: var(--choice-mark);
   pointer-events: none;
 }
 
@@ -368,7 +394,7 @@ onBeforeUnmount(() => {
 
 .ui-choice-ring :deep(path) {
   fill: none;
-  stroke: var(--ui-fg);
+  stroke: var(--choice-mark);
   stroke-width: 1.2;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -378,39 +404,6 @@ onBeforeUnmount(() => {
 
 .ui-choice-ring.is-drawn :deep(path) {
   animation: ui-choice-draw 0.8s var(--ui-ease) both;
-}
-
-/* The button surface: a hairline frame, the wash fill when chosen. */
-.is-framed .ui-choice-options {
-  gap: 0.5em;
-  font-family: var(--ui-font-text);
-}
-
-.is-framed .ui-choice-word {
-  padding: 0.25em 0.75em;
-  border: 1px solid var(--ui-line);
-  border-radius: var(--ui-radius);
-  line-height: 1.4;
-}
-
-.is-framed .ui-choice-word:hover:not(:disabled):not(.is-active) {
-  border-color: var(--ui-muted);
-  color: var(--ui-fg);
-}
-
-.is-framed .ui-choice-word.is-active {
-  border-color: var(--ui-fg);
-  background: var(--ui-wash);
-  color: var(--ui-fg);
-}
-
-.is-framed .ui-choice-word.is-active:hover:not(:disabled) {
-  background: color-mix(in srgb, var(--ui-fg) 10%, transparent);
-}
-
-.is-framed .ui-choice-word:focus-visible {
-  outline: 1px solid var(--ui-accent);
-  outline-offset: 2px;
 }
 
 @media (prefers-reduced-motion: reduce) {

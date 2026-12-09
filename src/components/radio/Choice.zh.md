@@ -1,7 +1,7 @@
 ---
 title: Choice
 designStatus: ai-draft
-description: 在一排词里选一个，用滑动的横线、手绘的圈或按钮框来标记。
+description: 在一排词里选一个，用滑动的线或手绘的圈来标记。
 model:
   type: T
   required: true
@@ -15,13 +15,16 @@ props:
     type: string
     description: 页面上可见、用于命名这一组的标签。
   - name: flavor
-    type: "'rule' | 'circle' | 'framed'"
+    type: "'rule' | 'circle'"
     default: rule
-    description: 标记。`rule` 在词下方滑过一条 accent 线，`circle` 在词外画一个圈，`framed` 用按钮的表面。
+    description: 标记。`rule` 沿着词滑过一条线，`circle` 在词外画一个圈。
   - name: orientation
     type: "'horizontal' | 'vertical'"
     default: horizontal
-    description: 词排成一行或一列。
+    description: 词排成一行或一列。排成一列时，线移到词的起始侧。
+  - name: color
+    type: string
+    description: 线和圈的颜色。任何 CSS 颜色。默认用 accent。
   - name: name
     type: string
     description: 用一个隐藏 input 提交选中的值。这不是原生 radio，不提供原生必填校验。
@@ -31,7 +34,7 @@ props:
     description: 禁用整组。
 ---
 
-Choice 是在几个词里选一个，不是一叠方框。`flavor` 只改标记。`rule` 让选中的词留在前景，下方一条 accent 线滑到下一个词，先拉伸跨过空隙再收拢到新词下方。`circle` 在词外画一个松的圈，每次改选再画一遍。`framed` 给每个词按钮的表面，`--ui-line` 的框在选中时转成 `--ui-fg` 并填上 `--ui-wash`。减少动效时不滑动也不重画。
+Choice 是在几个词里选一个，不是一叠方框。`flavor` 只改标记，两种标记用同一个颜色：默认 accent，`color` 可以改。`rule` 让选中的词留在前景，一条线滑到下一个词，先拉伸跨过空隙再收拢到新词上。排成一行时线在词下方，排成一列时线移到词的起始侧。`circle` 在词外画一个松的圈，每次改选再画一遍。减少动效时不滑动也不重画。
 
 自定义按钮单选组只有一个 Tab 停靠。方向键、Home 和 End 移动选择，并跳过禁用项；带修饰键时不会拦截按键。如果当前值不存在或已禁用，第一个可用项会成为 Tab 入口，但不会因此修改模型。所有选项都禁用时，组内没有 Tab 入口。`disabled` 属性会禁用整组。
 

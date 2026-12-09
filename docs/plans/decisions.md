@@ -90,7 +90,7 @@ decision: 每个组件先给外观（组件加 demo 摆到站上），维护者�
 | 1 字段表面 | TextInput、TextArea、NumberInput、FileUpload、FormField、Slider，加 Select 触发、Combobox 输入、DatePicker 触发与原生形态 | 十件穿同一个字段表面，改一处全动 |
 | 2 列表窗口与行 | FloatingWindow、MenuItems、Menu、ContextMenu、Select 列表、Combobox 列表、Pick、ScrollSelect | 一个窗口两档、一套行语言，胶囊与 6% 底色共用 |
 | 3 动作框 | Button、IconButton、ToggleButton、ToggleIconButton | 虚线框、当前色、转角标记，四个共用一套 |
-| 4 选择标记 | Checkbox、RadioGroup、Choice、Toggle、WordSwap | 方框、圆框、词的三种标记，都在表达「选中」 |
+| 4 选择标记 | Checkbox、RadioGroup、Choice、Toggle、WordSwap | 方框、圆框、词的线和圈，都在表达「选中」 |
 | 5 模态外壳 | DialogFrame、Dialog、AlertDialog、Drawer | 一个外壳四个用法，标题、关闭、页脚共用 |
 | 6 浮层面板 | Tooltip、HoverCard、Popover、DatePicker 面板 | 都要接到 FloatingWindow 的 panel 档，现在那档没人用 |
 | 7 正文排版 | Prose 加 25 个元素组件 | 一套排版，26 个一起看才看得出节奏 |
@@ -257,3 +257,9 @@ status: settled
 edges: needs->E16
 evidence: Choice、ChoiceCircle、SegmentedControl 都是「从一排里选一个」，底层都是单选，标记分别是滑动横线、手绘椭圆、按钮框；维护者要求前两个合成一个并在 prop 上区分，第三个调一下样式也能收进来
 decision: 收到 `Choice`，用 `flavor`：`rule`（默认，滑动的 accent 线）、`circle`（手绘圈）、`framed`（按钮表面，含横排与竖排）；删掉 `ChoiceCircle` 与 `SegmentedControl` 及其文档和导出；`name` 用隐藏 input 提交值，但它不是原生 radio，必填校验仍归 `RadioGroup`；`dir` 与 `loop` 没有带过来，方向键始终循环
+
+## E26  Choice 只留线和圈，纵向时线挪到词的起始侧
+status: settled
+edges: needs->E25
+evidence: 按钮框那一档和线和圈不是一个声音，维护者要求去掉 alignment，只留圈和下划线；纵向排列时下划线应该变成左划线；线和圈现在一个用 accent 一个用 `--ui-fg`，颜色不统一
+decision: `Choice` 去掉 `framed`，只留 `rule` 与 `circle`；`orientation="vertical"` 时线从词的下方移到起始侧，滑动改为沿高度拉伸；新增 `color`，线和圈都读它，默认 `--ui-accent`

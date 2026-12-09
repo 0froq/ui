@@ -30,7 +30,7 @@ slots:
 
 ToggleButton 表达的是状态，不是动作。激活时翻转由调用方通过 `v-model` 持有的布尔值，并用 `aria-pressed` 对外声明。边框沿用 `Button` 的颜色阶梯：静止 `--ui-line`，hover `currentColor`，按下 `--ui-fg`；按下时文字换成 tone 色，表面再加一层 10% 的 tone 淡底，带框按钮的 tone 靠这两样才看得出来。提供 `off` 和 `on` 插槽可以在两个状态间切换文字（两者共用一个网格位，按钮宽度保持稳定），或者只用一个默认插槽放不变的文字。
 
-一次性动作用 `Button`；这个状态的纯图标版用 `ToggleIconButton`；从一小撮选项里选一个用 `Choice` 的 `flavor="framed"`。
+一次性动作用 `Button`；这个状态的纯图标版用 `ToggleIconButton`；从一小撮选项里选一个用 `Choice`。
 
 ## 用法
 

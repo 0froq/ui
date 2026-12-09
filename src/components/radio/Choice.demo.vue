@@ -6,8 +6,7 @@ type Tone = 'quiet' | 'plain' | 'loud'
 
 const tone = ref<Tone>('plain')
 const circled = ref<Tone>('plain')
-const alignment = ref<'left' | 'center' | 'right'>('left')
-const density = ref<'compact' | 'cosy' | 'relaxed'>('cosy')
+const stacked = ref<Tone>('quiet')
 const tones: { value: Tone; label: string }[] = [
   { value: 'quiet', label: 'quiet' },
   { value: 'plain', label: 'plain' },
@@ -29,28 +28,13 @@ const tones: { value: Tone; label: string }[] = [
       :options="tones"
     />
     <Choice
-      v-model="alignment"
-      flavor="framed"
-      label="Alignment"
-      :options="[
-        { value: 'left', label: 'Left' },
-        { value: 'center', label: 'Center' },
-        { value: 'right', label: 'Right' },
-      ]"
-    />
-    <Choice
-      v-model="density"
-      flavor="framed"
+      v-model="stacked"
       orientation="vertical"
-      label="Density"
-      :options="[
-        { value: 'compact', label: 'Compact' },
-        { value: 'cosy', label: 'Cosy' },
-        { value: 'relaxed', label: 'Relaxed', disabled: true },
-      ]"
+      label="Tone"
+      :options="tones"
     />
   </div>
-  <p class="demo-readout"> {{ tone }} / {{ circled }} / {{ alignment }} / {{ density }} </p>
+  <p class="demo-readout">{{ tone }} / {{ circled }} / {{ stacked }}</p>
 </template>
 
 <style scoped>
