@@ -84,8 +84,8 @@ const id = useId()
   clip: rect(0 0 0 0);
 }
 
-/* The same mark Checkbox draws, round instead of square: a hairline ring that takes
-   --ui-fg while hovered or chosen, with the accent dot inside. */
+/* The same mark Checkbox draws, round instead of square: a 14px hairline frame that
+   takes --ui-fg while hovered or chosen, and an 8px copy of itself inside when chosen. */
 .ui-radio-mark {
   display: grid;
   flex: none;
@@ -98,8 +98,8 @@ const id = useId()
 }
 
 .ui-radio-mark::after {
-  width: 6px;
-  height: 6px;
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
   background: var(--ui-accent);
   content: '';
