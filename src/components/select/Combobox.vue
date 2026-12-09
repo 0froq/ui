@@ -11,6 +11,7 @@ import {
   ComboboxRoot,
   ComboboxTrigger,
   ComboboxViewport,
+  useFilter,
 } from 'reka-ui'
 import { computed, useId, useTemplateRef } from 'vue'
 import { useControlAttrs, usePortalTarget } from '../../vue'
@@ -65,6 +66,24 @@ const selectedValues = computed(() =>
 function labelFor(value: string) {
   return props.options.find(option => option.value === value)?.label ?? value
 }
+const { contains } = useFilter()
+// Multiple mode shows the chosen labels joined by ", ". Only text typed past that
+// list, after a ", ", is a new query, so the filter follows what is being typed
+// instead of the whole field. The joined labels on their own are the selection.
+const query = computed(() => {
+  if (!props.multiple) return search.value
+  const base = selectedValues.value.map(labelFor).join(', ')
+  if (search.value === base) return ''
+  if (base && search.value.startsWith(`${base}, `))
+    return search.value.slice(base.length + 2).trim()
+  const separator = search.value.lastIndexOf(', ')
+  return (separator === -1 ? search.value : search.value.slice(separator + 2)).trim()
+})
+const shown = computed(() =>
+  props.ignoreFilter || !props.multiple || !query.value
+    ? props.options
+    : props.options.filter(option => contains(option.label, query.value)),
+)
 function displayValue(value: unknown) {
   if (Array.isArray(value)) return value.map(item => labelFor(String(item))).join(', ')
   return typeof value === 'string' ? labelFor(value) : ''
@@ -120,7 +139,7 @@ function clear() {
       :open="open && !disabled"
       :multiple="multiple"
       :disabled="disabled"
-      :ignore-filter="ignoreFilter"
+      :ignore-filter="ignoreFilter || multiple"
       :name="name"
       :dir="dir"
       @update:model-value="update"
@@ -180,7 +199,7 @@ function clear() {
                 </slot>
               </ComboboxEmpty>
               <ComboboxItem
-                v-for="option in options"
+                v-for="option in shown"
                 :key="option.value"
                 class="ui-combobox-item"
                 :value="option.value"
