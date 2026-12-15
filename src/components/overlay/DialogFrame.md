@@ -15,8 +15,7 @@ props:
     description: Muted line under the title. Omitted when empty.
   - name: closeLabel
     type: string
-    required: true
-    description: Accessible name for the close button.
+    description: Accessible name for the close button. Required whenever the close is rendered.
   - name: renderClose
     type: boolean
     default: 'true'

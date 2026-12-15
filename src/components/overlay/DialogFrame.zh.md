@@ -15,8 +15,7 @@ props:
     description: 标题下方的灰色说明，为空时不渲染。
   - name: closeLabel
     type: string
-    required: true
-    description: 关闭按钮的无障碍名称。
+    description: 关闭按钮的无障碍名称。渲染关闭按钮时必填。
   - name: renderClose
     type: boolean
     default: 'true'

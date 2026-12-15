@@ -5,7 +5,8 @@ withDefaults(
   defineProps<{
     title?: string
     description?: string
-    closeLabel: string
+    /** Required whenever `renderClose` renders the button. */
+    closeLabel?: string
     renderClose?: boolean
   }>(),
   { renderClose: true },
@@ -13,7 +14,10 @@ withDefaults(
 </script>
 
 <template>
-  <div class="ui ui-dialog-content">
+  <div
+    class="ui ui-dialog-content"
+    :class="{ 'ui-dialog-has-close': renderClose }"
+  >
     <header class="ui-dialog-header">
       <DialogTitle class="ui-dialog-title">{{ title }}</DialogTitle>
       <DialogDescription
@@ -33,7 +37,12 @@ withDefaults(
         aria-hidden="true"
       />
     </DialogClose>
-    <div class="ui-dialog-body"><slot /></div>
+    <div
+      v-if="$slots.default"
+      class="ui-dialog-body"
+    >
+      <slot />
+    </div>
     <footer
       v-if="$slots.footer"
       class="ui-dialog-footer"
@@ -66,11 +75,15 @@ withDefaults(
 
 .ui-dialog-title {
   margin: 0;
-  padding-inline-end: 32px;
   font-family: var(--ui-font-display);
   font-size: 28px;
   font-weight: normal;
   line-height: 1.2;
+}
+
+/* Only a frame with the corner close needs the title to stop short of it. */
+.ui-dialog-has-close .ui-dialog-title {
+  padding-inline-end: 32px;
 }
 
 .ui-dialog-description {
@@ -145,5 +158,71 @@ withDefaults(
 .ui-dialog-content:focus-visible {
   outline: 1px solid var(--ui-accent);
   outline-offset: -1px;
+}
+</style>
+
+<!-- The backdrop and the text trigger belong to every modal that embeds the frame, and
+   the overlay element is rendered by each modal rather than by the frame, so these
+   rules are unscoped: scoping them would leave AlertDialog's backdrop without the
+   dim animation. -->
+<style>
+.ui-overlay-trigger {
+  padding: 0 0 1px;
+  border: 0;
+  border-bottom: 1px solid currentColor;
+  background: none;
+  color: var(--ui-fg);
+  font-family: var(--ui-font-text);
+  font-size: inherit;
+  cursor: pointer;
+}
+
+.ui-overlay-trigger:disabled {
+  color: var(--ui-muted);
+  cursor: not-allowed;
+}
+
+.ui-overlay-trigger:focus-visible {
+  outline: 1px solid var(--ui-accent);
+  outline-offset: 4px;
+}
+
+.ui-dialog-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: color-mix(in srgb, var(--ui-bg) 75%, transparent);
+}
+
+.ui-dialog-overlay[data-state='open'] {
+  animation: ui-dialog-dim-in var(--ui-dur) var(--ui-ease) both;
+}
+
+.ui-dialog-overlay[data-state='closed'] {
+  animation: ui-dialog-dim-out var(--ui-dur) var(--ui-ease) both;
+}
+
+@keyframes ui-dialog-dim-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes ui-dialog-dim-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-dialog-overlay[data-state] {
+    animation: none;
+  }
 }
 </style>

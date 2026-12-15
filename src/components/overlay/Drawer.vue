@@ -133,7 +133,7 @@ const renderClose = computed(() => props.dismissible && !hasHandle())
         :title="title"
         :description="description"
         :close-label="closeLabel"
-        :dismissible="dismissible"
+        :render-close="renderClose"
       >
         <slot :close="close" />
         <template
@@ -321,7 +321,6 @@ const renderClose = computed(() => props.dismissible && !hasHandle())
   min-width: 36px;
   min-height: 36px;
   padding: 2px;
-  /*border: 1px solid var(--ui-line);*/
   border: none;
   background: var(--ui-bg);
   color: var(--ui-fg);

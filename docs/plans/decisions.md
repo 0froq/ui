@@ -269,3 +269,9 @@ status: settled
 edges: needs->E26
 evidence: 只有一颗 svg，改选时 `drawn` 加一触发重挂载，旧圈在同一帧消失，新圈重画，看起来是替换而不是移动；维护者要的是像选中的笔画一样退去，不是透明度渐隐
 decision: 保留一颗正在画的圈，再加一颗停在上一个词位置的旧圈；改选时把旧位置抄进 `leaveBox`，旧圈用 `ui-choice-undraw` 0.8s 把 `stroke-dashoffset` 从 0 推到 1（基态 `stroke-dashoffset: 1`，减少动效时不出动画），新圈照旧用 `ui-choice-draw` 重画
+
+## E28  AlertDialog 用 DialogFrame，遮罩与触发器样式收到一处
+status: settled
+edges: needs->E6
+evidence: AlertDialog 自抄了一整套壳（content/title/description/body/footer/overlay/trigger）样式，造成：遮罩没有渐入（动画规则在 Dialog 的 scoped 里，AlertDialog 的遮罩带的是另一个 scope id）、壳改一次要改两处、标题尾距单独覆盖；维护者要求先用 DialogFrame 做掉再看效果
+decision: `AlertDialog` 把 `AlertDialogContent` 设为 `as-child` 包住 `DialogFrame`，`render-close="false"`，按钮放 `#footer`，标题/说明交给 frame；`DialogFrame` 的 `closeLabel` 改为可选、`body` 改 `v-if="$slots.default"`、标题尾距只在渲染关闭叉时加 `ui-dialog-has-close`；遮罩与 `ui-overlay-trigger` 的规则挪到 `DialogFrame.vue` 的非 scoped `<style>`，Dialog 的 scoped 副本删除，两边遮罩都跑 `ui-dialog-dim-in/out`；`Drawer` 非 handle 分支把误传的 `:dismissible` 改成 `:render-close`，删掉 handle 上注释掉的死边框；确认按钮颜色暂留 accent，待维护者定

@@ -2,16 +2,15 @@
 import {
   AlertDialogCancel,
   AlertDialogContent,
-  AlertDialogDescription,
   AlertDialogOverlay,
   AlertDialogPortal,
   AlertDialogRoot,
-  AlertDialogTitle,
   AlertDialogTrigger,
 } from 'reka-ui'
 import { useSlots, useTemplateRef } from 'vue'
 import { usePortalTarget } from '../../vue'
 import Button from '../button/Button.vue'
+import DialogFrame from './DialogFrame.vue'
 
 defineOptions({ inheritAttrs: false })
 const props = withDefaults(
@@ -66,35 +65,36 @@ function confirm(event: MouseEvent) {
         <AlertDialogOverlay class="ui ui-dialog-overlay" />
         <AlertDialogContent
           v-bind="$attrs"
-          class="ui ui-dialog-content ui-alert-dialog-content"
+          as-child
           :aria-busy="pending || undefined"
         >
-          <header class="ui-dialog-header">
-            <AlertDialogTitle class="ui-dialog-title">
-              {{ title }}
-            </AlertDialogTitle>
-            <AlertDialogDescription class="ui-dialog-description">
-              {{ description }}
-            </AlertDialogDescription>
-          </header>
-          <div
-            v-if="slots.default"
-            class="ui-dialog-body"
+          <!-- The shell is the same one Dialog and Drawer render. The alert only drops
+               the corner close and puts its two actions in the footer. -->
+          <DialogFrame
+            class="ui-alert-dialog-content"
+            :title="title"
+            :description="description"
+            :render-close="false"
           >
-            <slot />
-          </div>
-          <footer class="ui-dialog-footer">
-            <AlertDialogCancel as-child>
-              <Button>{{ cancelLabel }}</Button>
-            </AlertDialogCancel>
-            <Button
-              class="ui-alert-dialog-confirm"
-              :disabled="pending || confirmDisabled"
-              @click="confirm"
+            <template
+              v-if="slots.default"
+              #default
             >
-              {{ confirmLabel }}
-            </Button>
-          </footer>
+              <slot />
+            </template>
+            <template #footer>
+              <AlertDialogCancel as-child>
+                <Button>{{ cancelLabel }}</Button>
+              </AlertDialogCancel>
+              <Button
+                class="ui-alert-dialog-confirm"
+                :disabled="pending || confirmDisabled"
+                @click="confirm"
+              >
+                {{ confirmLabel }}
+              </Button>
+            </template>
+          </DialogFrame>
         </AlertDialogContent>
       </AlertDialogPortal>
     </AlertDialogRoot>
@@ -106,58 +106,6 @@ function confirm(event: MouseEvent) {
   display: contents;
 }
 
-.ui-overlay-trigger {
-  padding: 0 0 1px;
-  border: 0;
-  border-bottom: 1px solid currentColor;
-  background: none;
-  color: var(--ui-fg);
-  font-family: var(--ui-font-text);
-  font-size: inherit;
-  cursor: pointer;
-}
-
-.ui-overlay-trigger:disabled {
-  color: var(--ui-muted);
-  cursor: not-allowed;
-}
-
-.ui-dialog-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 1000;
-  background: color-mix(in srgb, var(--ui-bg) 75%, transparent);
-}
-
-/*Non-list overlays: 1px line and --ui-radius. No soft elevation.*/
-.ui-dialog-content {
-  box-sizing: border-box;
-  z-index: 1001;
-  padding: 24px;
-  border: 1px solid var(--ui-line);
-  border-radius: var(--ui-radius);
-  background: var(--ui-bg);
-  color: var(--ui-fg);
-  font-family: var(--ui-font-text);
-  font-size: 14px;
-  line-height: 1.5;
-  box-shadow: none;
-}
-
-.ui-dialog-content {
-  position: fixed;
-  top: 50%;
-  left: 50%;
-  width: min(32rem, calc(100vw - 32px));
-  max-height: calc(100dvh - 32px);
-  overflow-y: auto;
-  transform: translate(-50%, -50%);
-}
-
-.ui-alert-dialog-content .ui-dialog-title {
-  padding-inline-end: 0;
-}
-
 .ui-alert-dialog-confirm.ui-button {
   border-color: var(--ui-accent);
   color: var(--ui-accent);
@@ -166,43 +114,5 @@ function confirm(event: MouseEvent) {
 .ui-alert-dialog-confirm.ui-button:disabled {
   border-color: var(--ui-line);
   color: var(--ui-muted);
-}
-
-.ui-dialog-title {
-  margin: 0;
-  padding-inline-end: 32px;
-  font-family: var(--ui-font-display);
-  font-size: 28px;
-  font-weight: normal;
-  line-height: 1.2;
-}
-
-.ui-dialog-description {
-  margin: 8px 0 0;
-  color: var(--ui-muted);
-  font-size: 14px;
-}
-
-.ui-dialog-body {
-  margin-block: 24px;
-}
-
-.ui-dialog-footer {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: end;
-  gap: 16px;
-  padding-block-start: 16px;
-  border-top: 1px solid var(--ui-line);
-}
-
-.ui-overlay-trigger:focus-visible {
-  outline: 1px solid var(--ui-accent);
-  outline-offset: 4px;
-}
-
-.ui-dialog-content:focus-visible {
-  outline: 1px solid var(--ui-accent);
-  outline-offset: -1px;
 }
 </style>
