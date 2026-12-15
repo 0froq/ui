@@ -267,5 +267,5 @@ decision: `Choice` 去掉 `framed`，只留 `rule` 与 `circle`；`orientation="
 ## E27  圈切换时旧圈淡出
 status: settled
 edges: needs->E26
-evidence: 只有一颗 svg，改选时 `drawn` 加一触发重挂载，旧圈在同一帧消失，新圈重画，看起来是替换而不是移动
-decision: 保留一颗正在画的圈，再加一颗停在上一个词位置的旧圈；改选时把旧位置抄进 `leaveBox`，旧圈用 `--ui-dur` 淡出（基态 `opacity: 0`，减少动效时不出动画），新圈照旧用 `ui-choice-draw` 重画
+evidence: 只有一颗 svg，改选时 `drawn` 加一触发重挂载，旧圈在同一帧消失，新圈重画，看起来是替换而不是移动；维护者要的是像选中的笔画一样退去，不是透明度渐隐
+decision: 保留一颗正在画的圈，再加一颗停在上一个词位置的旧圈；改选时把旧位置抄进 `leaveBox`，旧圈用 `ui-choice-undraw` 0.8s 把 `stroke-dashoffset` 从 0 推到 1（基态 `stroke-dashoffset: 1`，减少动效时不出动画），新圈照旧用 `ui-choice-draw` 重画

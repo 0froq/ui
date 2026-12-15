@@ -440,11 +440,11 @@ onBeforeUnmount(() => {
   animation: ui-choice-draw 0.8s var(--ui-ease) both;
 }
 
-/* The ring left behind fades out while the next one draws. Base opacity 0 keeps it
-   hidden when reduced motion turns the animation off. */
-.ui-choice-ring.is-leaving {
-  opacity: 0;
-  animation: ui-choice-fade var(--ui-dur) var(--ui-ease) both;
+/* The ring left behind retracts along its own stroke while the next one draws. Base
+   dashoffset 1 keeps it hidden when reduced motion turns the animation off. */
+.ui-choice-ring.is-leaving :deep(path) {
+  stroke-dashoffset: 1;
+  animation: ui-choice-undraw 0.8s var(--ui-ease) both;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -456,7 +456,7 @@ onBeforeUnmount(() => {
     animation: none;
   }
 
-  .ui-choice-ring.is-leaving {
+  .ui-choice-ring.is-leaving :deep(path) {
     animation: none;
   }
 }
@@ -467,13 +467,13 @@ onBeforeUnmount(() => {
   }
 }
 
-@keyframes ui-choice-fade {
+@keyframes ui-choice-undraw {
   from {
-    opacity: 1;
+    stroke-dashoffset: 0;
   }
 
   to {
-    opacity: 0;
+    stroke-dashoffset: 1;
   }
 }
 </style>
