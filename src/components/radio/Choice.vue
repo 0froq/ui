@@ -41,8 +41,10 @@ const optionsRow = ref<HTMLElement>()
 const mark = ref<HTMLElement>()
 const rest = reactive({ x: 0, y: 0, w: 0, h: 0 })
 const box = reactive({ x: 0, y: 0, w: 0, h: 0 })
+const leaveBox = reactive({ x: 0, y: 0, w: 0, h: 0 })
 const placed = ref(false)
 const drawn = ref(0)
+const fading = ref(0)
 let motion: Animation | undefined
 let disposed = false
 
@@ -165,9 +167,20 @@ function follow(): void {
 function choose(next: T): void {
   if (isDisabled(next) || next === model.value) return
   const from = model.value
+  if (props.flavor === 'circle') {
+    // The ring that was around the previous word stays put and fades while the next
+    // one is drawn, so the change reads as moving the ring rather than replacing it.
+    if (placed.value) {
+      leaveBox.x = box.x
+      leaveBox.y = box.y
+      leaveBox.w = box.w
+      leaveBox.h = box.h
+      fading.value++
+    }
+    drawn.value++
+  }
   model.value = next
   if (props.flavor === 'rule') nextTick(() => travel(from, next))
-  else if (props.flavor === 'circle') drawn.value++
 }
 
 function onResize(): void {
@@ -270,6 +283,25 @@ onBeforeUnmount(() => {
           top: `${box.y}px`,
           width: `${box.w}px`,
           height: `${box.h}px`,
+        }"
+        aria-hidden="true"
+      >
+        <path
+          :d="ring"
+          pathLength="1"
+        />
+      </svg>
+      <svg
+        v-show="flavor === 'circle' && fading > 0"
+        :key="`leave-${fading}`"
+        class="ui-choice-ring is-leaving"
+        viewBox="0 0 100 40"
+        preserveAspectRatio="none"
+        :style="{
+          left: `${leaveBox.x}px`,
+          top: `${leaveBox.y}px`,
+          width: `${leaveBox.w}px`,
+          height: `${leaveBox.h}px`,
         }"
         aria-hidden="true"
       >
@@ -408,6 +440,13 @@ onBeforeUnmount(() => {
   animation: ui-choice-draw 0.8s var(--ui-ease) both;
 }
 
+/* The ring left behind fades out while the next one draws. Base opacity 0 keeps it
+   hidden when reduced motion turns the animation off. */
+.ui-choice-ring.is-leaving {
+  opacity: 0;
+  animation: ui-choice-fade var(--ui-dur) var(--ui-ease) both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .ui-choice-word {
     transition: none;
@@ -416,11 +455,25 @@ onBeforeUnmount(() => {
   .ui-choice-ring.is-drawn :deep(path) {
     animation: none;
   }
+
+  .ui-choice-ring.is-leaving {
+    animation: none;
+  }
 }
 
 @keyframes ui-choice-draw {
   from {
     stroke-dashoffset: 1;
+  }
+}
+
+@keyframes ui-choice-fade {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
   }
 }
 </style>

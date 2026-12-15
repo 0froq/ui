@@ -263,3 +263,9 @@ status: settled
 edges: needs->E25
 evidence: 按钮框那一档和线和圈不是一个声音，维护者要求去掉 alignment，只留圈和下划线；纵向排列时下划线应该变成左划线；线和圈现在一个用 accent 一个用 `--ui-fg`，颜色不统一
 decision: `Choice` 去掉 `framed`，只留 `rule` 与 `circle`；`orientation="vertical"` 时线从词的下方移到起始侧，滑动改为沿高度拉伸；新增 `color`，线和圈都读它，默认 `--ui-accent`
+
+## E27  圈切换时旧圈淡出
+status: settled
+edges: needs->E26
+evidence: 只有一颗 svg，改选时 `drawn` 加一触发重挂载，旧圈在同一帧消失，新圈重画，看起来是替换而不是移动
+decision: 保留一颗正在画的圈，再加一颗停在上一个词位置的旧圈；改选时把旧位置抄进 `leaveBox`，旧圈用 `--ui-dur` 淡出（基态 `opacity: 0`，减少动效时不出动画），新圈照旧用 `ui-choice-draw` 重画
