@@ -305,3 +305,9 @@ status: settled
 edges: needs->E32
 evidence: 模态面板现在坐在压暗模糊的遮罩上，`.ui-dialog-content` 的 1px `--ui-line`（浅色 12%、深色 10%）几乎看不出边；面板 `box-shadow: none`，边界只能靠这条线。维护者认为需要稍微显眼一点的边框。同页实测 24% 与 45%（现有 `--ui-line-strong`）两档，45% 在深浅两色下都能立起边框，且不需要新增 token
 decision: `.ui-dialog-content` 边框改读 `--ui-line-strong`；Drawer 左/底侧的内缘覆盖也改 `--ui-line-strong`（贴视口的三边仍为 0）；DialogFrame.md/zh、语言页 Elevation、AGENTS 遮罩段同步；页脚细线等内部线不变，仍是 `--ui-line`；不新增 token
+
+## E34  浅色遮罩降到 35%，别让模态边框和遮罩同色
+status: settled
+edges: needs->E33
+evidence: E33 把模态边框改成 `--ui-line-strong`（45% fg），但浅色 `--ui-scrim` 也是 45% 墨色，两者在纸色上混出的颜色完全相同（#92908c）。打开时遮罩从 0 淡入，边框先比没压暗的页面深、清楚可见，等遮罩停稳后和它同色，看起来像黑边框闪一下然后消失；深色下遮罩是 65% 黑、边框是 45% 亮墨，不冲突。实测把浅色遮罩降到 35% 后边框一直比遮罩深
+decision: `--ui-scrim` 浅色值从 `rgb(26 25 23 / 45%)` 降到 `rgb(26 25 23 / 35%)`，深色保持 `rgb(0 0 0 / 65%)`；边框仍是 `--ui-line-strong` 不变；AGENTS 的遮罩段记下这个约束（浅色遮罩墨色要低于 45%）

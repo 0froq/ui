@@ -187,7 +187,7 @@ git subtree pull --prefix=vendor/ui https://github.com/0froq/ui.git main --squas
 
 #### 遮罩
 
-模态遮罩读 `--ui-scrim`。两套主题下它都比 `--ui-bg` 暗，弹窗面板因此是唯一停在 `--ui-bg` 上的表面，不要用 `--ui-bg` 或 `--ui-fg` 的混合代替遮罩。遮罩默认还叠一层 `blur(8px)` 的 `backdrop-filter`；Dialog、AlertDialog、Drawer 的 `backdrop` prop 默认 `blur`，设 `dim` 只压暗不模糊；`prefers-reduced-transparency: reduce` 下去掉模糊。模态外壳的边框用 `--ui-line-strong`（DialogFrame 与 Drawer 的内缘）；没有遮罩的面板（Popover、Tooltip、HoverCard、Toast、DatePicker）仍用 `--ui-line`。
+模态遮罩读 `--ui-scrim`。两套主题下它都比 `--ui-bg` 暗，弹窗面板因此是唯一停在 `--ui-bg` 上的表面，不要用 `--ui-bg` 或 `--ui-fg` 的混合代替遮罩。遮罩默认还叠一层 `blur(8px)` 的 `backdrop-filter`；Dialog、AlertDialog、Drawer 的 `backdrop` prop 默认 `blur`，设 `dim` 只压暗不模糊；`prefers-reduced-transparency: reduce` 下去掉模糊。模态外壳的边框用 `--ui-line-strong`（DialogFrame 与 Drawer 的内缘）；没有遮罩的面板（Popover、Tooltip、HoverCard、Toast、DatePicker）仍用 `--ui-line`。浅色下 `--ui-scrim` 的墨色比例必须低于 `--ui-line-strong` 的 45%（现在是 35%），否则 1px 边框会和遮罩同色，只在渐入时显一下、停稳后看不见。
 
 #### 字段表面
 
