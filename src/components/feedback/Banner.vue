@@ -103,8 +103,8 @@ const emit = defineEmits<{ dismiss: [] }>()
 .ui-banner-cross {
   position: relative;
   display: block;
-  width: 7px;
-  height: 7px;
+  width: 14px;
+  height: 14px;
 }
 
 .ui-banner-cross::before,

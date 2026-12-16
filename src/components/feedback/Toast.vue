@@ -161,8 +161,8 @@ function escape(event: KeyboardEvent) {
 .ui-toast-close {
   display: grid;
   flex: 0 0 auto;
-  width: 24px;
-  height: 24px;
+  width: 28px;
+  height: 28px;
   padding: 0;
   place-items: center;
   border: 0;
@@ -179,8 +179,8 @@ function escape(event: KeyboardEvent) {
 .ui-toast-cross {
   position: relative;
   display: block;
-  width: 7px;
-  height: 7px;
+  width: 14px;
+  height: 14px;
 }
 
 .ui-toast-cross::before,

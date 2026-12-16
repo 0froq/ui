@@ -317,3 +317,9 @@ status: settled
 edges: needs->E33
 evidence: 关闭叉是 7px 的 1px 细线交叉，装在 28px 的点击区里，只占四分之一；维护者觉得偏小，想更大一些。同页试了 10px 和 14px，10px 几乎看不出差别，14px 正好是点击区的一半，明显但不挤。Alert、Banner、Toast、FileUpload 也各自复制了同一套 7px 叉，但 Alert 的点击区只有 20px，14px 会顶满，所以这次只动模态外壳
 decision: `DialogFrame` 的 `.ui-overlay-cross` 从 7px 改到 14px，点击区仍是 28px、距边仍是 14px；DialogFrame.md/zh 的 7px 描述同步；Alert、Banner、Toast、FileUpload 的叉保持 7px，等各自审查时再定
+
+## E36  其余关闭叉也收到 14px，点击区统一 28px
+status: settled
+edges: needs->E35
+evidence: 维护者要求关闭叉保持一致。Alert、Banner、Toast、FileUpload 各自复制了同一套 7px 叉，点击区分别是 20px、28px、24px 和随内容伸缩；14px 的叉放进 20px 的 Alert 会顶满
+decision: 四个叉都改成 14px，和 `DialogFrame` 同一把；Alert 点击区 20px、Toast 24px 都收到 28px，Banner 本来就是 28px，FileUpload 的清除按钮改成 28px 方块并把有文件时的尾距从 2.4em 加到 3em，给叉留出位置

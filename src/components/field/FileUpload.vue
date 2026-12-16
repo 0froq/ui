@@ -268,7 +268,9 @@ defineExpose({ clear })
   inset-block-start: 0.55em;
   inset-inline-end: 0.55em;
   display: grid;
-  padding: 0.25em;
+  width: 28px;
+  height: 28px;
+  padding: 0;
   place-items: center;
   border: 0;
   border-radius: var(--ui-radius-sm);
@@ -298,8 +300,8 @@ defineExpose({ clear })
 .ui-file-cross {
   position: relative;
   display: block;
-  width: 7px;
-  height: 7px;
+  width: 14px;
+  height: 14px;
 }
 
 .ui-file-cross::before,
@@ -322,7 +324,7 @@ defineExpose({ clear })
 
 /* The remove action needs room the file row does not use. */
 .ui-file-frame.is-filled {
-  padding-inline-end: 2.4em;
+  padding-inline-end: 3em;
 }
 
 @media (prefers-reduced-motion: reduce) {

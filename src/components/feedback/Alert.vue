@@ -89,8 +89,8 @@ const emit = defineEmits<{ dismiss: [] }>()
 .ui-alert-dismiss {
   display: inline-grid;
   flex: none;
-  width: 20px;
-  height: 20px;
+  width: 28px;
+  height: 28px;
   padding: 0;
   place-items: center;
   border: 0;
@@ -108,8 +108,8 @@ const emit = defineEmits<{ dismiss: [] }>()
 .ui-alert-cross {
   position: relative;
   display: block;
-  width: 7px;
-  height: 7px;
+  width: 14px;
+  height: 14px;
 }
 
 .ui-alert-cross::before,
