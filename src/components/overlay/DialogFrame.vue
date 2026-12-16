@@ -128,8 +128,8 @@ withDefaults(
 .ui-overlay-cross {
   position: relative;
   display: block;
-  width: 7px;
-  height: 7px;
+  width: 14px;
+  height: 14px;
 }
 
 .ui-overlay-cross::before,

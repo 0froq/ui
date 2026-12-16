@@ -58,4 +58,4 @@ Render the frame directly only when you bring your own dialog root. Its title, d
 
 ## Presentation
 
-The panel, title, description, body spacing, footer rule, and close button read only the tokens. The close button is the 7px hairline cross the rest of the library draws, sized to a 28px target in the top corner, 14px from each edge.
+The panel, title, description, body spacing, footer rule, and close button read only the tokens. The close button is the 14px hairline cross the rest of the library draws, sized to a 28px target in the top corner, 14px from each edge.

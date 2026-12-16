@@ -311,3 +311,9 @@ status: settled
 edges: needs->E33
 evidence: E33 把模态边框改成 `--ui-line-strong`（45% fg），但浅色 `--ui-scrim` 也是 45% 墨色，两者在纸色上混出的颜色完全相同（#92908c）。打开时遮罩从 0 淡入，边框先比没压暗的页面深、清楚可见，等遮罩停稳后和它同色，看起来像黑边框闪一下然后消失；深色下遮罩是 65% 黑、边框是 45% 亮墨，不冲突。实测把浅色遮罩降到 35% 后边框一直比遮罩深
 decision: `--ui-scrim` 浅色值从 `rgb(26 25 23 / 45%)` 降到 `rgb(26 25 23 / 35%)`，深色保持 `rgb(0 0 0 / 65%)`；边框仍是 `--ui-line-strong` 不变；AGENTS 的遮罩段记下这个约束（浅色遮罩墨色要低于 45%）
+
+## E35  模态关闭叉从 7px 放大到 14px
+status: settled
+edges: needs->E33
+evidence: 关闭叉是 7px 的 1px 细线交叉，装在 28px 的点击区里，只占四分之一；维护者觉得偏小，想更大一些。同页试了 10px 和 14px，10px 几乎看不出差别，14px 正好是点击区的一半，明显但不挤。Alert、Banner、Toast、FileUpload 也各自复制了同一套 7px 叉，但 Alert 的点击区只有 20px，14px 会顶满，所以这次只动模态外壳
+decision: `DialogFrame` 的 `.ui-overlay-cross` 从 7px 改到 14px，点击区仍是 28px、距边仍是 14px；DialogFrame.md/zh 的 7px 描述同步；Alert、Banner、Toast、FileUpload 的叉保持 7px，等各自审查时再定
