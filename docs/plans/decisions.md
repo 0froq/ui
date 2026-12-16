@@ -287,3 +287,9 @@ status: settled
 edges: needs->E15
 evidence: 四个带框按钮（Button、IconButton、ToggleButton、ToggleIconButton）悬停原来只把描边升到 `--ui-muted`、文字升到 `--ui-fg`，不铺底；而按下或选中的开关和无框的 `bare` 图标都有 `--ui-wash` 淡底。维护者在对比页（三种方案并排）比过后选了 Option A
 decision: 四个带框按钮的悬停态（未按下、未禁用、非 success/error/pending）都加 `background: var(--ui-wash)`；按下或选中的 tone 淡底不变，按下态悬停仍加深到 18%；`Button` 与 `IconButton` 的 transition 加 `background-color`；AGENTS 的悬停段落补上这条规则；`bare` 保持原来只有 `--ui-wash` 的做法
+
+## E31  模态遮罩两套主题都比 `--ui-bg` 暗
+status: settled
+edges: needs->E28
+evidence: `.ui-dialog-overlay` 原来用 `color-mix(in srgb, var(--ui-bg) 75%, transparent)`，浅色下把页面洗向纸色显得变亮，深色下罩子和地面同色；面板也是 `--ui-bg` 且 `box-shadow: none`，边界只剩 1px 细线。维护者认为两套主题都该压暗，让面板成为唯一没被压过的表面
+decision: 新增 `--ui-scrim` token，值 `light-dark(rgb(26 25 23 / 45%), rgb(0 0 0 / 65%))`；契约从 22 个变 23 个，`src/core/contract.ts`、`AGENTS.md` 变量表、`docs/content/*/docs/2.tokens.md` 同步并补上此前漏列的 `--ui-line-strong`；`.ui-dialog-overlay` 改读 `var(--ui-scrim)`；Dialog、AlertDialog、Drawer 共用这一处规则；语言文档记下遮罩规则

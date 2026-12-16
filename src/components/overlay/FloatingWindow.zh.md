@@ -42,4 +42,4 @@ import { FloatingWindow } from '@froq/ui'
 
 `panel` 是其他所有浮层。保留 `--ui-radius` 和 `14px/1.5` `--ui-font-text`，内边距、宽度和滚动留给组件自己。Tooltip、HoverCard、Popover 和 DatePicker 面板接下来换成它。
 
-两档都只读那十二个 token。窗口自带 `ui` 类，因为 portal 出去的窗口必须自带 token 作用域。
+两档都只读这些 token。窗口自带 `ui` 类，因为 portal 出去的窗口必须自带 token 作用域。

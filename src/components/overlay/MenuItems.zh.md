@@ -29,4 +29,4 @@ MenuItems 渲染菜单里的行：文字、分隔线、禁用行，以及会自�
 
 行在被指到之前是 `--ui-muted`，高亮时取 6% 的 `--ui-fg` 底色和 `--ui-fg` 文字，当前行在起始侧槽位放 3px `--ui-accent` 竖条。分隔线是 1px `--ui-line`，上下各 4px。带子项的行带 5px 转角箭头，RTL 下镜像，打开时再叠一层窗口。
 
-这些都只读那十二个 token，行淡入和箭头过渡在 `prefers-reduced-motion: reduce` 下停下。
+这些都只读这些 token，行淡入和箭头过渡在 `prefers-reduced-motion: reduce` 下停下。

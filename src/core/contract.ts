@@ -11,6 +11,7 @@ export const TOKENS = [
   'line',
   'wash',
   'line-strong',
+  'scrim',
   'accent',
   'danger',
   'caution',

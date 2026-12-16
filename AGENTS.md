@@ -71,7 +71,7 @@ import { Choice, Toggle } from '@froq/ui'
 
 在本项目里改 UI，就是改 `vendor/ui/src/...`。保存后本项目的 dev server 会更新。然后在本项目根目录提交并推送。本地 dev 和远端构建编译的是这次提交里的文件。这次提交不会自动进入 https://github.com/0froq/ui ，别的项目也不会变。
 
-库的形状是：`vendor/ui/src/core/` 放不依赖框架的逻辑，`vendor/ui/src/vue/` 放无样式的 Vue 行为，组件在 `vendor/ui/src/components/`。组件只读这二十一个变量：`--ui-bg` `--ui-fg` `--ui-muted` `--ui-faint` `--ui-line` `--ui-wash` `--ui-accent` `--ui-danger` `--ui-caution` `--ui-caution-text` `--ui-info` `--ui-success` `--ui-font-display` `--ui-font-text` `--ui-font-meta` `--ui-ease` `--ui-dur` `--ui-radius` `--ui-radius-sm` `--ui-radius-md` `--ui-radius-lg`。作用域类是 `ui`，由使用方加在外层。`pnpm check:tokens` 会挡住契约外的变量。
+库的形状是：`vendor/ui/src/core/` 放不依赖框架的逻辑，`vendor/ui/src/vue/` 放无样式的 Vue 行为，组件在 `vendor/ui/src/components/`。组件只读这二十三个变量：`--ui-bg` `--ui-fg` `--ui-muted` `--ui-faint` `--ui-line` `--ui-wash` `--ui-line-strong` `--ui-scrim` `--ui-accent` `--ui-danger` `--ui-caution` `--ui-caution-text` `--ui-info` `--ui-success` `--ui-font-display` `--ui-font-text` `--ui-font-meta` `--ui-ease` `--ui-dur` `--ui-radius` `--ui-radius-sm` `--ui-radius-md` `--ui-radius-lg`。作用域类是 `ui`，由使用方加在外层。`pnpm check:tokens` 会挡住契约外的变量。
 
 ### 推送到上游
 
@@ -113,14 +113,14 @@ git subtree pull --prefix=vendor/ui https://github.com/0froq/ui.git main --squas
 先读这个组件、它的样式、它用到的 composable，以及本项目里所有引用它的地方。分成三类：
 
 - 交互：选择、开关、键盘、动效是否播放。
-- 外观：跟库里现有组件一样，只读那十二个 `--ui-*`。对不上时先问，不要自己加另一套样式。
+- 外观：跟库里现有组件一样，只读契约里的 `--ui-*`。对不上时先问，不要自己加另一套样式。
 - 项目专属：文案、路由、i18n、某一页的数据、业务 store、只服务这一页的布局。这些留在本项目里。
 
 不要抽这些：页面、路由、markdown 内容、整页布局。组件的核心状态如果是路由参数、业务数据或项目 store，只把交互外壳抽进库，数据留在调用处。
 
 库里面分这几层。抽出去的东西要落在其中一层，而不是在项目里长什么样就原样搬进去：
 
-- token：`vendor/ui/src/tokens.css`。只有颜色、字体、缓动、圆角能写进那十二个 `--ui-*` 时，才停在这一层。
+- token：`vendor/ui/src/tokens.css`。只有颜色、字体、缓动、圆角能写进契约里的 `--ui-*` 时，才停在这一层。
 - `core`：`vendor/ui/src/core/`。不引用 Vue 的逻辑。
 - `vue`：`vendor/ui/src/vue/`。Vue 行为，没有样式。
 - 组件：`vendor/ui/src/components/<concept>/<Name>.vue`（或 `.ts`）。同一目录是同一个概念。从 `vendor/ui/src/index.ts` 导出。
@@ -131,13 +131,13 @@ git subtree pull --prefix=vendor/ui https://github.com/0froq/ui.git main --squas
 2. 放在哪一层、抽到多细：只抽 token，抽 `core` 或 `vue` 的行为，还是抽整个组件。
 3. 外观能不能只用现有的 `--ui-*`。能，就放进 `src/components`。对不上时先问，不要自己加另一套样式。
 
-用户定了之后再改代码，让它在库里和项目里都能运行。不要把项目文件原样复制进 `vendor/ui`。指向页面组件、项目 store、路由、项目类名和项目色值的地方，改成 props、slot，或库里已有的函数；样式改读 `--ui-*`。调用处仍由项目传入文案和数据。改完后，原来的页面还要能渲染。外观如果用了 token 契约里没有的颜色或字体，而且不能改写成那十二个变量，停下来告诉用户缺哪一个，不要给这个组件单开一套变量。
+用户定了之后再改代码，让它在库里和项目里都能运行。不要把项目文件原样复制进 `vendor/ui`。指向页面组件、项目 store、路由、项目类名和项目色值的地方，改成 props、slot，或库里已有的函数；样式改读 `--ui-*`。调用处仍由项目传入文案和数据。改完后，原来的页面还要能渲染。外观如果用了 token 契约里没有的颜色或字体，而且不能改写成契约里的变量，停下来告诉用户缺哪一个，不要给这个组件单开一套变量。
 
 写库里的代码之前，读 `vendor/ui/AGENTS.md` 的「代码规范」，并对照同一层已有文件。规范一节还没有细则时，以同一目录里已有组件为准，并让库的 `pnpm lint` 通过。不要另起一套写法。
 
 1. 定名字和 props。库里已有同一种控件就沿用现有名字，例如 `Choice`、`Toggle`。新控件不要带项目名。props 只保留交互需要的，例如 `v-model`、`options`、`label`。项目专属参数留在本项目里包一层。
 2. 行为。不依赖 DOM 结构的逻辑放进 `vendor/ui/src/core/`，不要引用 Vue。需要 Vue、但不关心样子的逻辑放进 `vendor/ui/src/vue/`，并从 `vendor/ui/src/vue/index.ts` 导出。已有 `useChoice` 或其他函数能用就用，不要复制一份。有动效时用 `vendor/ui/src/core` 里的 `prefersReducedMotion`。
-3. 皮肤。在 `vendor/ui/src/components/<concept>/<Name>.vue` 写模板和样式，只读那十二个 `--ui-*` 变量。不要写本项目的类名、色值或字号。组件根上不要写 `ui`，由使用方加在外层。样式写进该组件自己的 `<style scoped>`，不与其他组件共用样式，只共用 token。已有概念就放进那个目录，对不上时先问，不要自己新开一个概念。
+3. 皮肤。在 `vendor/ui/src/components/<concept>/<Name>.vue` 写模板和样式，只读契约里的 `--ui-*` 变量。不要写本项目的类名、色值或字号。组件根上不要写 `ui`，由使用方加在外层。样式写进该组件自己的 `<style scoped>`，不与其他组件共用样式，只共用 token。已有概念就放进那个目录，对不上时先问，不要自己新开一个概念。
 4. 从 `vendor/ui/src/index.ts` 导出该组件。共享类型从 `vendor/ui/src/vue/index.ts` 导出。
 5. 在组件旁边加 `vendor/ui/src/components/<concept>/<Name>.demo.vue`，以及 `<Name>.md`（英文说明）和 `<Name>.zh.md`（中文说明）。文档站生成概念页 `/components/<concept>` 和组件页 `/components/<concept>/<name>`。概念页放这个目录里每个组件的 demo，组件页渲染旁边的说明。左侧目录有三层：form、prose 这种分组名不是页面；概念和组件都是页面。不要另写一份 demo 名单。
 6. 换本项目的引用。调用处改为从 `@froq/ui` 导入，并引入 `tokens.css`（项目里还没有这份 token 时才加）。文案和数据留在调用处。本项目里不再有旧文件的引用之后，删掉旧的组件文件。只负责使用它的页面代码留着。
@@ -184,6 +184,10 @@ git subtree pull --prefix=vendor/ui https://github.com/0froq/ui.git main --squas
 颜色阶梯：静止 `--ui-line`，hover `--ui-muted`，focus `--ui-fg`，展开或选中用 `--ui-fg` 或该组件的 tone 色。hover 不要直接跳到 `--ui-fg`，一步跨到底会显得刺眼。
 
 悬停与选中的淡底色一律用 `--ui-wash`（就是 6% 的 `--ui-fg`）。更轻的地方用 4%，选中行用 9%，这两个还没收进 token。词表（`Pick`）的悬停用 4%，因为一行几个词挨得近，6% 会压过文字。不要把 `--ui-faint` 当悬停底，它是实心小面（`ProseKbd` 之类），铺在按钮下面会重。带框的动作控件（四个按钮）悬停时，在描边升到 `--ui-muted` 的同时铺一层 `--ui-wash`；无框的 `bare` 没有描边可改，只铺这一层。按下或选中的开关保持该组件的 tone 10% 淡底，悬停加深到 18%，不叠 `--ui-wash`。
+
+#### 遮罩
+
+模态遮罩读 `--ui-scrim`。两套主题下它都比 `--ui-bg` 暗，弹窗面板因此是唯一停在 `--ui-bg` 上的表面，不要用 `--ui-bg` 或 `--ui-fg` 的混合代替遮罩。
 
 #### 字段表面
 

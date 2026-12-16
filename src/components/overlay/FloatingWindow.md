@@ -44,4 +44,4 @@ import { FloatingWindow } from '@froq/ui'
 
 `panel` is every other floating surface. It keeps `--ui-radius` and `14px/1.5` `--ui-font-text`, and leaves padding, width, and scrolling to the component. Tooltip, HoverCard, Popover, and the DatePicker panel are meant to wear it.
 
-Both tiers read only the twelve tokens. The window carries the `ui` class itself, because a portaled window has to bring its own token scope.
+Both tiers read only the tokens. The window carries the `ui` class itself, because a portaled window has to bring its own token scope.

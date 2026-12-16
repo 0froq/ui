@@ -191,7 +191,7 @@ withDefaults(
   position: fixed;
   inset: 0;
   z-index: 1000;
-  background: color-mix(in srgb, var(--ui-bg) 75%, transparent);
+  background: var(--ui-scrim);
 }
 
 .ui-dialog-overlay[data-state='open'] {
