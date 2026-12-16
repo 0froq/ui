@@ -48,6 +48,10 @@ props:
   - name: portalTo
     type: 'string | HTMLElement'
     description: Teleport 目标。默认使用最近的 ui 类祖先；找不到时客户端内联渲染。
+  - name: backdrop
+    type: "'blur' | 'dim'"
+    default: blur
+    description: 遮罩材质。`blur` 模糊遮罩后的页面，`dim` 保持清晰。
 slots:
   - name: trigger
     description: 可选的单个 button 子节点；使用原生 button 或会透传属性及 button ref 的组件。
@@ -74,7 +78,7 @@ Dialog 使用初始关闭的受控布尔 `v-model`，可用于由消费端控制
 
 默认情况下，对话框会 portal 到最近的消费端 `.ui` 祖先。找不到目标时，客户端会内联渲染。SSR 时仅在 `showTrigger` 为 true 时渲染内置触发器，portal 内容不会渲染。自定义 `portalTo` 目标必须存在，并提供消费端所需的设计 token 和主题。Dialog 根节点不会自行添加 `.ui`；作用域及 portal 目标的样式由消费端提供。
 
-主体和页脚插槽都会收到 `close()`。Reka 默认会在对话框关闭时卸载内容；需要跨关闭保留的状态应由消费端保存。Dialog 不提供 alert-dialog 语义，也不实现异步确认或业务逻辑。
+主体和页脚插槽都会收到 `close()`。Reka 默认会在对话框关闭时卸载内容；需要跨关闭保留的状态应由消费端保存。Dialog 不提供 alert-dialog 语义，也不实现异步确认或业务逻辑。遮罩默认模糊后面的页面；设 `backdrop="dim"` 可以保持清晰。
 
 ## 用法
 

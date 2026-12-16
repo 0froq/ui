@@ -46,8 +46,12 @@ props:
     default: 'false'
     description: Close on wheel or touch movement over the backdrop when dismissible and closeOnOutside are true. Scrolling inside the drawer does not close it.
   - name: portalTo
-    type: 'string | HTMLElement'
+    type: string | HTMLElement
     description: Teleport target. Defaults to the nearest ancestor with class ui; without one, content renders inline on the client.
+  - name: backdrop
+    type: "'blur' | 'dim'"
+    default: blur
+    description: Backdrop material. `blur` frosts the page behind the scrim; `dim` leaves it sharp.
   - name: side
     type: "'left' | 'right' | 'bottom'"
     default: right
@@ -80,7 +84,7 @@ With `showTrigger="false"`, focus restoration uses a valid `returnFocus` target 
 
 `side` attaches the panel to a physical left, right, or bottom edge; left/right are not automatically flipped for RTL. The left and right variants use a width of `min(26rem, calc(100vw - 24px))` and a height of `100dvh`. The bottom variant spans the viewport width and uses its content height, capped at `calc(100dvh - 24px)`. The panel slides in from its `side` and slides back out before unmounting. Motion uses `--ui-dur` and `--ui-ease` and is disabled with `prefers-reduced-motion: reduce`. The side panel does not add swipe or drag gestures, height animation, or page table-of-contents behavior.
 
-For an overlay sidebar, use `side="left"` and set the panel's width through `style`, such as `width: min(16rem, calc(100vw - 24px))`. CSS positioning can also be passed through `style`. The backdrop still covers the viewport. Enable `closeOnScrollOutside` to dismiss on wheel or touch movement over the backdrop. Scrolling inside the drawer keeps it open. This option requires both `dismissible` and `closeOnOutside` to be true and defaults to false.
+For an overlay sidebar, use `side="left"` and set the panel's width through `style`, such as `width: min(16rem, calc(100vw - 24px))`. CSS positioning can also be passed through `style`. The backdrop still covers the viewport. The backdrop blurs the page behind the scrim by default; set `backdrop="dim"` to keep it sharp. Enable `closeOnScrollOutside` to dismiss on wheel or touch movement over the backdrop. Scrolling inside the drawer keeps it open. This option requires both `dismissible` and `closeOnOutside` to be true and defaults to false.
 
 A `handle` slot enables a persistent pull handle. Drawer renders its native toggle button with `aria-expanded`, `aria-controls`, and an accessible name from `triggerLabel`/`title` or `closeLabel`. Its visual contents receive `{ open }`. The button and panel share one translated shell, so they move together without separate positioning animations. The handle sits outside the panel on its inner edge. `handleOffset` positions it along that edge. The shell defaults to `min(26rem, calc(100vw - 48px))` width for side drawers to leave room for the handle. Keep room for the handle when overriding width, especially with a text label.
 

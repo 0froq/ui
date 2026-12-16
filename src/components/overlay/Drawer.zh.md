@@ -48,6 +48,10 @@ props:
   - name: portalTo
     type: 'string | HTMLElement'
     description: Teleport 目标。默认使用最近的 ui 类祖先；找不到时客户端内联渲染。
+  - name: backdrop
+    type: "'blur' | 'dim'"
+    default: blur
+    description: 遮罩材质。`blur` 模糊遮罩后的页面，`dim` 保持清晰。
   - name: side
     type: "'left' | 'right' | 'bottom'"
     default: right
@@ -80,7 +84,7 @@ Drawer 复用 Dialog 的受控布尔 `v-model`、关闭按钮、Escape/外部关
 
 `side` 将面板固定在物理左、右或底部边缘；left/right 不会自动按 RTL 翻转。左右面板宽度为 `min(26rem, calc(100vw - 24px))`，高度为 `100dvh`。底部面板占满视口宽度，高度由内容决定，最大为 `calc(100dvh - 24px)`。面板从 `side` 指定的边缘滑入，关闭时滑出后再卸载。动画使用 `--ui-dur` 和 `--ui-ease`，在 `prefers-reduced-motion: reduce` 下停用。抽屉不添加滑动或拖动手势、高度动画或页面目录行为。
 
-作为覆盖式侧栏使用时，设置 `side="left"`，并通过 `style` 指定面板宽度，例如 `width: min(16rem, calc(100vw - 24px))`。CSS 定位也可通过 `style` 传入。遮罩仍然覆盖整个视口。开启 `closeOnScrollOutside` 后，在遮罩上滚轮或触摸滑动就会关闭抽屉，抽屉内部滚动则保持打开。该选项要求 `dismissible` 与 `closeOnOutside` 均为 true，默认关闭。
+作为覆盖式侧栏使用时，设置 `side="left"`，并通过 `style` 指定面板宽度，例如 `width: min(16rem, calc(100vw - 24px))`。CSS 定位也可通过 `style` 传入。遮罩仍然覆盖整个视口。默认会模糊后面的页面；设 `backdrop="dim"` 可以保持清晰。开启 `closeOnScrollOutside` 后，在遮罩上滚轮或触摸滑动就会关闭抽屉，抽屉内部滚动则保持打开。该选项要求 `dismissible` 与 `closeOnOutside` 均为 true，默认关闭。
 
 提供 `handle` 插槽后启用常驻拉手。Drawer 渲染原生切换按钮，并设置 `aria-expanded`、`aria-controls`，以及来自 `triggerLabel`/`title` 或 `closeLabel` 的无障碍名称。插槽只负责视觉内容，接收 `{ open }`。按钮和面板共用一个平移容器，一起移动，不分别计算位移动画。拉手位于面板朝向正文一侧的外沿，可用 `handleOffset` 调整沿边位置。左右抽屉在拉手模式下默认宽度为 `min(26rem, calc(100vw - 48px))`，为拉手留出空间。覆盖宽度时也要预留拉手空间，尤其是使用文字拉手时。
 

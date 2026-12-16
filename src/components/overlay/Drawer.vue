@@ -19,6 +19,8 @@ const props = withDefaults(
     closeOnOutside?: boolean
     closeOnScrollOutside?: boolean
     portalTo?: string | HTMLElement
+    /** Backdrop material. `blur` frosts the page behind the scrim; `dim` leaves it sharp. */
+    backdrop?: 'blur' | 'dim'
     side?: 'left' | 'right' | 'bottom'
     handleOffset?: string
   }>(),
@@ -30,6 +32,7 @@ const props = withDefaults(
     dismissible: true,
     closeOnOutside: true,
     closeOnScrollOutside: false,
+    backdrop: 'blur',
   },
 )
 defineSlots<{

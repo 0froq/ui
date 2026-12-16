@@ -24,10 +24,12 @@ const props = withDefaults(
     pending?: boolean
     confirmDisabled?: boolean
     portalTo?: string | HTMLElement
+    /** Backdrop material. `blur` frosts the page behind the scrim; `dim` leaves it sharp. */
+    backdrop?: 'blur' | 'dim'
     /** The confirm button. `danger` colours it for a destructive action; `neutral` leaves the plain button. */
     tone?: 'neutral' | 'danger'
   }>(),
-  { disabled: false, pending: false, confirmDisabled: false, tone: 'danger' },
+  { disabled: false, pending: false, confirmDisabled: false, backdrop: 'blur', tone: 'danger' },
 )
 const emit = defineEmits<{ confirm: [event: MouseEvent] }>()
 defineSlots<{
@@ -64,7 +66,10 @@ function confirm(event: MouseEvent) {
         :to="portalTo ?? target"
         :disabled="!portalTo && !target"
       >
-        <AlertDialogOverlay class="ui ui-dialog-overlay" />
+        <AlertDialogOverlay
+          class="ui ui-dialog-overlay"
+          :class="`is-${backdrop}`"
+        />
         <AlertDialogContent
           v-bind="$attrs"
           as-child

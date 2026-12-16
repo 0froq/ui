@@ -192,6 +192,13 @@ withDefaults(
   inset: 0;
   z-index: 1000;
   background: var(--ui-scrim);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+.ui-dialog-overlay.is-dim {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
 }
 
 .ui-dialog-overlay[data-state='open'] {
@@ -223,6 +230,13 @@ withDefaults(
 @media (prefers-reduced-motion: reduce) {
   .ui-dialog-overlay[data-state] {
     animation: none;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .ui-dialog-overlay {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
   }
 }
 </style>

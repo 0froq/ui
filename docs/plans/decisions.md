@@ -293,3 +293,9 @@ status: settled
 edges: needs->E28
 evidence: `.ui-dialog-overlay` 原来用 `color-mix(in srgb, var(--ui-bg) 75%, transparent)`，浅色下把页面洗向纸色显得变亮，深色下罩子和地面同色；面板也是 `--ui-bg` 且 `box-shadow: none`，边界只剩 1px 细线。维护者认为两套主题都该压暗，让面板成为唯一没被压过的表面
 decision: 新增 `--ui-scrim` token，值 `light-dark(rgb(26 25 23 / 45%), rgb(0 0 0 / 65%))`；契约从 22 个变 23 个，`src/core/contract.ts`、`AGENTS.md` 变量表、`docs/content/*/docs/2.tokens.md` 同步并补上此前漏列的 `--ui-line-strong`；`.ui-dialog-overlay` 改读 `var(--ui-scrim)`；Dialog、AlertDialog、Drawer 共用这一处规则；语言文档记下遮罩规则
+
+## E32  模态遮罩默认模糊，backdrop="dim" 可关掉
+status: settled
+edges: needs->E31
+evidence: 遮罩原来只压暗；维护者问要加 prop 控制模糊还是直接全部模糊。在现有 `--ui-scrim` 上叠 `blur(8px)` 后两套主题下页面都变柔和，面板本身不糊（overlay 在 content 之下）。给 Dialog、AlertDialog、Drawer 加 `backdrop?: 'blur' | 'dim'`，默认 `blur`，既默认全模糊又留开关
+decision: `.ui-dialog-overlay` 加 `backdrop-filter: blur(8px)`（带 `-webkit-` 前缀），`.is-dim` 置 `none`；`prefers-reduced-transparency: reduce` 下去掉模糊；Dialog、AlertDialog、Drawer 各加 `backdrop` prop 默认 `blur` 并绑定 `is-blur`/`is-dim` 类，Drawer 经 dialogProps 透传给 Dialog；Dialog demo 加一个 `backdrop="dim"` 的例子；文档和 AGENTS 记录

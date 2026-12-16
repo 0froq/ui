@@ -45,6 +45,10 @@ props:
   - name: portalTo
     type: string | HTMLElement
     description: Teleport target. Defaults to the closest consumer element with class ui, or renders inline when none exists.
+  - name: backdrop
+    type: "'blur' | 'dim'"
+    default: blur
+    description: Backdrop material. `blur` frosts the page behind the scrim; `dim` leaves it sharp.
 events:
   - name: confirm
     payload: MouseEvent
@@ -58,7 +62,7 @@ slots:
 
 AlertDialog is a modal confirmation dialog with required `title`, `description`, `cancelLabel`, and `confirmLabel`. Its boolean `v-model` defaults to `false`. Without a trigger slot, `triggerLabel` defaults to `title`. The optional trigger slot must resolve to one real button; a button component used there must forward the attributes and listeners it receives. `disabled` affects only that trigger, so the parent can still open the dialog through `v-model`.
 
-The dialog has a built-in Cancel button and no close icon. Reka UI places initial focus on Cancel. Cancel and Escape close the dialog; outside interaction is blocked. Closing unmounts the dialog content. The optional default slot adds body content between the description and the fixed footer; there is no footer override slot. It renders the same `DialogFrame` shell as Dialog and Drawer, so the backdrop dims with the same animation, and the frame drops its corner close because the alert brings its own actions. The confirm button takes `--ui-danger` by default so a destructive confirmation reads as one; set `tone="neutral"` for a confirmation that is not destructive.
+The dialog has a built-in Cancel button and no close icon. Reka UI places initial focus on Cancel. Cancel and Escape close the dialog; outside interaction is blocked. Closing unmounts the dialog content. The optional default slot adds body content between the description and the fixed footer; there is no footer override slot. It renders the same `DialogFrame` shell as Dialog and Drawer, so the backdrop dims and blurs with the same animation, and the frame drops its corner close because the alert brings its own actions. The confirm button takes `--ui-danger` by default so a destructive confirmation reads as one; set `tone="neutral"` for a confirmation that is not destructive.
 
 When confirmation is activated and neither `pending` nor `confirmDisabled` blocks it, the component emits `confirm` with the original `MouseEvent` synchronously. If the event is not prevented by the time the handler returns, the dialog closes. Use `@confirm.prevent` when starting asynchronous work: Vue prevents the event synchronously, so the dialog stays open while the request runs. The consumer owns request state, success, errors and cancellation; the component does not await a promise or claim that the action succeeded. On success, close it by setting the `v-model` to `false`.
 

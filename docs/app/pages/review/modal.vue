@@ -16,7 +16,7 @@ const modal = [
 <template>
   <DocPage
     title="Batch 5 · modal shells"
-    lede="One shell under four uses. Open each and compare the title, the close mark, the footer and how the layer behind it dims."
+    lede="One shell under four uses. Open each and compare the title, the close mark, the footer and how the layer behind it dims and blurs."
   >
     <p class="review-note">
       The list window is on <NuxtLink to="/review/list">/review/list</NuxtLink>, the field surface

@@ -48,6 +48,10 @@ props:
   - name: portalTo
     type: 'string | HTMLElement'
     description: Teleport destination. Defaults to the nearest ancestor with class ui; without one, content renders inline on the client.
+  - name: backdrop
+    type: "'blur' | 'dim'"
+    default: blur
+    description: Backdrop material. `blur` frosts the page behind the scrim; `dim` leaves it sharp.
 slots:
   - name: trigger
     description: Optional single button child; use a native button or a component that forwards attrs and its button ref.
@@ -74,7 +78,7 @@ Undeclared attributes are bound to the Reka `DialogContent`, not to the trigger 
 
 By default, the dialog portals into the nearest consumer ancestor with class `.ui`. If no such target exists, it renders inline on the client. During SSR, the built-in trigger renders only when `showTrigger` is true; portal content does not render. A custom `portalTo` target must exist and provide the consumer's design tokens and theme. The Dialog root does not add `.ui`; the consuming application must provide the scope and any portal destination styling.
 
-The body and footer slots receive `close()`. Reka's default close behavior unmounts dialog content, so persist any state that should survive closing in the consumer. Dialog has no alert-dialog semantics or asynchronous confirmation/business logic.
+The body and footer slots receive `close()`. Reka's default close behavior unmounts dialog content, so persist any state that should survive closing in the consumer. Dialog has no alert-dialog semantics or asynchronous confirmation/business logic. The backdrop blurs the page behind the scrim by default; set `backdrop="dim"` to keep it sharp.
 
 ## Usage
 

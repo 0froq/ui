@@ -18,6 +18,8 @@ const props = withDefaults(
     closeOnOutside?: boolean
     closeOnScrollOutside?: boolean
     portalTo?: string | HTMLElement
+    /** Backdrop material. `blur` frosts the page behind the scrim; `dim` leaves it sharp. */
+    backdrop?: 'blur' | 'dim'
     /** Internal: the custom panel owns inert content and a persistent trigger. */
     persistentPanel?: boolean
   }>(),
@@ -27,6 +29,7 @@ const props = withDefaults(
     dismissible: true,
     closeOnOutside: true,
     closeOnScrollOutside: false,
+    backdrop: 'blur',
     persistentPanel: false,
   },
 )
@@ -86,6 +89,7 @@ function scrollOutside() {
       >
         <DialogOverlay
           class="ui ui-dialog-overlay"
+          :class="`is-${backdrop}`"
           @wheel.passive="scrollOutside"
           @touchmove.passive="scrollOutside"
         />
