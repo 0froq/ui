@@ -281,3 +281,9 @@ status: settled
 edges: needs->E28
 evidence: 确认按钮原来用 `--ui-accent`（橙）。语义上橙是 accent 焦点/选中标记，读起来像 warning；而且 accent 浅色 3.57:1，14px 文字本来就过不了 AA。`--ui-danger` 4.88:1 且语义就是破坏性动作
 decision: `AlertDialog` 加 `tone?: 'neutral' | 'danger'`，默认 `danger`；危险确认用 `--ui-danger` 描边加文字，hover 保持 danger，键盘 focus-visible 退回 `--ui-fg` 保证焦点可见，禁用回到普通按钮；`tone="neutral"` 完全不覆盖，走 `Button` 默认样式；demo 增加「Publish this draft?」这个非破坏性确认展示 neutral
+
+## E30  带框动作控件悬停铺 `--ui-wash`
+status: settled
+edges: needs->E15
+evidence: 四个带框按钮（Button、IconButton、ToggleButton、ToggleIconButton）悬停原来只把描边升到 `--ui-muted`、文字升到 `--ui-fg`，不铺底；而按下或选中的开关和无框的 `bare` 图标都有 `--ui-wash` 淡底。维护者在对比页（三种方案并排）比过后选了 Option A
+decision: 四个带框按钮的悬停态（未按下、未禁用、非 success/error/pending）都加 `background: var(--ui-wash)`；按下或选中的 tone 淡底不变，按下态悬停仍加深到 18%；`Button` 与 `IconButton` 的 transition 加 `background-color`；AGENTS 的悬停段落补上这条规则；`bare` 保持原来只有 `--ui-wash` 的做法

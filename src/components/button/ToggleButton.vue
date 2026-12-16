@@ -151,6 +151,7 @@ function toggle(): void {
 
 .ui-toggle-button:hover:not(:disabled):not(.is-on) {
   border-color: var(--ui-muted);
+  background: var(--ui-wash);
   color: var(--ui-fg);
 }
 

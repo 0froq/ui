@@ -31,7 +31,7 @@ slots:
     description: 开态图标，通常是实心版本。缺省回退到 `icon`。
 ---
 
-ToggleIconButton 是 `ToggleButton` 的纯图标版：保持的状态，不是一次性动作。`label` 必填作为无障碍名称。`flavor` 决定表面：`framed` 穿和 `Button` 一样的细线框，`bare` 去掉框，交给图标自己表达可点。按下时图标换成 tone 色；带框按钮另外填一层 10% 的 tone 淡底，裸按钮只有图标变色。
+ToggleIconButton 是 `ToggleButton` 的纯图标版：保持的状态，不是一次性动作。`label` 必填作为无障碍名称。`flavor` 决定表面：`framed` 穿和 `Button` 一样的细线框，`bare` 去掉框，交给图标自己表达可点。未按下时悬停铺一层 `--ui-wash`（带框的细线同时升到 `--ui-muted`）；按下保持 tone 淡底。按下时图标换成 tone 色；带框按钮另外填一层 10% 的 tone 淡底，裸按钮只有图标变色。
 
 尺寸全部用 em：框是 `2.5em`，图标是 `1.25em`，所以在按钮上设 `font-size` 会让两者一起缩放。只想单独改图标就设 `--ui-toggle-icon-button-glyph-size`。
 

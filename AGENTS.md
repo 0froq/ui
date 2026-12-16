@@ -183,7 +183,7 @@ git subtree pull --prefix=vendor/ui https://github.com/0froq/ui.git main --squas
 
 颜色阶梯：静止 `--ui-line`，hover `--ui-muted`，focus `--ui-fg`，展开或选中用 `--ui-fg` 或该组件的 tone 色。hover 不要直接跳到 `--ui-fg`，一步跨到底会显得刺眼。
 
-悬停与选中的淡底色一律用 `--ui-wash`（就是 6% 的 `--ui-fg`）。更轻的地方用 4%，选中行用 9%，这两个还没收进 token。词表（`Pick`）的悬停用 4%，因为一行几个词挨得近，6% 会压过文字。不要把 `--ui-faint` 当悬停底，它是实心小面（`ProseKbd` 之类），铺在按钮下面会重。
+悬停与选中的淡底色一律用 `--ui-wash`（就是 6% 的 `--ui-fg`）。更轻的地方用 4%，选中行用 9%，这两个还没收进 token。词表（`Pick`）的悬停用 4%，因为一行几个词挨得近，6% 会压过文字。不要把 `--ui-faint` 当悬停底，它是实心小面（`ProseKbd` 之类），铺在按钮下面会重。带框的动作控件（四个按钮）悬停时，在描边升到 `--ui-muted` 的同时铺一层 `--ui-wash`；无框的 `bare` 没有描边可改，只铺这一层。按下或选中的开关保持该组件的 tone 10% 淡底，悬停加深到 18%，不叠 `--ui-wash`。
 
 #### 字段表面
 

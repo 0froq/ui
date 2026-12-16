@@ -56,11 +56,13 @@ function activate(event: MouseEvent): void {
   line-height: 1.4;
   transition:
     color var(--ui-dur) var(--ui-ease),
-    border-color var(--ui-dur) var(--ui-ease);
+    border-color var(--ui-dur) var(--ui-ease),
+    background-color var(--ui-dur) var(--ui-ease);
 }
 
 .ui-button:hover:not(:disabled):not(.is-success):not(.is-error):not(.is-pending) {
   border-color: var(--ui-muted);
+  background: var(--ui-wash);
   color: var(--ui-fg);
 }
 

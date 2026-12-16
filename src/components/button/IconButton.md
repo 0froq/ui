@@ -32,7 +32,7 @@ slots:
     description: Shown after the action fails. Falls back to `icon`.
 ---
 
-IconButton is a single action like `Button`, but its content is only an icon and its `label` is required for the accessible name. `flavor` picks the surface: `framed` wears the same hairline box as `Button`, `bare` drops it for an icon that reads as clickable on its own. Give `action` a function to get the same result feedback as `Button`: pending breathes, success settles on the success color, failure shakes on danger.
+IconButton is a single action like `Button`, but its content is only an icon and its `label` is required for the accessible name. `flavor` picks the surface: `framed` wears the same hairline box as `Button`, `bare` drops it for an icon that reads as clickable on its own. On hover, `framed` lifts its hairline to `--ui-muted` and fills with `--ui-wash`; `bare` has no frame to change, so the wash alone marks the hover. Give `action` a function to get the same result feedback as `Button`: pending breathes, success settles on the success color, failure shakes on danger.
 
 Sizing is em all the way down: the box is `2.5em` and the glyph is `1.25em`, so a `font-size` on the button scales both together. To move only the glyph, set `--ui-icon-button-glyph-size`.
 

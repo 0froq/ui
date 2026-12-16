@@ -32,7 +32,7 @@ slots:
     description: 失败后显示。缺省回退到 `icon`。
 ---
 
-IconButton 和 `Button` 一样表示一个动作，但内容只有图标、`label` 必填作为无障碍名称。`flavor` 决定表面：`framed` 穿和 `Button` 一样的细线框，`bare` 去掉框，交给图标自己表达可点。给 `action` 一个函数能得到和 `Button` 相同的结果反馈：pending 时呼吸，成功后落为成功色，失败时按 danger 色抖动。
+IconButton 和 `Button` 一样表示一个动作，但内容只有图标、`label` 必填作为无障碍名称。`flavor` 决定表面：`framed` 穿和 `Button` 一样的细线框，`bare` 去掉框，交给图标自己表达可点。悬停时 `framed` 的细线升到 `--ui-muted` 并铺一层 `--ui-wash`；`bare` 没有框可改，只有这一层。给 `action` 一个函数能得到和 `Button` 相同的结果反馈：pending 时呼吸，成功后落为成功色，失败时按 danger 色抖动。
 
 尺寸全部用 em：框是 `2.5em`，图标是 `1.25em`，所以在按钮上设 `font-size` 会让两者一起缩放。只想单独改图标就设 `--ui-icon-button-glyph-size`。
 
