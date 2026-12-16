@@ -62,7 +62,7 @@ withDefaults(
   max-height: calc(100dvh - 32px);
   overflow-y: auto;
   padding: 24px;
-  border: 1px solid var(--ui-line);
+  border: 1px solid var(--ui-line-strong);
   border-radius: var(--ui-radius);
   background: var(--ui-bg);
   color: var(--ui-fg);

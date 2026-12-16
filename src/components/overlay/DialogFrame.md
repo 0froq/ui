@@ -27,7 +27,7 @@ slots:
     description: Actions below a hairline rule. The footer is left out when the slot is empty.
 ---
 
-DialogFrame is the shell a modal renders into: a 1px `--ui-line` panel on the 2px control radius, a 28px `--ui-font-display` title, a muted description, a quiet close button in the top corner, a body, and a footer above a hairline rule. It is fixed to the viewport and centred, and it scrolls inside its own maximum height.
+DialogFrame is the shell a modal renders into: a 1px `--ui-line-strong` panel on the 2px control radius, a 28px `--ui-font-display` title, a muted description, a quiet close button in the top corner, a body, and a footer above a hairline rule. It is fixed to the viewport and centred, and it scrolls inside its own maximum height.
 
 ## Usage
 

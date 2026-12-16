@@ -173,7 +173,7 @@ const renderClose = computed(() => props.dismissible && !hasHandle())
 .ui-dialog-content.ui-drawer-content[data-side='left'] {
   right: auto;
   left: 0;
-  border-right: 1px solid var(--ui-line);
+  border-right: 1px solid var(--ui-line-strong);
   border-left: 0;
 }
 
@@ -185,7 +185,7 @@ const renderClose = computed(() => props.dismissible && !hasHandle())
   width: 100%;
   height: auto;
   max-height: calc(100dvh - 24px);
-  border-top: 1px solid var(--ui-line);
+  border-top: 1px solid var(--ui-line-strong);
   border-left: 0;
 }
 

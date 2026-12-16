@@ -299,3 +299,9 @@ status: settled
 edges: needs->E31
 evidence: 遮罩原来只压暗；维护者问要加 prop 控制模糊还是直接全部模糊。在现有 `--ui-scrim` 上叠 `blur(8px)` 后两套主题下页面都变柔和，面板本身不糊（overlay 在 content 之下）。给 Dialog、AlertDialog、Drawer 加 `backdrop?: 'blur' | 'dim'`，默认 `blur`，既默认全模糊又留开关
 decision: `.ui-dialog-overlay` 加 `backdrop-filter: blur(8px)`（带 `-webkit-` 前缀），`.is-dim` 置 `none`；`prefers-reduced-transparency: reduce` 下去掉模糊；Dialog、AlertDialog、Drawer 各加 `backdrop` prop 默认 `blur` 并绑定 `is-blur`/`is-dim` 类，Drawer 经 dialogProps 透传给 Dialog；Dialog demo 加一个 `backdrop="dim"` 的例子；文档和 AGENTS 记录
+
+## E33  模态外壳边框改用 `--ui-line-strong`
+status: settled
+edges: needs->E32
+evidence: 模态面板现在坐在压暗模糊的遮罩上，`.ui-dialog-content` 的 1px `--ui-line`（浅色 12%、深色 10%）几乎看不出边；面板 `box-shadow: none`，边界只能靠这条线。维护者认为需要稍微显眼一点的边框。同页实测 24% 与 45%（现有 `--ui-line-strong`）两档，45% 在深浅两色下都能立起边框，且不需要新增 token
+decision: `.ui-dialog-content` 边框改读 `--ui-line-strong`；Drawer 左/底侧的内缘覆盖也改 `--ui-line-strong`（贴视口的三边仍为 0）；DialogFrame.md/zh、语言页 Elevation、AGENTS 遮罩段同步；页脚细线等内部线不变，仍是 `--ui-line`；不新增 token
