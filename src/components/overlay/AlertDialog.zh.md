@@ -37,7 +37,11 @@ props:
   - name: confirmDisabled
     type: boolean
     default: 'false'
-    description: 独立于 pending 禁用确认按钮。
+    description: 独立于 pending 地禁用确认按钮。
+  - name: tone
+    type: "'neutral' | 'danger'"
+    default: danger
+    description: 确认按钮。`danger` 按破坏性动作着色，`neutral` 保留普通按钮。
   - name: portalTo
     type: string | HTMLElement
     description: Teleport 目标。默认使用最近的消费者 class 为 ui 的元素；找不到时以内联方式渲染。
@@ -54,7 +58,7 @@ slots:
 
 AlertDialog 是模态确认对话框，必须提供 `title`、`description`、`cancelLabel` 和 `confirmLabel`。布尔 `v-model` 默认值为 `false`。未提供 trigger 插槽时，`triggerLabel` 默认使用 `title`。可选的 trigger 插槽必须最终渲染为单个真实按钮；若使用按钮组件，它必须转发收到的属性和事件。`disabled` 只作用于该触发按钮，因此父组件仍可通过 `v-model` 打开对话框。
 
-对话框内置取消按钮，没有关闭图标。Reka UI 会将初始焦点放在取消按钮上。取消按钮和 Escape 都会关闭对话框；外部交互会被阻止。关闭时对话框内容会卸载。可选默认插槽会在说明和固定页脚之间添加主体内容；没有自定义页脚插槽。它渲染和 Dialog、Drawer 相同的 `DialogFrame` 壳，所以遮罩用同一条渐入动画，壳因为自带操作按钮而不画右上角的关闭叉。
+对话框内置取消按钮，没有关闭图标。Reka UI 会将初始焦点放在取消按钮上。取消按钮和 Escape 都会关闭对话框；外部交互会被阻止。关闭时对话框内容会卸载。可选默认插槽会在说明和固定页脚之间添加主体内容；没有自定义页脚插槽。它渲染和 Dialog、Drawer 相同的 `DialogFrame` 壳，所以遮罩用同一条渐入动画，壳因为自带操作按钮而不画右上角的关闭叉。确认按钮默认用 `--ui-danger`，让破坏性的确认一眼看得出来；不是破坏性的确认就设 `tone="neutral"`。
 
 确认操作被激活且未被 `pending` 或 `confirmDisabled` 阻止时，组件会同步触发 `confirm` 并传入原始 `MouseEvent`。若事件处理器返回前没有阻止默认行为，对话框就会关闭。启动异步操作时使用 `@confirm.prevent`：Vue 会同步阻止事件，因此请求运行期间对话框保持打开。请求状态、成功、错误和取消都由调用方管理；组件不会等待 Promise，也不会宣称操作已成功。成功后由调用方将 `v-model` 设为 `false` 来关闭对话框。
 

@@ -275,3 +275,9 @@ status: settled
 edges: needs->E6
 evidence: AlertDialog 自抄了一整套壳（content/title/description/body/footer/overlay/trigger）样式，造成：遮罩没有渐入（动画规则在 Dialog 的 scoped 里，AlertDialog 的遮罩带的是另一个 scope id）、壳改一次要改两处、标题尾距单独覆盖；维护者要求先用 DialogFrame 做掉再看效果
 decision: `AlertDialog` 把 `AlertDialogContent` 设为 `as-child` 包住 `DialogFrame`，`render-close="false"`，按钮放 `#footer`，标题/说明交给 frame；`DialogFrame` 的 `closeLabel` 改为可选、`body` 改 `v-if="$slots.default"`、标题尾距只在渲染关闭叉时加 `ui-dialog-has-close`；遮罩与 `ui-overlay-trigger` 的规则挪到 `DialogFrame.vue` 的非 scoped `<style>`，Dialog 的 scoped 副本删除，两边遮罩都跑 `ui-dialog-dim-in/out`；`Drawer` 非 handle 分支把误传的 `:dismissible` 改成 `:render-close`，删掉 handle 上注释掉的死边框；确认按钮颜色暂留 accent，待维护者定
+
+## E29  AlertDialog 确认按钮默认 danger，可设 tone="neutral"
+status: settled
+edges: needs->E28
+evidence: 确认按钮原来用 `--ui-accent`（橙）。语义上橙是 accent 焦点/选中标记，读起来像 warning；而且 accent 浅色 3.57:1，14px 文字本来就过不了 AA。`--ui-danger` 4.88:1 且语义就是破坏性动作
+decision: `AlertDialog` 加 `tone?: 'neutral' | 'danger'`，默认 `danger`；危险确认用 `--ui-danger` 描边加文字，hover 保持 danger，键盘 focus-visible 退回 `--ui-fg` 保证焦点可见，禁用回到普通按钮；`tone="neutral"` 完全不覆盖，走 `Button` 默认样式；demo 增加「Publish this draft?」这个非破坏性确认展示 neutral

@@ -24,8 +24,10 @@ const props = withDefaults(
     pending?: boolean
     confirmDisabled?: boolean
     portalTo?: string | HTMLElement
+    /** The confirm button. `danger` colours it for a destructive action; `neutral` leaves the plain button. */
+    tone?: 'neutral' | 'danger'
   }>(),
-  { disabled: false, pending: false, confirmDisabled: false },
+  { disabled: false, pending: false, confirmDisabled: false, tone: 'danger' },
 )
 const emit = defineEmits<{ confirm: [event: MouseEvent] }>()
 defineSlots<{
@@ -88,6 +90,7 @@ function confirm(event: MouseEvent) {
               </AlertDialogCancel>
               <Button
                 class="ui-alert-dialog-confirm"
+                :class="{ 'is-neutral': tone === 'neutral' }"
                 :disabled="pending || confirmDisabled"
                 @click="confirm"
               >
@@ -106,13 +109,23 @@ function confirm(event: MouseEvent) {
   display: contents;
 }
 
-.ui-alert-dialog-confirm.ui-button {
-  border-color: var(--ui-accent);
-  color: var(--ui-accent);
+/* Destructive by default: the confirm takes --ui-danger and keeps it on hover and
+   active. Keyboard focus falls back to the plain button's fg so the ring stays visible.
+   `neutral` leaves the button untouched. */
+.ui-alert-dialog-confirm.ui-button:not(.is-neutral):not(:disabled) {
+  border-color: var(--ui-danger);
+  color: var(--ui-danger);
 }
 
-.ui-alert-dialog-confirm.ui-button:disabled {
-  border-color: var(--ui-line);
-  color: var(--ui-muted);
+.ui-alert-dialog-confirm.ui-button:not(.is-neutral):hover:not(:disabled):not(:focus-visible):not(
+    .is-success
+  ):not(.is-error):not(.is-pending) {
+  border-color: var(--ui-danger);
+  color: var(--ui-danger);
+}
+
+.ui-alert-dialog-confirm.ui-button:not(.is-neutral):focus-visible:not(:disabled) {
+  border-color: var(--ui-fg);
+  color: var(--ui-fg);
 }
 </style>
