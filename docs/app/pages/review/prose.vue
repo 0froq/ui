@@ -30,7 +30,7 @@ import ProseUl from '../../../../src/components/prose/ProseUl.vue'
 <template>
   <DocPage
     title="Batch 7 · body type"
-    lede="One reading scale, twenty-six pieces. Read down the page and compare the step between blocks, the heading sizes, and where the type changes family."
+    lede="One reading scale, twenty-six pieces. Every heading is the display face. Read down the page and compare the sizes and the step between blocks."
   >
     <p class="review-note">
       Floating panels are on <NuxtLink to="/review/panel">/review/panel</NuxtLink>.
@@ -70,8 +70,8 @@ import ProseUl from '../../../../src/components/prose/ProseUl.vue'
       <ProsePre><code>const measure = '38rem'</code></ProsePre>
       <ProseHr />
       <ProseImg
-        src="/favicon.svg"
-        alt="The mark"
+        src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='240'%3E%3Crect width='640' height='240' fill='%23cfccc3'/%3E%3C/svg%3E"
+        alt="A placeholder sheet"
       />
       <ProseTable>
         <ProseThead>
@@ -83,11 +83,11 @@ import ProseUl from '../../../../src/components/prose/ProseUl.vue'
         <ProseTbody>
           <ProseTr>
             <ProseTd>--ui-font-text</ProseTd>
-            <ProseTd>Body and the lower headings.</ProseTd>
+            <ProseTd>The paragraphs.</ProseTd>
           </ProseTr>
           <ProseTr>
             <ProseTd>--ui-font-display</ProseTd>
-            <ProseTd>The first two headings.</ProseTd>
+            <ProseTd>Every heading.</ProseTd>
           </ProseTr>
         </ProseTbody>
       </ProseTable>

@@ -388,6 +388,13 @@ evidence: 维护者要求先改再看。H6 用 `--ui-faint`，这是实心小面
 
 decision: 标题写死为 H1 36px、H2 28px、H3 20px、H4 16px，前两级 display、后两级正文，H4 与正文同大、靠字重 500 分开；H5 用 `--ui-fg`、H6 用 `--ui-muted`，都是 11px 大写 meta，行高写死 1.4；块间距收到 0.25em 网格（标题上边距 2.5 / 2 / 1.75 / 1.5em，下边距统一 0.5em，引用、图、代码、表格 1.5em，列表项 0.25em，缩进 1.25em）；列表和引用吃掉第一个和最后一个子块的外侧边距；表格线改到每行下方；`ProseCode` 圆角改读 `--ui-radius`，内距改成 `0.25em 0.5em`；`ProseStrong` 仍是 500，库里没有更重的字重
 
+## E48  六级标题用同一套衬线
+status: settled
+edges: needs->E47
+evidence: 维护者认为标题字体割裂，要求全部统一。E47 把 H1、H2 留在 display，H3、H4 回到正文，H5、H6 用 meta 并且强制大写。Instrument Serif 只收录了字重 400，H3、H4 的 500 会由浏览器合成粗体。审查页把 `/favicon.svg` 放进 `ProseImg`，这张图没有宽高，32 的 viewBox 被拉到整栏，米色底和页面同色，只剩一颗大红圆
+
+decision: H1 到 H6 全部用 `--ui-font-display`、字重 400，字号不动（36 / 28 / 20 / 16 / 11 / 11）；H5 仍是 `--ui-fg`，H6 仍是 `--ui-muted`，去掉大写和字距；审查页的图换成自带 640×240 尺寸的占位块
+
 ## E46  DatePicker 打开时把焦点送进日历
 status: settled
 edges: needs->E40

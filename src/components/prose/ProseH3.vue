@@ -9,9 +9,9 @@ defineSlots<{ default?: () => unknown }>()
 <style scoped>
 .ui-prose-h3 {
   margin: 2em 0 0.5em;
-  font-family: var(--ui-font-text);
+  font-family: var(--ui-font-display);
   font-size: 20px;
-  font-weight: 500;
+  font-weight: 400;
   line-height: 1.3;
 }
 </style>

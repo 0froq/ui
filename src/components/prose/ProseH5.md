@@ -1,11 +1,11 @@
 ---
 title: ProseH5
 designStatus: ai-draft
-description: A metadata label in uppercase mono.
+description: A small heading in the display face.
 props: []
 slots:
   - name: default
-    description: The label text.
+    description: The heading text.
 ---
 
-ProseH5 renders a label in the meta face at 11px, uppercased with wide tracking, in the foreground ink, on a 1.4 line height. It reads as a small marker above a block rather than a heading in the page outline. ProseH6 is the same label in muted ink.
+ProseH5 renders a heading in the display face at 11px and 400 weight, in the foreground ink, on a 1.4 line height. It is not uppercased. ProseH6 is the same heading in muted ink.

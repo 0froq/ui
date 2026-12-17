@@ -10,11 +10,9 @@ defineSlots<{ default?: () => unknown }>()
 .ui-prose-h5 {
   margin: 1.5em 0 0.5em;
   color: var(--ui-fg);
-  font-family: var(--ui-font-meta);
+  font-family: var(--ui-font-display);
   font-size: 11px;
-  font-weight: normal;
-  letter-spacing: 0.08em;
+  font-weight: 400;
   line-height: 1.4;
-  text-transform: uppercase;
 }
 </style>
