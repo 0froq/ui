@@ -402,6 +402,13 @@ evidence: 维护者看到 H5 和 H6 是 11px，正文是 16px，标题比它引�
 
 decision: 字号改成 H1 36、H2 28、H3 24、H4 20、H5 18、H6 16，每一级都比上一级小，没有一级小于 16px 正文；H6 和正文同大，靠 display 衬线分开；H5 仍是 `--ui-fg`，H6 仍是 `--ui-muted`
 
+## E50  六级标题都比正文大
+status: settled
+edges: needs->E49
+evidence: E49 把 H6 放在 16px，和正文同大。维护者要六级都比正文大。只抬 H6 会和 18px 的 H5 重叠
+
+decision: 字号改成 H1 40、H2 32、H3 28、H4 24、H5 20、H6 18，每一级都比上一级小，最小的 H6 也比 16px 正文大一级；字体、字重、颜色不变
+
 ## E46  DatePicker 打开时把焦点送进日历
 status: settled
 edges: needs->E40

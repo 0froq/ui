@@ -8,4 +8,4 @@ slots:
     description: The heading text.
 ---
 
-ProseH6 is the last heading, in the display face at 16px and 400 weight, drawn in muted ink. It matches the body size, and the display face is what separates it from the paragraph. It takes no props.
+ProseH6 is the last heading, in the display face at 18px and 400 weight, drawn in muted ink. It stays above the 16px body. It takes no props.

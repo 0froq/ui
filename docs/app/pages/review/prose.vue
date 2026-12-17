@@ -49,7 +49,7 @@ import ProseUl from '../../../../src/components/prose/ProseUl.vue'
         the meta face.
       </ProseP>
       <ProseH3>The third heading</ProseH3>
-      <ProseP>From here the headings leave the display face and stay in the text face.</ProseP>
+      <ProseP>The headings stay in the display face. Only the size steps down.</ProseP>
       <ProseH4>The fourth heading</ProseH4>
       <ProseUl>
         <ProseLi>An unordered item, with a small step above and below.</ProseLi>

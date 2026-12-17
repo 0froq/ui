@@ -10,7 +10,7 @@ defineSlots<{ default?: () => unknown }>()
 .ui-prose-h1 {
   margin: 0 0 0.5em;
   font-family: var(--ui-font-display);
-  font-size: 36px;
+  font-size: 40px;
   font-weight: 400;
   letter-spacing: -0.02em;
   line-height: 1.1;

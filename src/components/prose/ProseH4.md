@@ -8,4 +8,4 @@ slots:
     description: The heading text.
 ---
 
-ProseH4 renders a minor heading in the display face at 20px and 400 weight, one step above the body. It labels a part of a section without opening a new one. Its top margin is smaller than ProseH3's.
+ProseH4 renders a minor heading in the display face at 24px and 400 weight, well above the body. It labels a part of a section without opening a new one. Its top margin is smaller than ProseH3's.

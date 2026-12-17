@@ -11,7 +11,7 @@ defineSlots<{ default?: () => unknown }>()
   margin: 1.5em 0 0.5em;
   color: var(--ui-muted);
   font-family: var(--ui-font-display);
-  font-size: 16px;
+  font-size: 18px;
   font-weight: 400;
   line-height: 1.4;
 }
