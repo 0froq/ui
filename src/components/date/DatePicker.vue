@@ -149,7 +149,15 @@ function focusCalendar(event: Event) {
           <span
             class="ui-date-picker-chevron"
             aria-hidden="true"
-          />
+          >
+            <svg
+              viewBox="0 0 8 5"
+              width="8"
+              height="5"
+            >
+              <path d="M1.06.85 4 3.79 6.94.85" />
+            </svg>
+          </span>
         </PopoverTrigger>
         <button
           type="button"
@@ -329,42 +337,30 @@ function focusCalendar(event: Event) {
   }
 }
 
-/* The box is the mark's bounding box, so centering the box centers the mark. The
-   arms run from the top corners and meet at the bottom center. The extra pixel holds
-   the stroke that crosses the bottom edge, which a 5px box clips. Opening turns the
-   whole box 180°. `top` does the centering: a translate in the same transform as the
-   rotation would spin with the mark. */
+/* One stroked path, so the point is the join rather than two bars hoped to meet.
+   The ink is centered in the 8×5 box, and opening turns that box 180°. `top` does the
+   centering: a translate in the same transform would spin with the mark. */
 .ui-date-picker-chevron {
   position: absolute;
   inset-inline-end: 0;
   top: 50%;
+  display: block;
   width: 8px;
-  height: 6px;
-  margin-top: -3px;
+  height: 5px;
+  margin-top: -2.5px;
   opacity: 0.6;
   transition: transform var(--ui-dur) var(--ui-ease);
 }
 
-.ui-date-picker-chevron::before,
-.ui-date-picker-chevron::after {
-  position: absolute;
-  top: 0;
-  width: 4.5px;
-  height: 1px;
-  background: currentColor;
-  content: '';
-  transform-origin: 0 0;
+.ui-date-picker-chevron svg {
+  display: block;
 }
 
-.ui-date-picker-chevron::before {
-  left: 0;
-  transform: rotate(45deg);
-}
-
-.ui-date-picker-chevron::after {
-  right: 0;
-  transform-origin: 100% 0;
-  transform: rotate(-45deg);
+.ui-date-picker-chevron path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1px;
+  stroke-linejoin: miter;
 }
 
 .ui-date-picker-trigger[data-state='open'] .ui-date-picker-chevron {

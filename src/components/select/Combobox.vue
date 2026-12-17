@@ -178,7 +178,15 @@ function clear() {
           <span
             class="ui-combobox-chevron"
             aria-hidden="true"
-          />
+          >
+            <svg
+              viewBox="0 0 8 5"
+              width="8"
+              height="5"
+            >
+              <path d="M1.06.85 4 3.79 6.94.85" />
+            </svg>
+          </span>
         </ComboboxTrigger>
       </ComboboxAnchor>
       <ComboboxPortal
@@ -306,38 +314,26 @@ function clear() {
   outline-offset: 2px;
 }
 
-/* The clear button crosses two hairlines. The chevron's box is its bounding box,
-   one pixel past the point so the stroke that crosses the edge is not clipped, and
-   opening turns that box 180°. */
+/* The clear button crosses two hairlines. The chevron is one stroked path, centered
+   in its box, and opening turns that box 180°. */
 .ui-combobox-chevron {
   position: relative;
   display: block;
   width: 8px;
-  height: 6px;
+  height: 5px;
   opacity: 0.6;
   transition: transform var(--ui-dur) var(--ui-ease);
 }
 
-.ui-combobox-chevron::before,
-.ui-combobox-chevron::after {
-  position: absolute;
-  top: 0;
-  width: 4.5px;
-  height: 1px;
-  background: currentColor;
-  content: '';
-  transform-origin: 0 0;
+.ui-combobox-chevron svg {
+  display: block;
 }
 
-.ui-combobox-chevron::before {
-  left: 0;
-  transform: rotate(45deg);
-}
-
-.ui-combobox-chevron::after {
-  right: 0;
-  transform-origin: 100% 0;
-  transform: rotate(-45deg);
+.ui-combobox-chevron path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1px;
+  stroke-linejoin: miter;
 }
 
 .ui-combobox-button[data-state='open'] .ui-combobox-chevron {

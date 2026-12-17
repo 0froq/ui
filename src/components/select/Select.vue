@@ -157,7 +157,15 @@ function preventRepeatedSelection(event: MouseEvent): void {
       <span
         class="ui-select-chevron"
         aria-hidden="true"
-      />
+      >
+        <svg
+          viewBox="0 0 8 5"
+          width="8"
+          height="5"
+        >
+          <path d="M1.06.85 4 3.79 6.94.85" />
+        </svg>
+      </span>
     </span>
   </div>
 </template>
@@ -243,16 +251,16 @@ function preventRepeatedSelection(event: MouseEvent): void {
   text-overflow: ellipsis;
 }
 
-/* The same bounding-box chevron DatePicker and Combobox use. The extra pixel
-   holds the stroke past the point. Centering the box centers the mark, and the
-   transform only rotates it. */
+/* The same stroked chevron DatePicker and Combobox use. The ink sits in the middle
+   of the box, and the transform only rotates it. */
 .ui-select-chevron {
   position: absolute;
   inset-inline-end: 12px;
   top: 50%;
+  display: block;
   width: 8px;
-  height: 6px;
-  margin-top: -3px;
+  height: 5px;
+  margin-top: -2.5px;
   color: var(--ui-muted);
   opacity: 0.6;
   pointer-events: none;
@@ -261,26 +269,15 @@ function preventRepeatedSelection(event: MouseEvent): void {
     transform var(--ui-dur) var(--ui-ease);
 }
 
-.ui-select-chevron::before,
-.ui-select-chevron::after {
-  position: absolute;
-  top: 0;
-  width: 4.5px;
-  height: 1px;
-  background: currentColor;
-  content: '';
-  transform-origin: 0 0;
+.ui-select-chevron svg {
+  display: block;
 }
 
-.ui-select-chevron::before {
-  left: 0;
-  transform: rotate(45deg);
-}
-
-.ui-select-chevron::after {
-  right: 0;
-  transform-origin: 100% 0;
-  transform: rotate(-45deg);
+.ui-select-chevron path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1px;
+  stroke-linejoin: miter;
 }
 
 .ui-select-control:has(.ui-select-input:hover:not(:disabled)) .ui-select-chevron,

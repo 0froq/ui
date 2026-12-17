@@ -368,3 +368,9 @@ status: settled
 edges: needs->E42
 evidence: 5px 高的盒子正好到两条臂的交点。1px 的笔画跨过这条边，交点处的墨被盒子裁掉，尖没了
 decision: 盒子加到 6px 高，多出来的 1px 只装跨过底边的那一截笔画，居中改用 `margin-top: -3px`；臂的画法不变
+
+## E44  折角改成一条折线
+status: settled
+edges: needs->E43
+evidence: E42 用两条 4.5px 的条画臂。8px 宽、45° 下每条只覆盖 3.18px，两条加起来 6.36px，中间空着。E43 加高度治不了这个缝，尖仍然是断的
+decision: DatePicker、Combobox、Select 的 chevron 改成一条 `M1.06.85 4 3.79 6.94.85` 的 1px 折线，尖是路径的交点；墨落在 8×5 盒子的中间，展开仍把盒子转 180°
