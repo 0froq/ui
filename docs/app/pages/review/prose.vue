@@ -61,9 +61,7 @@ import ProseUl from '../../../../src/components/prose/ProseUl.vue'
         <ProseLi>The next one.</ProseLi>
       </ProseOl>
       <ProseH6 mark>The sixth heading</ProseH6>
-      <ProseP>
-        Press <ProseKbd>Enter</ProseKbd> to confirm. The key sits in the meta face at 11px.
-      </ProseP>
+      <ProseP> Press <ProseKbd>Enter</ProseKbd> to confirm. </ProseP>
       <ProseBlockquote>
         <ProseP>A quotation keeps the reading face and steps back from the column.</ProseP>
       </ProseBlockquote>

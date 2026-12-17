@@ -435,3 +435,10 @@ edges: needs->E52
 evidence: 标注挂在标题里，字号跟着标题走。H1 的 `#1` 是 40px，和标题一样大。维护者认为标注不该和标题正文一样大
 
 decision: 标注改成 11px `--ui-font-meta`，六级一样大；外层盒子仍按标题的第一行高居中，里面的字不再吃标题的 `em`
+
+## E54  按键要看得出是键帽
+status: settled
+edges: needs->E47
+evidence: `ProseKbd` 是 `--ui-faint` 底加一条 `--ui-line`。这条线在浅色下只有 12%，贴在实心底上几乎看不见，所以它读成一块灰底，不是键。内距 `1px 5px` 也不在 0.25em 网格上。维护者说看不出来是键
+
+decision: 边改成 `--ui-line-strong`，再用 `box-shadow: 0 1px 0` 在底边加 1px，做出键帽的正面，不用柔和投影；内距 `0.25em 0.5em`，字号 `0.75em`，行高写死为 1
