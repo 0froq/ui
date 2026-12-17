@@ -395,6 +395,13 @@ evidence: 维护者认为标题字体割裂，要求全部统一。E47 把 H1、
 
 decision: H1 到 H6 全部用 `--ui-font-display`、字重 400，字号不动（36 / 28 / 20 / 16 / 11 / 11）；H5 仍是 `--ui-fg`，H6 仍是 `--ui-muted`，去掉大写和字距；审查页的图换成自带 640×240 尺寸的占位块
 
+## E49  标题不得小于正文
+status: settled
+edges: needs->E48
+evidence: 维护者看到 H5 和 H6 是 11px，正文是 16px，标题比它引出的段落还小。H4 也是 16px，如果只把后两级抬到 16，三级就叠在一起
+
+decision: 字号改成 H1 36、H2 28、H3 24、H4 20、H5 18、H6 16，每一级都比上一级小，没有一级小于 16px 正文；H6 和正文同大，靠 display 衬线分开；H5 仍是 `--ui-fg`，H6 仍是 `--ui-muted`
+
 ## E46  DatePicker 打开时把焦点送进日历
 status: settled
 edges: needs->E40

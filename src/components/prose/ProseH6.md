@@ -8,4 +8,4 @@ slots:
     description: The heading text.
 ---
 
-ProseH6 is the same heading as ProseH5, in the display face at 11px, drawn in muted ink. It is not uppercased. Faint ink is a fill, not a text color, so the last step stays readable. It takes no props.
+ProseH6 is the last heading, in the display face at 16px and 400 weight, drawn in muted ink. It matches the body size, and the display face is what separates it from the paragraph. It takes no props.
