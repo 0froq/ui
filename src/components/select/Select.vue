@@ -243,24 +243,41 @@ function preventRepeatedSelection(event: MouseEvent): void {
   text-overflow: ellipsis;
 }
 
-/* The mark the action frame puts on an overlay trigger: a small corner turned into
-   a chevron in currentColor, flipping up while the list is open. It ignores the
-   pointer, so the native select keeps every click. */
+/* The same centered chevron DatePicker and Combobox use. `margin-top` centers the
+   box; the transform only rotates it, so the point does not jump when the list opens. */
 .ui-select-chevron {
   position: absolute;
   inset-inline-end: 12px;
   top: 50%;
-  width: 5px;
-  height: 5px;
-  border-inline-end: 1px solid currentColor;
-  border-block-end: 1px solid currentColor;
+  width: 8px;
+  height: 8px;
+  margin-top: -4px;
   color: var(--ui-muted);
   opacity: 0.6;
-  transform: translateY(-50%) rotate(45deg);
   pointer-events: none;
   transition:
     color var(--ui-dur) var(--ui-ease),
     transform var(--ui-dur) var(--ui-ease);
+}
+
+.ui-select-chevron::before,
+.ui-select-chevron::after {
+  position: absolute;
+  top: calc(50% - 0.5px);
+  left: 50%;
+  width: 5px;
+  height: 1px;
+  background: currentColor;
+  content: '';
+  transform-origin: 0 50%;
+}
+
+.ui-select-chevron::before {
+  transform: rotate(45deg);
+}
+
+.ui-select-chevron::after {
+  transform: rotate(135deg);
 }
 
 .ui-select-control:has(.ui-select-input:hover:not(:disabled)) .ui-select-chevron,
@@ -269,7 +286,7 @@ function preventRepeatedSelection(event: MouseEvent): void {
 }
 
 .ui-select-control:has(.ui-select-input[data-state='open']) .ui-select-chevron {
-  transform: translateY(-50%) rotate(225deg);
+  transform: rotate(180deg);
 }
 
 .ui-select-portal {

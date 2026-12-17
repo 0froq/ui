@@ -306,20 +306,39 @@ function clear() {
   outline-offset: 2px;
 }
 
-/* The trigger carries the mark Button puts on an overlay trigger; the clear button
-   crosses two hairlines. Both are drawn, not typed, so they hold the surface's weight. */
+/* The clear button crosses two hairlines. The chevron's arms meet at the center of
+   its box, and opening turns that box 180°, so the point stays level with the cross. */
 .ui-combobox-chevron {
-  width: 5px;
-  height: 5px;
-  border-inline-end: 1px solid currentColor;
-  border-block-end: 1px solid currentColor;
+  position: relative;
+  display: block;
+  width: 8px;
+  height: 8px;
   opacity: 0.6;
-  transform: rotate(45deg);
   transition: transform var(--ui-dur) var(--ui-ease);
 }
 
+.ui-combobox-chevron::before,
+.ui-combobox-chevron::after {
+  position: absolute;
+  top: calc(50% - 0.5px);
+  left: 50%;
+  width: 5px;
+  height: 1px;
+  background: currentColor;
+  content: '';
+  transform-origin: 0 50%;
+}
+
+.ui-combobox-chevron::before {
+  transform: rotate(45deg);
+}
+
+.ui-combobox-chevron::after {
+  transform: rotate(135deg);
+}
+
 .ui-combobox-button[data-state='open'] .ui-combobox-chevron {
-  transform: rotate(225deg);
+  transform: rotate(180deg);
 }
 
 .ui-combobox-clear {
@@ -331,7 +350,7 @@ function clear() {
 .ui-combobox-clear::before,
 .ui-combobox-clear::after {
   position: absolute;
-  top: 50%;
+  top: calc(50% - 0.5px);
   inset-inline: 0;
   height: 1px;
   background: currentColor;

@@ -256,13 +256,14 @@ function focusCalendar(event: Event) {
 }
 
 .ui-date-picker-trigger {
+  position: relative;
   display: flex;
   flex: 1;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
   min-width: 0;
-  padding: 6px 0 3px;
+  padding-block: 6px 3px;
+  /* 8px mark plus the 12px gap it used to take in the row. */
+  padding-inline: 0 20px;
   border: 0;
   background: transparent;
   color: var(--ui-fg);
@@ -328,19 +329,43 @@ function focusCalendar(event: Event) {
   }
 }
 
-/* The trigger says a layer lives behind it with the same corner Button uses. */
+/* The arms meet at the center of this box. The open state turns the box 180°, and the
+   point stays put. `top` does the centering: a translate in the same transform as
+   the rotation would spin with the mark and the point would jump. The value line's
+   6px/3px padding would have dropped an in-flow mark 1.5px below the clear cross. */
 .ui-date-picker-chevron {
-  width: 5px;
-  height: 5px;
-  border-inline-end: 1px solid currentColor;
-  border-block-end: 1px solid currentColor;
+  position: absolute;
+  inset-inline-end: 0;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  margin-top: -4px;
   opacity: 0.6;
-  transform: rotate(45deg);
   transition: transform var(--ui-dur) var(--ui-ease);
 }
 
+.ui-date-picker-chevron::before,
+.ui-date-picker-chevron::after {
+  position: absolute;
+  top: calc(50% - 0.5px);
+  left: 50%;
+  width: 5px;
+  height: 1px;
+  background: currentColor;
+  content: '';
+  transform-origin: 0 50%;
+}
+
+.ui-date-picker-chevron::before {
+  transform: rotate(45deg);
+}
+
+.ui-date-picker-chevron::after {
+  transform: rotate(135deg);
+}
+
 .ui-date-picker-trigger[data-state='open'] .ui-date-picker-chevron {
-  transform: rotate(225deg);
+  transform: rotate(180deg);
 }
 
 .ui-date-picker-clear {
@@ -369,7 +394,7 @@ function focusCalendar(event: Event) {
 .ui-date-picker-cross::before,
 .ui-date-picker-cross::after {
   position: absolute;
-  top: 50%;
+  top: calc(50% - 0.5px);
   inset-inline: 0;
   height: 1px;
   background: currentColor;

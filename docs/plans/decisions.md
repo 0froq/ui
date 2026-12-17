@@ -349,3 +349,10 @@ status: settled
 edges: needs->E38, needs->E39
 evidence: 维护者要求整个 DatePicker 浮窗重做。原来是 22rem 的文字面板里放一个最宽 20rem、日子最小 36px 的日历，再在底下挂一个关闭叉。日子悬停用 `--ui-faint`（规范禁止拿它当悬停底），选中是 `--ui-faint` 加 14px 的 `--ui-accent` 文字（accent 不允许当这个尺寸的文字）。周标是 11px 大写字距，和字段标签同一套
 decision: 浮窗收缩到日历，均匀内距 `0.75em`，不再用文字面板的 `0.5em`/`1em`；日子和月份切换是 `2em` 圆，间距 `0.25em`；悬停 `--ui-wash`；今天是 1px `--ui-accent` 内环；选中是 `--ui-fg` 实底、`--ui-bg` 文字；拿掉面板里的关闭叉，选中、Escape 或点外面关闭；`closeLabel` 仍接收，不改调用方签名
+
+## E41  值线上的折角绕自己的重心转
+status: settled
+edges: needs->E20
+evidence: DatePicker 触发器上的 chevron 是 5px 盒子加右下两条边，`rotate(45deg)` 到 `rotate(225deg)` 绕的是盒子中心，墨却在右下角。展开时图形上下跳。它又在触发器的内容盒里居中，值线 padding 是上 6px 下 3px，所以比旁边按控制中线居中的清除叉低 1.5px。清除叉的线用 `top: 50%`，1px 笔画在中线下面。Select 把 `translateY(-50%)` 和旋转写在同一个 transform 里，展开时平移会跟着翻转
+
+decision: DatePicker、Combobox、Select 的 chevron 改成两条 5px 线在 8px 盒子的中心相交，展开只把盒子转 180°，位移用 `top` 和 `margin`，不进 transform；DatePicker 的 chevron 改成相对触发器边框居中，跟清除叉同一条中线；两个清除叉的线改到 `top: calc(50% - 0.5px)`，笔画的中心落在盒子中心上
