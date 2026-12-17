@@ -180,11 +180,11 @@ function clear() {
             aria-hidden="true"
           >
             <svg
-              viewBox="0 0 8 5"
-              width="8"
-              height="5"
+              viewBox="0 0 11 7"
+              width="11"
+              height="7"
             >
-              <path d="M1.06.85 4 3.79 6.94.85" />
+              <path d="M1.5 1.5 5.5 5.5 9.5 1.5" />
             </svg>
           </span>
         </ComboboxTrigger>
@@ -300,6 +300,7 @@ function clear() {
 
 .ui-combobox-button {
   display: grid;
+  align-self: stretch;
   place-items: center;
   padding: 0 6px;
   border: 0;
@@ -319,8 +320,8 @@ function clear() {
 .ui-combobox-chevron {
   position: relative;
   display: block;
-  width: 8px;
-  height: 5px;
+  width: 11px;
+  height: 7px;
   opacity: 0.6;
   transition: transform var(--ui-dur) var(--ui-ease);
 }
@@ -342,8 +343,8 @@ function clear() {
 
 .ui-combobox-clear {
   position: relative;
-  width: 7px;
-  height: 7px;
+  width: 10px;
+  height: 10px;
 }
 
 .ui-combobox-clear::before,

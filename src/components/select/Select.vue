@@ -159,11 +159,11 @@ function preventRepeatedSelection(event: MouseEvent): void {
         aria-hidden="true"
       >
         <svg
-          viewBox="0 0 8 5"
-          width="8"
-          height="5"
+          viewBox="0 0 11 7"
+          width="11"
+          height="7"
         >
-          <path d="M1.06.85 4 3.79 6.94.85" />
+          <path d="M1.5 1.5 5.5 5.5 9.5 1.5" />
         </svg>
       </span>
     </span>
@@ -185,7 +185,7 @@ function preventRepeatedSelection(event: MouseEvent): void {
   width: 100%;
   min-width: 0;
   padding-block: 6px 3px;
-  padding-inline: 0 28px;
+  padding-inline: 0 31px;
   border: 0;
   border-bottom: 1px solid var(--ui-line);
   border-radius: 0;
@@ -206,7 +206,7 @@ function preventRepeatedSelection(event: MouseEvent): void {
 
 .ui-select-input.is-framed {
   padding-block: 8px;
-  padding-inline: 12px 28px;
+  padding-inline: 12px 31px;
   border: 1px solid var(--ui-line);
   border-radius: var(--ui-radius);
 }
@@ -258,9 +258,9 @@ function preventRepeatedSelection(event: MouseEvent): void {
   inset-inline-end: 12px;
   top: 50%;
   display: block;
-  width: 8px;
-  height: 5px;
-  margin-top: -2.5px;
+  width: 11px;
+  height: 7px;
+  margin-top: -3.5px;
   color: var(--ui-muted);
   opacity: 0.6;
   pointer-events: none;

@@ -151,11 +151,11 @@ function focusCalendar(event: Event) {
             aria-hidden="true"
           >
             <svg
-              viewBox="0 0 8 5"
-              width="8"
-              height="5"
+              viewBox="0 0 11 7"
+              width="11"
+              height="7"
             >
-              <path d="M1.06.85 4 3.79 6.94.85" />
+              <path d="M1.5 1.5 5.5 5.5 9.5 1.5" />
             </svg>
           </span>
         </PopoverTrigger>
@@ -270,8 +270,8 @@ function focusCalendar(event: Event) {
   align-items: center;
   min-width: 0;
   padding-block: 6px 3px;
-  /* 8px mark plus the 12px gap it used to take in the row. */
-  padding-inline: 0 20px;
+  /* 11px mark plus the 12px gap it used to take in the row. */
+  padding-inline: 0 23px;
   border: 0;
   background: transparent;
   color: var(--ui-fg);
@@ -338,16 +338,16 @@ function focusCalendar(event: Event) {
 }
 
 /* One stroked path, so the point is the join rather than two bars hoped to meet.
-   The ink is centered in the 8×5 box, and opening turns that box 180°. `top` does the
+   The ink is centered in the 11×7 box, and opening turns that box 180°. `top` does the
    centering: a translate in the same transform would spin with the mark. */
 .ui-date-picker-chevron {
   position: absolute;
   inset-inline-end: 0;
   top: 50%;
   display: block;
-  width: 8px;
-  height: 5px;
-  margin-top: -2.5px;
+  width: 11px;
+  height: 7px;
+  margin-top: -3.5px;
   opacity: 0.6;
   transition: transform var(--ui-dur) var(--ui-ease);
 }
@@ -369,6 +369,7 @@ function focusCalendar(event: Event) {
 
 .ui-date-picker-clear {
   display: grid;
+  align-self: stretch;
   padding: 0 6px;
   place-items: center;
   border: 0;
@@ -386,8 +387,8 @@ function focusCalendar(event: Event) {
 .ui-date-picker-cross {
   position: relative;
   display: block;
-  width: 7px;
-  height: 7px;
+  width: 10px;
+  height: 10px;
 }
 
 .ui-date-picker-cross::before,
