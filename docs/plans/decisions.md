@@ -456,3 +456,10 @@ edges: needs->E47
 evidence: `ProseKbd` 是 `--ui-faint` 底加一条 `--ui-line`。这条线在浅色下只有 12%，贴在实心底上几乎看不见，所以它读成一块灰底，不是键。内距 `1px 5px` 也不在 0.25em 网格上。维护者说看不出来是键
 
 decision: 边改成 `--ui-line-strong`，再用 `box-shadow: 0 1px 0` 在底边加 1px，做出键帽的正面，不用柔和投影；内距 `0.25em 0.5em`，字号 `0.75em`，行高写死为 1
+
+## E57  prose 这一节只是一小部分
+status: settled
+edges: needs->B3
+evidence: 维护者要在 prose 这一节写明，现在只放了很小一部分 prose 类组件，后续还会增加。概念页 `/components/prose` 只列每个组件的 demo，没有自己的介绍。`Prose` 是这一节的容器，它的页是读者进入这一节时读到的第一份说明
+
+decision: 在 `Prose.md` 和 `Prose.zh.md` 写明这一节只有标题、段落、列表、引用、代码、表格和几个行内标记，后续还会增加；不新开概念页介绍，也不改任何组件的 designStatus
