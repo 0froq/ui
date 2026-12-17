@@ -207,29 +207,31 @@ defineExpose({ focus })
 <style scoped>
 .ui-calendar {
   box-sizing: border-box;
-  width: min(100%, 20rem);
+  width: max-content;
+  max-width: 100%;
   color: var(--ui-fg);
   font-family: var(--ui-font-text);
   font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
 }
 
 .ui-calendar-header {
-  display: flex;
+  display: grid;
+  grid-template-columns: 2em 1fr 2em;
   align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  margin-block-end: 12px;
+  gap: 0.25em;
+  margin-block-end: 0.5em;
 }
 
 .ui-calendar-heading {
-  font-family: var(--ui-font-meta);
-  font-size: 12px;
+  font: inherit;
+  text-align: center;
 }
 
 .ui-calendar-grid {
-  width: 100%;
-  table-layout: fixed;
-  border-spacing: 2px;
+  width: max-content;
+  border-spacing: 0.25em;
 }
 
 .ui-calendar-grid :deep(td) {
@@ -237,13 +239,12 @@ defineExpose({ focus })
 }
 
 .ui-calendar-weekday {
-  padding: 8px 0;
+  width: 2em;
+  padding: 0;
   color: var(--ui-muted);
-  font-family: var(--ui-font-meta);
-  font-size: 11px;
-  font-weight: inherit;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font: inherit;
+  line-height: 2em;
+  text-align: center;
 }
 
 .ui-calendar-day,
@@ -251,23 +252,19 @@ defineExpose({ focus })
   display: grid;
   place-items: center;
   box-sizing: border-box;
-  min-height: 36px;
-  padding: 4px;
-  border: 1px solid transparent;
-  border-radius: var(--ui-radius);
+  width: 2em;
+  height: 2em;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
   background: transparent;
   color: inherit;
   font: inherit;
   cursor: pointer;
 }
 
-.ui-calendar-day {
-  width: 100%;
-  aspect-ratio: 1;
-}
-
 .ui-calendar-nav {
-  width: 36px;
+  color: var(--ui-muted);
 }
 
 /* The corner chevron the rest of the library turns: left for prev, right for next, and
@@ -299,24 +296,27 @@ defineExpose({ focus })
   color: var(--ui-muted);
 }
 
-.ui-calendar-day[data-today] {
-  border-color: var(--ui-line);
+.ui-calendar-day[data-today]:not([data-selected]) {
+  box-shadow: inset 0 0 0 1px var(--ui-accent);
 }
 
 .ui-calendar-day[data-selected] {
-  background: var(--ui-faint);
-  color: var(--ui-accent);
-  border-color: var(--ui-line);
+  background: var(--ui-fg);
+  color: var(--ui-bg);
 }
 
-.ui-calendar-day:hover:not(:disabled),
+.ui-calendar-day:hover:not(:disabled, [data-selected]),
 .ui-calendar-nav:hover:not(:disabled) {
-  background: var(--ui-faint);
+  background: var(--ui-wash);
+}
+
+.ui-calendar-nav:hover:not(:disabled) {
+  color: var(--ui-fg);
 }
 
 .ui-calendar-day:disabled,
 .ui-calendar-nav:disabled {
-  opacity: 0.4;
+  opacity: 0.55;
   cursor: not-allowed;
 }
 

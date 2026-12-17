@@ -38,7 +38,7 @@ props:
   - name: closeLabel
     type: string
     required: true
-    description: 关闭叉的无障碍名称。叉是和其他面板一样的 14px 标记，放在日历下方，不挡月份切换。
+    description: 仍接收，避免已有调用方报错。浮窗里不再画关闭控件。
   - name: min
     type: string
     description: 可选最早日期（含），格式为 `YYYY-MM-DD`。
@@ -87,7 +87,7 @@ DatePicker 的日期值是 Gregorian `YYYY-MM-DD` 字符串，空字符串表示
 
 弹出日历固定显示六周，包含的相邻月份日期也可以选择，除非受 `min`、`max` 或 `isDateDisabled` 限制。`today` 是调用方指定的日期标记，不是组件自动计算的本地今天。`readonly` 可打开并浏览日历，但不能选择日期或使用清空按钮。`disabled` 会隐藏弹出内容并禁用触发器与清空按钮，但不会自动重写 `v-model:open`；若 disabled 时 open 为 true，稍后启用时弹层仍可能打开。
 
-选择日期（包括再次选择当前日期）、清空或关闭都会关闭弹层。打开时焦点进入当前可用日期；Escape、外部点击或关闭按钮会关闭弹层。关闭后焦点返回触发器；由外部交互触发关闭时保留外部目标的焦点。日期网格支持方向键、Enter/Space 与原生 Tab 导航。
+选择日期（包括再次选择当前日期）或清空都会关闭弹层。打开时焦点进入当前可用日期。选中一天、Escape 或点在外面都会关闭，浮窗里没有关闭按钮。关闭后焦点返回触发器；由外部交互触发关闭时保留外部目标的焦点。日期网格支持方向键、Enter/Space 与原生 Tab 导航。
 
 `native` 把整个交互换成平台原生的 `type="date"` 字段，表面仍是同一条值线：没有日历弹层，没有自绘 chevron，显示和选择都交给浏览器，`min`、`max`、`name`、`form`、`disabled`、`readonly` 变成平台自带属性，因此原生约束校验可用。日历所需的那几个文案属性仍属于契约，在这个形态下不使用。平台选择器更合适时用它：移动端，或依赖原生校验的表单。
 

@@ -46,6 +46,6 @@ import { FloatingWindow } from '@froq/ui'
 
 `list` is the control-tier list. Radius 0, a 1px `--ui-line` ring and no shadow, a 4px block padding, `12px/1.4` `--ui-font-meta`, a minimum width of 9.5rem, and its own scrolling viewport capped to the viewport height. Menu, ContextMenu, Select, and Combobox draw their lists with it.
 
-`panel` is every other floating surface. It keeps `--ui-radius`, `14px/1.5` `--ui-font-text`, `0.5em` block padding and `1em` inline padding. Width and scrolling stay with the component. Tooltip, HoverCard, Popover, and the DatePicker panel all wear it, so the padding cannot drift. Popover raises `--ui-panel-inline-end` to clear its close cross.
+`panel` is every other floating surface. It keeps `--ui-radius`, `14px/1.5` `--ui-font-text`, `0.5em` block padding and `1em` inline padding. Width and scrolling stay with the component. Tooltip, HoverCard, and Popover wear that padding. Popover raises `--ui-panel-inline-end` to clear its close cross. The DatePicker panel keeps the shell and sets its own `0.75em` inset, because its content is a calendar grid.
 
 Both tiers read only the tokens. The window carries the `ui` class itself, because a portaled window has to bring its own token scope.

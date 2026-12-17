@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { ComponentPublicInstance } from 'vue'
-import { PopoverClose, PopoverContent, PopoverPortal, PopoverRoot, PopoverTrigger } from 'reka-ui'
+import { PopoverContent, PopoverPortal, PopoverRoot, PopoverTrigger } from 'reka-ui'
 import { computed, nextTick, ref, useId, useTemplateRef, watch } from 'vue'
 import { calendarDateBounds, formatCalendarDate, parseCalendarDate } from '../../core'
 import { useControlAttrs, usePortalTarget } from '../../vue'
@@ -17,6 +17,7 @@ const props = withDefaults(
     prevLabel: string
     nextLabel: string
     clearLabel: string
+    /** Kept so existing callers still compile. The panel has no close control. */
     closeLabel: string
     min?: string
     max?: string
@@ -208,15 +209,6 @@ function focusCalendar(event: Event) {
                 </slot>
               </template>
             </Calendar>
-            <PopoverClose
-              class="ui-date-picker-close"
-              :aria-label="closeLabel"
-            >
-              <span
-                class="ui-date-picker-dismiss"
-                aria-hidden="true"
-              />
-            </PopoverClose>
           </FloatingWindow>
         </PopoverContent>
       </PopoverPortal>
@@ -237,11 +229,6 @@ function focusCalendar(event: Event) {
 .ui-date-picker-clear:focus-visible {
   outline: 1px solid var(--ui-accent);
   outline-offset: 2px;
-}
-
-.ui-date-picker-close:focus-visible {
-  outline: 1px solid var(--ui-accent);
-  outline-offset: 4px;
 }
 
 .ui-date-picker {
@@ -368,49 +355,7 @@ function focusCalendar(event: Event) {
   transition: color var(--ui-dur) var(--ui-ease);
 }
 
-.ui-date-picker-close {
-  display: grid;
-  width: 28px;
-  height: 28px;
-  place-items: center;
-  margin-block-start: 0.5em;
-  margin-inline-start: auto;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: var(--ui-muted);
-  font: inherit;
-  cursor: pointer;
-  transition: color var(--ui-dur) var(--ui-ease);
-}
-
-.ui-date-picker-dismiss {
-  position: relative;
-  display: block;
-  width: 14px;
-  height: 14px;
-}
-
-.ui-date-picker-dismiss::before,
-.ui-date-picker-dismiss::after {
-  position: absolute;
-  top: 50%;
-  inset-inline: 0;
-  height: 1px;
-  background: currentColor;
-  content: '';
-}
-
-.ui-date-picker-dismiss::before {
-  transform: rotate(45deg);
-}
-
-.ui-date-picker-dismiss::after {
-  transform: rotate(-45deg);
-}
-
-.ui-date-picker-clear:hover:not(:disabled),
-.ui-date-picker-close:hover {
+.ui-date-picker-clear:hover:not(:disabled) {
   color: var(--ui-fg);
 }
 
@@ -445,15 +390,16 @@ function focusCalendar(event: Event) {
   cursor: not-allowed;
 }
 
-.ui-date-picker-content {
-  position: relative;
-  width: min(22rem, calc(100vw - 24px));
-  max-height: calc(100dvh - 24px);
-  overflow-y: auto;
-}
+/* Beats the shared panel padding. A calendar wants an even inset, not a text block's. */
+.ui-date-picker-content.ui-window.is-panel {
+  --ui-panel-inline-end: 0.75em;
 
-.ui-date-picker-content :deep(.ui-calendar) {
-  width: 100%;
+  position: relative;
+  width: max-content;
+  max-width: calc(100vw - 24px);
+  max-height: calc(100dvh - 24px);
+  padding: 0.75em;
+  overflow: auto;
 }
 
 .ui-field-label {
@@ -467,8 +413,7 @@ function focusCalendar(event: Event) {
 @media (prefers-reduced-motion: reduce) {
   .ui-date-picker-native,
   .ui-date-picker-chevron,
-  .ui-date-picker-clear,
-  .ui-date-picker-close {
+  .ui-date-picker-clear {
     transition: none;
   }
 }

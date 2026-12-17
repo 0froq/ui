@@ -38,7 +38,7 @@ props:
   - name: closeLabel
     type: string
     required: true
-    description: Accessible name for the close cross. The cross is the same 14px mark as other panels, and it sits under the calendar so it does not cover month navigation.
+    description: Kept so existing callers still compile. The panel no longer renders a close control.
   - name: min
     type: string
     description: Inclusive minimum selectable date in YYYY-MM-DD form.
@@ -95,7 +95,7 @@ The trigger draws the same value line Select and Combobox use: one hairline unde
 
 `class` and `style` are applied to the outer field wrapper. Other undeclared attributes are applied to the trigger button; an `id` therefore labels that button, not the hidden input. `name` and `form` are explicit props for the hidden input. The `day` slot receives `{ date, day, selected, disabled, today }` and renders inside a day button, so its content should remain non-interactive.
 
-Opening the popover moves focus into the calendar, targeting a day marked `data-focused`, then the first enabled button (typically a month-navigation button), with the calendar root as a final fallback. Calendar arrow keys move between days; Enter/Space select; Tab follows native focus order through the calendar and close button. Escape and outside interaction close the popover through Reka UI. Closing from the picker returns focus to its trigger; outside dismissal leaves focus with the outside target. The component does not provide range selection, month/year dropdowns, extra paging keys, or swipe gestures.
+Opening the popover moves focus into the calendar, targeting a day marked `data-focused`, then the first enabled button (typically a month-navigation button), with the calendar root as a final fallback. Calendar arrow keys move between days; Enter/Space select; Tab follows native focus order through the calendar. Selecting a day, Escape, or an outside pointer closes the popover. There is no close button in the panel. Closing from the picker returns focus to its trigger; outside dismissal leaves focus with the outside target. The component does not provide range selection, month/year dropdowns, extra paging keys, or swipe gestures.
 
 By default, the popover is teleported to the nearest consumer ancestor with class `.ui`; without one, it renders inline on the client. A custom `portalTo` target must exist and provide the consumer's theme and UI tokens. Import `tokens.css` and provide the `.ui` scope in the consumer.
 

@@ -17,6 +17,7 @@ const typed = ref('2026-09-30')
     next-label="Next month"
     clear-label="Clear date"
     close-label="Close calendar"
+    today="2026-09-16"
     style="width: min(100%, 320px)"
   />
   <DatePicker

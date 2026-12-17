@@ -44,6 +44,6 @@ import { FloatingWindow } from '@froq/ui'
 
 `list` 是控件层的列表。圆角 0，1px `--ui-line` 细线环，无阴影，块方向内边距 4px，`12px/1.4` `--ui-font-meta`，最小宽度 9.5rem，自带滚动视口且不超过视口高度。Menu、ContextMenu、Select、Combobox 的列表都用它。
 
-`panel` 是其他所有浮层。保留 `--ui-radius`、`14px/1.5` `--ui-font-text`，上下 `0.5em`、左右 `1em`。宽度和滚动留给组件。Tooltip、HoverCard、Popover 和 DatePicker 面板都用它，内边距不会再各写各的。Popover 把 `--ui-panel-inline-end` 加大，给关闭叉让位。
+`panel` 是其他所有浮层。保留 `--ui-radius`、`14px/1.5` `--ui-font-text`，上下 `0.5em`、左右 `1em`。宽度和滚动留给组件。Tooltip、HoverCard、Popover 用这档内边距。Popover 把 `--ui-panel-inline-end` 加大，给关闭叉让位。DatePicker 保留同一层壳，自己用 `0.75em` 的均匀内距，因为内容是日历格子。
 
 两档都只读这些 token。窗口自带 `ui` 类，因为 portal 出去的窗口必须自带 token 作用域。

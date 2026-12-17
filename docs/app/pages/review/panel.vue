@@ -16,7 +16,7 @@ const panel = [
 <template>
   <DocPage
     title="Batch 6 · floating panels"
-    lede="Four panels, one shell. Block padding is 0.5em, inline is 1em. Popover keeps extra room at the end for its close cross."
+    lede="Tooltip, HoverCard and Popover share 0.5em block padding and 1em inline padding. Popover keeps extra room at the end for its close cross. The DatePicker panel is the calendar itself."
   >
     <p class="review-note">
       Modal shells are on <NuxtLink to="/review/modal">/review/modal</NuxtLink>, the list window on

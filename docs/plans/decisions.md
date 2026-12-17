@@ -343,3 +343,9 @@ status: settled
 edges: needs->E37
 evidence: E37 把四边都写成 `1em`（14px 字号下 14px）。这一档没有对齐已审过的组件，是取四个面板原内距（6 / 12 / 16 / 24px）的中间值。维护者看 HoverCard 时认为上下偏大。一行字上下各空出将近一行。Tooltip 原来上下是 6px
 decision: `panel` 的 `padding-block` 改成 `0.5em`（14px 字号下 7px，落在 0.25em 网格上，接近 Tooltip 原来的 6px），左右仍是 `1em`；Popover 的尾侧让位不变
+
+## E40  DatePicker 浮窗改成日历本身
+status: settled
+edges: needs->E38, needs->E39
+evidence: 维护者要求整个 DatePicker 浮窗重做。原来是 22rem 的文字面板里放一个最宽 20rem、日子最小 36px 的日历，再在底下挂一个关闭叉。日子悬停用 `--ui-faint`（规范禁止拿它当悬停底），选中是 `--ui-faint` 加 14px 的 `--ui-accent` 文字（accent 不允许当这个尺寸的文字）。周标是 11px 大写字距，和字段标签同一套
+decision: 浮窗收缩到日历，均匀内距 `0.75em`，不再用文字面板的 `0.5em`/`1em`；日子和月份切换是 `2em` 圆，间距 `0.25em`；悬停 `--ui-wash`；今天是 1px `--ui-accent` 内环；选中是 `--ui-fg` 实底、`--ui-bg` 文字；拿掉面板里的关闭叉，选中、Escape 或点外面关闭；`closeLabel` 仍接收，不改调用方签名
