@@ -380,3 +380,9 @@ status: settled
 edges: needs->E44
 evidence: 维护者认可折角的形状后，问叉和勾要不要更大。叉的盒子是 7px，点区也只有 7px；勾的盒子是 8×5，实际的墨大约 6×3，还乘了 0.6 透明度。旁边的字是 15px，值线大约 32px 高。14px 是角落关闭叉的尺寸，放在值线上会和字一样抢；10px 大约是字高的三分之二
 decision: 清除叉的盒子收到 10px，勾按同一比例收到 11×7，路径改成 `M1.5 1.5 5.5 5.5 9.5 1.5`，透明度仍是 0.6；清除按钮 `align-self: stretch`，点区跟值线一样高；DatePicker 尾距 20px 收到 23px，Select 尾距 28px 收到 31px，给更大的勾留出原来的空隙；DatePicker、Combobox、Select 一起改
+
+## E46  DatePicker 打开时把焦点送进日历
+status: settled
+edges: needs->E40
+evidence: `focusCalendar` 声明后没有引用，`vue-tsc --noUnusedLocals` 报 TS6133。接面板改成 `as-child` 时，`PopoverContent` 上的 `@open-auto-focus="focusCalendar"` 被一起删了。文档仍写打开时焦点进入标了 `data-focused` 的那一天
+decision: 把 `@open-auto-focus` 接回 `PopoverContent`，打开时取消默认焦点并在下一帧调用日历的 `focus`

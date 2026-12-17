@@ -183,6 +183,7 @@ function focusCalendar(event: Event) {
           align="start"
           :side-offset="6"
           :collision-padding="12"
+          @open-auto-focus="focusCalendar"
         >
           <FloatingWindow
             kind="panel"
