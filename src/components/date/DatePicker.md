@@ -38,7 +38,7 @@ props:
   - name: closeLabel
     type: string
     required: true
-    description: Text for the button that closes the calendar popover.
+    description: Accessible name for the close cross. The cross is the same 14px mark as other panels, and it sits under the calendar so it does not cover month navigation.
   - name: min
     type: string
     description: Inclusive minimum selectable date in YYYY-MM-DD form.

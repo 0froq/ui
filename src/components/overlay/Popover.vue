@@ -10,6 +10,7 @@ import {
 import { useTemplateRef } from 'vue'
 import { usePortalTarget } from '../../vue'
 import Button from '../button/Button.vue'
+import FloatingWindow from './FloatingWindow.vue'
 
 defineOptions({ inheritAttrs: false })
 withDefaults(
@@ -65,23 +66,28 @@ function close() {
       >
         <PopoverContent
           v-bind="$attrs"
-          class="ui ui-popover-content"
+          as-child
           :aria-label="label"
           :side="side"
           :align="align"
           :side-offset="sideOffset"
           :collision-padding="12"
         >
-          <PopoverClose
-            class="ui-overlay-close"
-            :aria-label="closeLabel"
+          <FloatingWindow
+            kind="panel"
+            class="ui-popover-content"
           >
-            <span
-              class="ui-overlay-cross"
-              aria-hidden="true"
-            />
-          </PopoverClose>
-          <slot :close="close" />
+            <PopoverClose
+              class="ui-overlay-close"
+              :aria-label="closeLabel"
+            >
+              <span
+                class="ui-overlay-cross"
+                aria-hidden="true"
+              />
+            </PopoverClose>
+            <slot :close="close" />
+          </FloatingWindow>
         </PopoverContent>
       </PopoverPortal>
     </PopoverRoot>
@@ -117,8 +123,8 @@ function close() {
 .ui-overlay-cross {
   position: relative;
   display: block;
-  width: 7px;
-  height: 7px;
+  width: 14px;
+  height: 14px;
 }
 
 .ui-overlay-cross::before,
@@ -143,31 +149,15 @@ function close() {
   outline: 1px solid var(--ui-accent);
   outline-offset: 4px;
 }
-</style>
 
-<!-- The popover surface teleports past the component scope, so its chrome is global. -->
-<style>
-.ui-popover-content {
-  box-sizing: border-box;
-  z-index: 1001;
-  /* Reka copies this element's computed z-index onto the popper wrapper, and a
-     static element computes to `auto`. Positioned here so the wrapper lands at
-     1001 instead of being painted under the page shell. */
+/* Beats `.ui-window`'s default end padding, so the slot clears the 28px cross. */
+.ui-popover-content.ui-window {
+  --ui-panel-inline-end: calc(1em + 28px + 0.5em);
+
   position: relative;
-
   width: min(22rem, calc(100vw - 24px));
   max-height: calc(100dvh - 24px);
-  padding: 24px;
-  padding-inline-end: 48px;
   overflow-y: auto;
-  border: 0;
-  border-radius: var(--ui-radius);
-  background: var(--ui-bg);
-  box-shadow: 0 0 0 1px var(--ui-line);
-  color: var(--ui-fg);
-  font-family: var(--ui-font-text);
-  font-size: 14px;
-  line-height: 1.5;
 }
 
 .ui-popover-content:focus-visible {

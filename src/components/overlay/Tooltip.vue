@@ -8,6 +8,7 @@ import {
 } from 'reka-ui'
 import { computed, useTemplateRef } from 'vue'
 import { usePortalTarget } from '../../vue'
+import FloatingWindow from './FloatingWindow.vue'
 
 defineOptions({ inheritAttrs: false })
 const props = withDefaults(
@@ -50,14 +51,19 @@ const delay = computed(() =>
         >
           <TooltipContent
             v-bind="$attrs"
-            class="ui ui-tooltip-content"
+            as-child
             :aria-label="text"
             :side="side"
             :align="align"
             :side-offset="sideOffset"
             :collision-padding="12"
           >
-            {{ text }}
+            <FloatingWindow
+              kind="panel"
+              class="ui-tooltip-content"
+            >
+              {{ text }}
+            </FloatingWindow>
           </TooltipContent>
         </TooltipPortal>
       </TooltipRoot>
@@ -69,29 +75,10 @@ const delay = computed(() =>
 .ui-overlay-scope {
   display: contents;
 }
-</style>
 
-<!-- The tooltip surface teleports past the component scope, so its chrome is global. -->
-<style>
 .ui-tooltip-content {
-  box-sizing: border-box;
-  z-index: 1001;
-  /* Reka copies this element's computed z-index onto the popper wrapper, and a
-     static element computes to `auto`. Positioned here so the wrapper lands at
-     1001 instead of being painted under the page shell. */
   position: relative;
-
   max-width: min(24rem, calc(100vw - 24px));
-  padding: 6px 10px;
   overflow-wrap: anywhere;
-  border: 0;
-  border-radius: var(--ui-radius);
-  background: var(--ui-bg);
-  box-shadow: 0 0 0 1px var(--ui-line);
-  color: var(--ui-fg);
-  font-family: var(--ui-font-text);
-  font-size: 14px;
-  font-weight: normal;
-  line-height: 1.5;
 }
 </style>

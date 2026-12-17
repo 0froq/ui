@@ -38,7 +38,7 @@ props:
   - name: closeLabel
     type: string
     required: true
-    description: 关闭日历按钮的文案。
+    description: 关闭叉的无障碍名称。叉是和其他面板一样的 14px 标记，放在日历下方，不挡月份切换。
   - name: min
     type: string
     description: 可选最早日期（含），格式为 `YYYY-MM-DD`。

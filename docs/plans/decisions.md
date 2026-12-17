@@ -323,3 +323,17 @@ status: settled
 edges: needs->E35
 evidence: 维护者要求关闭叉保持一致。Alert、Banner、Toast、FileUpload 各自复制了同一套 7px 叉，点击区分别是 20px、28px、24px 和随内容伸缩；14px 的叉放进 20px 的 Alert 会顶满
 decision: 四个叉都改成 14px，和 `DialogFrame` 同一把；Alert 点击区 20px、Toast 24px 都收到 28px，Banner 本来就是 28px，FileUpload 的清除按钮改成 28px 方块并把有文件时的尾距从 2.4em 加到 3em，给叉留出位置
+
+## E37  浮层面板共用一档内边距
+status: settled
+edges: needs->E24
+evidence: Tooltip、HoverCard、Popover、DatePicker 面板的皮一样（`--ui-bg`、1px `--ui-line` ring。`--ui-radius`、14px 正文），内距却分别是 6px 10px、16px、24px、12px，各写在自己的非 scoped 样式里。`FloatingWindow` 的 `panel` 档已经是这层皮，但把内距留给了组件，所以会散。维护者要求这里一致
+
+decision: 四个面板改走 `as-child` 的 `FloatingWindow kind="panel"`；`panel` 内距写死为 `1em`（14px 字号下是 14px，落在 0.25em 网格上）；宽度和滚动仍由各组件的 class 决定；Popover 用 `--ui-panel-inline-end: calc(1em + 28px + 0.5em)` 给角落关闭叉让位，其余面板不覆盖
+
+## E38  面板关闭叉跟模态用同一把
+status: settled
+edges: needs->E36, needs->E37
+evidence: E36 之后 Popover 的关闭叉仍是 7px，点区已经是 28px。DatePicker 面板的关闭是一行文字，不是这把叉。字段上的清除叉（DatePicker 触发器、Combobox）仍是 7px，它们跟 5px 的折角并排在值线里，不是关闭按钮。维护者要求先把关闭控件同步
+
+decision: Popover 的叉改成 14px，点区仍是 28px、距边仍是 14px；DatePicker 的文字关闭改成同一把叉，`closeLabel` 只做无障碍名称，叉放在日历下方而不是右上角，避开月份切换；字段清除叉保持 7px，不进这把关闭叉

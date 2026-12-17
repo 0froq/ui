@@ -2,6 +2,7 @@
 import { HoverCardContent, HoverCardPortal, HoverCardRoot, HoverCardTrigger } from 'reka-ui'
 import { computed, onBeforeUnmount, useSlots, useTemplateRef } from 'vue'
 import { usePortalTarget } from '../../vue'
+import FloatingWindow from './FloatingWindow.vue'
 
 defineOptions({ inheritAttrs: false })
 const props = withDefaults(
@@ -71,14 +72,19 @@ function update(value: boolean) {
       >
         <HoverCardContent
           v-bind="$attrs"
-          class="ui ui-hover-card-content"
+          as-child
           aria-hidden="true"
           :side="side"
           :align="align"
           :side-offset="sideOffset"
           :collision-padding="12"
         >
-          <slot />
+          <FloatingWindow
+            kind="panel"
+            class="ui-hover-card-content"
+          >
+            <slot />
+          </FloatingWindow>
         </HoverCardContent>
       </HoverCardPortal>
     </HoverCardRoot>
@@ -100,29 +106,11 @@ function update(value: boolean) {
   outline: 1px solid var(--ui-accent);
   outline-offset: 4px;
 }
-</style>
 
-<!-- The hover card surface teleports past the component scope, so its chrome is global. -->
-<style>
 .ui-hover-card-content {
-  box-sizing: border-box;
-  z-index: 1001;
-  /* Reka copies this element's computed z-index onto the popper wrapper, and a
-     static element computes to `auto`. Positioned here so the wrapper lands at
-     1001 instead of being painted under the page shell. */
   position: relative;
-
   width: min(22rem, calc(100vw - 24px));
   max-height: calc(100dvh - 24px);
-  padding: 16px;
   overflow-y: auto;
-  border: 0;
-  border-radius: var(--ui-radius);
-  background: var(--ui-bg);
-  box-shadow: 0 0 0 1px var(--ui-line);
-  color: var(--ui-fg);
-  font-family: var(--ui-font-text);
-  font-size: 14px;
-  line-height: 1.5;
 }
 </style>

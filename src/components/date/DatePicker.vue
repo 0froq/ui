@@ -4,6 +4,7 @@ import { PopoverClose, PopoverContent, PopoverPortal, PopoverRoot, PopoverTrigge
 import { computed, nextTick, ref, useId, useTemplateRef, watch } from 'vue'
 import { calendarDateBounds, formatCalendarDate, parseCalendarDate } from '../../core'
 import { useControlAttrs, usePortalTarget } from '../../vue'
+import FloatingWindow from '../overlay/FloatingWindow.vue'
 import Calendar from './Calendar.vue'
 
 defineOptions({ inheritAttrs: false })
@@ -167,46 +168,56 @@ function focusCalendar(event: Event) {
         :disabled="!portalTo && !target"
       >
         <PopoverContent
-          class="ui ui-date-picker-content"
+          as-child
           :aria-label="label"
           :dir="dir"
           align="start"
           :side-offset="6"
           :collision-padding="12"
-          @open-auto-focus="focusCalendar"
         >
-          <Calendar
-            ref="calendar"
-            v-model="model"
-            :label="label"
-            :locale="locale"
-            :initial-date="viewDate"
-            :min="min"
-            :max="max"
-            :today="today"
-            :is-date-disabled="isDateDisabled"
-            :readonly="readonly"
-            :week-starts-on="weekStartsOn"
-            :dir="dir"
-            :disabled="disabled"
-            :prevent-deselect="true"
-            :prev-label="prevLabel"
-            :next-label="nextLabel"
-            @select="open = false"
-            @view-change="viewDate = $event"
+          <FloatingWindow
+            kind="panel"
+            class="ui-date-picker-content"
           >
-            <template #day="day">
-              <slot
-                name="day"
-                v-bind="day"
-              >
-                {{ day.day }}
-              </slot>
-            </template>
-          </Calendar>
-          <PopoverClose class="ui-date-picker-close">
-            {{ closeLabel }}
-          </PopoverClose>
+            <Calendar
+              ref="calendar"
+              v-model="model"
+              :label="label"
+              :locale="locale"
+              :initial-date="viewDate"
+              :min="min"
+              :max="max"
+              :today="today"
+              :is-date-disabled="isDateDisabled"
+              :readonly="readonly"
+              :week-starts-on="weekStartsOn"
+              :dir="dir"
+              :disabled="disabled"
+              :prevent-deselect="true"
+              :prev-label="prevLabel"
+              :next-label="nextLabel"
+              @select="open = false"
+              @view-change="viewDate = $event"
+            >
+              <template #day="day">
+                <slot
+                  name="day"
+                  v-bind="day"
+                >
+                  {{ day.day }}
+                </slot>
+              </template>
+            </Calendar>
+            <PopoverClose
+              class="ui-date-picker-close"
+              :aria-label="closeLabel"
+            >
+              <span
+                class="ui-date-picker-dismiss"
+                aria-hidden="true"
+              />
+            </PopoverClose>
+          </FloatingWindow>
         </PopoverContent>
       </PopoverPortal>
     </PopoverRoot>
@@ -223,10 +234,14 @@ function focusCalendar(event: Event) {
 
 <style scoped>
 .ui-date-picker-trigger:focus-visible,
-.ui-date-picker-clear:focus-visible,
-.ui-date-picker-close:focus-visible {
+.ui-date-picker-clear:focus-visible {
   outline: 1px solid var(--ui-accent);
   outline-offset: 2px;
+}
+
+.ui-date-picker-close:focus-visible {
+  outline: 1px solid var(--ui-accent);
+  outline-offset: 4px;
 }
 
 .ui-date-picker {
@@ -355,15 +370,43 @@ function focusCalendar(event: Event) {
 
 .ui-date-picker-close {
   display: grid;
-  padding: 8px 12px;
+  width: 28px;
+  height: 28px;
   place-items: center;
+  margin-block-start: 0.5em;
+  margin-inline-start: auto;
+  padding: 0;
   border: 0;
-  border-radius: var(--ui-radius);
-  background: transparent;
+  background: none;
   color: var(--ui-muted);
   font: inherit;
   cursor: pointer;
   transition: color var(--ui-dur) var(--ui-ease);
+}
+
+.ui-date-picker-dismiss {
+  position: relative;
+  display: block;
+  width: 14px;
+  height: 14px;
+}
+
+.ui-date-picker-dismiss::before,
+.ui-date-picker-dismiss::after {
+  position: absolute;
+  top: 50%;
+  inset-inline: 0;
+  height: 1px;
+  background: currentColor;
+  content: '';
+}
+
+.ui-date-picker-dismiss::before {
+  transform: rotate(45deg);
+}
+
+.ui-date-picker-dismiss::after {
+  transform: rotate(-45deg);
 }
 
 .ui-date-picker-clear:hover:not(:disabled),
@@ -402,11 +445,15 @@ function focusCalendar(event: Event) {
   cursor: not-allowed;
 }
 
-.ui-date-picker-close {
-  display: block;
-  margin-block-start: 8px;
-  margin-inline-start: auto;
-  font-family: var(--ui-font-text);
+.ui-date-picker-content {
+  position: relative;
+  width: min(22rem, calc(100vw - 24px));
+  max-height: calc(100dvh - 24px);
+  overflow-y: auto;
+}
+
+.ui-date-picker-content :deep(.ui-calendar) {
+  width: 100%;
 }
 
 .ui-field-label {
@@ -424,32 +471,5 @@ function focusCalendar(event: Event) {
   .ui-date-picker-close {
     transition: none;
   }
-}
-</style>
-
-<!-- The calendar panel teleports into reka's own template, which carries no scope
-     attribute, so these rules are global. `position` is load-bearing: reka copies this
-     element's computed z-index onto the popper wrapper, and a static element computes
-     to `auto`, which the page shell paints over. -->
-<style>
-.ui-date-picker-content {
-  box-sizing: border-box;
-  position: relative;
-  z-index: 1001;
-  width: min(22rem, calc(100vw - 24px));
-  max-height: calc(100dvh - 24px);
-  padding: 12px;
-  overflow-y: auto;
-  border: 0;
-  border-radius: var(--ui-radius);
-  background: var(--ui-bg);
-  box-shadow: 0 0 0 1px var(--ui-line);
-  color: var(--ui-fg);
-  font-family: var(--ui-font-text);
-  font-size: 14px;
-}
-
-.ui-date-picker-content .ui-calendar {
-  width: 100%;
 }
 </style>

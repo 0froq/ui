@@ -44,6 +44,5 @@ const rows = ['Quiet', 'Plain', 'Loud']
 
 .demo-body {
   margin: 0;
-  padding: 12px 14px;
 }
 </style>
