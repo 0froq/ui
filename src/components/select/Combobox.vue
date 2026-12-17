@@ -307,13 +307,13 @@ function clear() {
 }
 
 /* The clear button crosses two hairlines. The chevron's box is its bounding box,
-   so the button's centering puts the mark on the cross's center, and opening turns
-   that box 180°. */
+   one pixel past the point so the stroke that crosses the edge is not clipped, and
+   opening turns that box 180°. */
 .ui-combobox-chevron {
   position: relative;
   display: block;
   width: 8px;
-  height: 5px;
+  height: 6px;
   opacity: 0.6;
   transition: transform var(--ui-dur) var(--ui-ease);
 }

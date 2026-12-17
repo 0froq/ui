@@ -330,7 +330,8 @@ function focusCalendar(event: Event) {
 }
 
 /* The box is the mark's bounding box, so centering the box centers the mark. The
-   arms run from the top corners and meet at the bottom center, and opening turns the
+   arms run from the top corners and meet at the bottom center. The extra pixel holds
+   the stroke that crosses the bottom edge, which a 5px box clips. Opening turns the
    whole box 180°. `top` does the centering: a translate in the same transform as the
    rotation would spin with the mark. */
 .ui-date-picker-chevron {
@@ -338,8 +339,8 @@ function focusCalendar(event: Event) {
   inset-inline-end: 0;
   top: 50%;
   width: 8px;
-  height: 5px;
-  margin-top: -2.5px;
+  height: 6px;
+  margin-top: -3px;
   opacity: 0.6;
   transition: transform var(--ui-dur) var(--ui-ease);
 }

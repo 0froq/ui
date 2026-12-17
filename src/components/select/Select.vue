@@ -243,15 +243,16 @@ function preventRepeatedSelection(event: MouseEvent): void {
   text-overflow: ellipsis;
 }
 
-/* The same bounding-box chevron DatePicker and Combobox use. Centering the box
-   centers the mark, and the transform only rotates it. */
+/* The same bounding-box chevron DatePicker and Combobox use. The extra pixel
+   holds the stroke past the point. Centering the box centers the mark, and the
+   transform only rotates it. */
 .ui-select-chevron {
   position: absolute;
   inset-inline-end: 12px;
   top: 50%;
   width: 8px;
-  height: 5px;
-  margin-top: -2.5px;
+  height: 6px;
+  margin-top: -3px;
   color: var(--ui-muted);
   opacity: 0.6;
   pointer-events: none;
