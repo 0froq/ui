@@ -2,10 +2,14 @@
 title: ProseH1
 designStatus: ai-draft
 description: The title of a long-form page in the display face.
-props: []
+props:
+  - name: mark
+    type: boolean
+    default: 'false'
+    description: Shows `#1` in front of the title. The mark is muted and is not part of the accessible name.
 slots:
   - name: default
     description: The title text.
 ---
 
-ProseH1 renders the title of a long-form page in the display face at 40px and 400 weight. The size is fixed, so a narrow column does not grow a larger title when the window does. Tracking is tight at -0.02em on a 1.1 line height, so a two-line title still reads as one block. It carries no top margin, because the title opens the page.
+ProseH1 renders the title of a long-form page in the display face at 40px and 400 weight. The size is fixed, so a narrow column does not grow a larger title when the window does. Tracking is tight at -0.02em on a 1.1 line height, so a two-line title still reads as one block. It carries no top margin, because the title opens the page. `mark` puts `#1` in front of the words.

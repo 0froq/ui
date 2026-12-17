@@ -36,31 +36,31 @@ import ProseUl from '../../../../src/components/prose/ProseUl.vue'
       Floating panels are on <NuxtLink to="/review/panel">/review/panel</NuxtLink>.
     </p>
     <Prose style="max-width: 38rem">
-      <ProseH1>A measure for reading</ProseH1>
+      <ProseH1 mark>A measure for reading</ProseH1>
       <ProseP>
         Prose sets the reading scale at 16px with a 1.7 line height. The blocks inside keep their
         own type, and the first and last of them lose the outer margin.
       </ProseP>
-      <ProseH2>The second heading</ProseH2>
+      <ProseH2 mark>The second heading</ProseH2>
       <ProseP>
         A paragraph carries a link to
         <ProseA href="/components">the component index</ProseA>, an <ProseEm>italic word</ProseEm>,
         a <ProseStrong>strong word</ProseStrong>, and a short <ProseCode>token</ProseCode> set in
         the meta face.
       </ProseP>
-      <ProseH3>The third heading</ProseH3>
+      <ProseH3 mark>The third heading</ProseH3>
       <ProseP>The headings stay in the display face. Only the size steps down.</ProseP>
-      <ProseH4>The fourth heading</ProseH4>
+      <ProseH4 mark>The fourth heading</ProseH4>
       <ProseUl>
         <ProseLi>An unordered item, with a small step above and below.</ProseLi>
         <ProseLi>A second item, so the rhythm between them shows.</ProseLi>
       </ProseUl>
-      <ProseH5>The fifth heading</ProseH5>
+      <ProseH5 mark>The fifth heading</ProseH5>
       <ProseOl>
         <ProseLi>An ordered item.</ProseLi>
         <ProseLi>The next one.</ProseLi>
       </ProseOl>
-      <ProseH6>The sixth heading</ProseH6>
+      <ProseH6 mark>The sixth heading</ProseH6>
       <ProseP>
         Press <ProseKbd>Enter</ProseKbd> to confirm. The key sits in the meta face at 11px.
       </ProseP>

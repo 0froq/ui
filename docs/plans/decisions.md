@@ -414,3 +414,10 @@ status: settled
 edges: needs->E40
 evidence: `focusCalendar` 声明后没有引用，`vue-tsc --noUnusedLocals` 报 TS6133。接面板改成 `as-child` 时，`PopoverContent` 上的 `@open-auto-focus="focusCalendar"` 被一起删了。文档仍写打开时焦点进入标了 `data-focused` 的那一天
 decision: 把 `@open-auto-focus` 接回 `PopoverContent`，打开时取消默认焦点并在下一帧调用日历的 `focus`
+
+## E51  标题同色，并用 mark 标出级数
+status: settled
+edges: needs->E50
+evidence: 维护者要求六级标题不要浅色，颜色保持一致，并给标题加一个 prop，在前面显示 `#n`。H6 之前用 `--ui-muted`，H5 单独写了 `--ui-fg`
+
+decision: 去掉 H5 和 H6 的字色，六级都继承正文墨；每级加 `mark`，默认 false，为 true 时在标题前显示 `#1` 到 `#6`，标注用 `--ui-muted`、不进无障碍名称；审查页打开这个标注
