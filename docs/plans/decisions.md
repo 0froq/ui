@@ -443,6 +443,13 @@ evidence: 维护者问引用改成 serif 是否合理。引用是另一段话，
 
 decision: `ProseBlockquote` 改用 `--ui-font-display`，细线、弱化色和边距不变
 
+## E56  源码块用 lig 的纸色色盘着色
+status: settled
+edges: needs->E47
+evidence: 维护者要代码高亮，颜色直接用 lig 的色盘。lig 自己的高亮是 `PaletteParsedCode`，它吃一份已经解析好的语法树，颜色来自 lig 的 token，点词还能打开检查器。这个库没有解析器，也没有那套色。lig 的文档代码块用的是这个库的 `CodeBlock`，着色仍由 Nuxt Content 提供。`--ui-*` 契约里没有语法色的位置
+
+decision: 把 highlight.js 11.11.1 的 core 和九个语法放进 `src/vendor/highlight`，不进依赖；`highlight` 把源码切成 `CodeSpan`，颜色取 lig light-paper 和 dark-paper 的解析值，写成 `light-dark()`；`ProsePre` 加 `code` 和 `language`，有源码就着色，没有就照旧渲染插槽；`CodeBlock` 的 `spans` 不动，调用方仍可以传自己的色
+
 ## E54  按键要看得出是键帽
 status: settled
 edges: needs->E47

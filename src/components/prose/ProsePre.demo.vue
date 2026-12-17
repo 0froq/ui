@@ -3,5 +3,8 @@ import ProsePre from './ProsePre.vue'
 </script>
 
 <template>
-  <ProsePre>const ink = 'var(--ui-fg)'</ProsePre>
+  <ProsePre
+    code="const ink = 'var(--ui-fg)'"
+    language="javascript"
+  />
 </template>

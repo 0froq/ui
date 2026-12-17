@@ -65,7 +65,10 @@ import ProseUl from '../../../../src/components/prose/ProseUl.vue'
       <ProseBlockquote>
         <ProseP>A quotation keeps the reading face and steps back from the column.</ProseP>
       </ProseBlockquote>
-      <ProsePre><code>const measure = '38rem'</code></ProsePre>
+      <ProsePre
+        code="const measure = '38rem'"
+        language="javascript"
+      />
       <ProseHr />
       <ProseImg
         src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='240'%3E%3Crect width='640' height='240' fill='%23cfccc3'/%3E%3C/svg%3E"
