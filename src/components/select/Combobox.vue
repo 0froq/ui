@@ -306,13 +306,14 @@ function clear() {
   outline-offset: 2px;
 }
 
-/* The clear button crosses two hairlines. The chevron's arms meet at the center of
-   its box, and opening turns that box 180°, so the point stays level with the cross. */
+/* The clear button crosses two hairlines. The chevron's box is its bounding box,
+   so the button's centering puts the mark on the cross's center, and opening turns
+   that box 180°. */
 .ui-combobox-chevron {
   position: relative;
   display: block;
   width: 8px;
-  height: 8px;
+  height: 5px;
   opacity: 0.6;
   transition: transform var(--ui-dur) var(--ui-ease);
 }
@@ -320,21 +321,23 @@ function clear() {
 .ui-combobox-chevron::before,
 .ui-combobox-chevron::after {
   position: absolute;
-  top: calc(50% - 0.5px);
-  left: 50%;
-  width: 5px;
+  top: 0;
+  width: 4.5px;
   height: 1px;
   background: currentColor;
   content: '';
-  transform-origin: 0 50%;
+  transform-origin: 0 0;
 }
 
 .ui-combobox-chevron::before {
+  left: 0;
   transform: rotate(45deg);
 }
 
 .ui-combobox-chevron::after {
-  transform: rotate(135deg);
+  right: 0;
+  transform-origin: 100% 0;
+  transform: rotate(-45deg);
 }
 
 .ui-combobox-button[data-state='open'] .ui-combobox-chevron {

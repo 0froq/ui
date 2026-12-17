@@ -243,15 +243,15 @@ function preventRepeatedSelection(event: MouseEvent): void {
   text-overflow: ellipsis;
 }
 
-/* The same centered chevron DatePicker and Combobox use. `margin-top` centers the
-   box; the transform only rotates it, so the point does not jump when the list opens. */
+/* The same bounding-box chevron DatePicker and Combobox use. Centering the box
+   centers the mark, and the transform only rotates it. */
 .ui-select-chevron {
   position: absolute;
   inset-inline-end: 12px;
   top: 50%;
   width: 8px;
-  height: 8px;
-  margin-top: -4px;
+  height: 5px;
+  margin-top: -2.5px;
   color: var(--ui-muted);
   opacity: 0.6;
   pointer-events: none;
@@ -263,21 +263,23 @@ function preventRepeatedSelection(event: MouseEvent): void {
 .ui-select-chevron::before,
 .ui-select-chevron::after {
   position: absolute;
-  top: calc(50% - 0.5px);
-  left: 50%;
-  width: 5px;
+  top: 0;
+  width: 4.5px;
   height: 1px;
   background: currentColor;
   content: '';
-  transform-origin: 0 50%;
+  transform-origin: 0 0;
 }
 
 .ui-select-chevron::before {
+  left: 0;
   transform: rotate(45deg);
 }
 
 .ui-select-chevron::after {
-  transform: rotate(135deg);
+  right: 0;
+  transform-origin: 100% 0;
+  transform: rotate(-45deg);
 }
 
 .ui-select-control:has(.ui-select-input:hover:not(:disabled)) .ui-select-chevron,

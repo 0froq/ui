@@ -356,3 +356,9 @@ edges: needs->E20
 evidence: DatePicker 触发器上的 chevron 是 5px 盒子加右下两条边，`rotate(45deg)` 到 `rotate(225deg)` 绕的是盒子中心，墨却在右下角。展开时图形上下跳。它又在触发器的内容盒里居中，值线 padding 是上 6px 下 3px，所以比旁边按控制中线居中的清除叉低 1.5px。清除叉的线用 `top: 50%`，1px 笔画在中线下面。Select 把 `translateY(-50%)` 和旋转写在同一个 transform 里，展开时平移会跟着翻转
 
 decision: DatePicker、Combobox、Select 的 chevron 改成两条 5px 线在 8px 盒子的中心相交，展开只把盒子转 180°，位移用 `top` 和 `margin`，不进 transform；DatePicker 的 chevron 改成相对触发器边框居中，跟清除叉同一条中线；两个清除叉的线改到 `top: calc(50% - 0.5px)`，笔画的中心落在盒子中心上
+
+## E42  折角按外接盒居中，不按交点居中
+status: settled
+edges: needs->E41
+evidence: E41 让两条臂从盒子中心画出去。臂的中心确实在中线上，但折角是一个向下的 V，它的外接盒中心在中线以下，看起来整只图标偏低，展开后的尖也偏高。维护者看收起和展开两态都认为仍不合理
+decision: 盒子改成折角自己的外接盒，8px 宽、5px 高，两条 4.5px 的臂从顶边两端画到下边中点；居中这个盒子就是居中这只图标；展开仍把盒子转 180°，所以两态的外接盒重合

@@ -329,17 +329,17 @@ function focusCalendar(event: Event) {
   }
 }
 
-/* The arms meet at the center of this box. The open state turns the box 180°, and the
-   point stays put. `top` does the centering: a translate in the same transform as
-   the rotation would spin with the mark and the point would jump. The value line's
-   6px/3px padding would have dropped an in-flow mark 1.5px below the clear cross. */
+/* The box is the mark's bounding box, so centering the box centers the mark. The
+   arms run from the top corners and meet at the bottom center, and opening turns the
+   whole box 180°. `top` does the centering: a translate in the same transform as the
+   rotation would spin with the mark. */
 .ui-date-picker-chevron {
   position: absolute;
   inset-inline-end: 0;
   top: 50%;
   width: 8px;
-  height: 8px;
-  margin-top: -4px;
+  height: 5px;
+  margin-top: -2.5px;
   opacity: 0.6;
   transition: transform var(--ui-dur) var(--ui-ease);
 }
@@ -347,21 +347,23 @@ function focusCalendar(event: Event) {
 .ui-date-picker-chevron::before,
 .ui-date-picker-chevron::after {
   position: absolute;
-  top: calc(50% - 0.5px);
-  left: 50%;
-  width: 5px;
+  top: 0;
+  width: 4.5px;
   height: 1px;
   background: currentColor;
   content: '';
-  transform-origin: 0 50%;
+  transform-origin: 0 0;
 }
 
 .ui-date-picker-chevron::before {
+  left: 0;
   transform: rotate(45deg);
 }
 
 .ui-date-picker-chevron::after {
-  transform: rotate(135deg);
+  right: 0;
+  transform-origin: 100% 0;
+  transform: rotate(-45deg);
 }
 
 .ui-date-picker-trigger[data-state='open'] .ui-date-picker-chevron {
