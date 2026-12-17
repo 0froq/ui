@@ -11,15 +11,13 @@ defineSlots<{ default?: () => unknown }>()
       aria-hidden="true"
       >#1</span
     >
-    <span class="ui-prose-h1-text"><slot /></span>
+    <slot />
   </h1>
 </template>
 
 <style scoped>
 .ui-prose-h1 {
-  display: flex;
-  align-items: baseline;
-  gap: 0.5em;
+  position: relative;
   margin: 0 0 0.5em;
   font-family: var(--ui-font-display);
   font-size: 40px;
@@ -28,12 +26,10 @@ defineSlots<{ default?: () => unknown }>()
   line-height: 1.1;
 }
 
-.ui-prose-h1-text {
-  min-width: 0;
-}
-
 .ui-prose-h1-mark {
-  flex: none;
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-end: calc(100% + 0.5em);
   color: var(--ui-muted);
   letter-spacing: 0;
 }
