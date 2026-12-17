@@ -337,3 +337,9 @@ edges: needs->E36, needs->E37
 evidence: E36 之后 Popover 的关闭叉仍是 7px，点区已经是 28px。DatePicker 面板的关闭是一行文字，不是这把叉。字段上的清除叉（DatePicker 触发器、Combobox）仍是 7px，它们跟 5px 的折角并排在值线里，不是关闭按钮。维护者要求先把关闭控件同步
 
 decision: Popover 的叉改成 14px，点区仍是 28px、距边仍是 14px；DatePicker 的文字关闭改成同一把叉，`closeLabel` 只做无障碍名称，叉放在日历下方而不是右上角，避开月份切换；字段清除叉保持 7px，不进这把关闭叉
+
+## E39  浮层面板上下内距收到 0.5em
+status: settled
+edges: needs->E37
+evidence: E37 把四边都写成 `1em`（14px 字号下 14px）。这一档没有对齐已审过的组件，是取四个面板原内距（6 / 12 / 16 / 24px）的中间值。维护者看 HoverCard 时认为上下偏大。一行字上下各空出将近一行。Tooltip 原来上下是 6px
+decision: `panel` 的 `padding-block` 改成 `0.5em`（14px 字号下 7px，落在 0.25em 网格上，接近 Tooltip 原来的 6px），左右仍是 `1em`；Popover 的尾侧让位不变

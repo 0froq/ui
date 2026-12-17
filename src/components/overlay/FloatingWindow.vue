@@ -4,15 +4,15 @@
  * background, layer order, type. It owns nothing about placement, because the popper
  * that renders it with `as-child` supplies position, side, and open state as attributes.
  * Size, scrolling, and any chrome of its own stay with the component, which passes a class.
- * Panel padding does not: every panel reads the same 1em, and a component that must clear
- * its own chrome raises `--ui-panel-inline-end`.
+ * Panel padding does not: every panel reads the same 0.5em block and 1em inline, and a
+ * component that must clear its own chrome raises `--ui-panel-inline-end`.
  */
 defineOptions({ inheritAttrs: false })
 
 defineProps<{
   /** `list` is the control-tier list (Menu, Select, Combobox): radius 0, meta type, a
    *  scrolling viewport. `panel` is every other floating surface: control radius, body type,
-   *  and the one panel padding. */
+   *  0.5em block padding and 1em inline padding. */
   kind: 'list' | 'panel'
 }>()
 </script>
@@ -30,7 +30,7 @@ defineProps<{
 <style scoped>
 /* The `.ui` class above is deliberate: a portaled window has to carry its own token scope. */
 .ui-window {
-  /* The end padding defaults to the same 1em. A panel with corner chrome sets its own. */
+  /* Inline end matches the 1em start. A panel with corner chrome sets its own. */
   --ui-panel-inline-end: 1em;
 
   box-sizing: border-box;
@@ -54,7 +54,7 @@ defineProps<{
 
 .ui-window.is-panel {
   border-radius: var(--ui-radius);
-  padding-block: 1em;
+  padding-block: 0.5em;
   padding-inline: 1em var(--ui-panel-inline-end);
   font: 14px/1.5 var(--ui-font-text);
 }
