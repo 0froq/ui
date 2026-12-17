@@ -6,7 +6,7 @@ props:
   - name: mark
     type: boolean
     default: 'false'
-    description: 把 `#4` 挂在栏的起始侧外面，标题仍和正文对齐。标注用弱化色，不进无障碍名称。
+    description: 把 `#4` 挂在栏的起始侧外面，标题仍和正文对齐。标注是 11px 的等宽字，弱化色，不进无障碍名称。
 slots:
   - name: default
     description: 标题文字。

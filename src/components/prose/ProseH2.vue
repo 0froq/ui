@@ -9,7 +9,7 @@ defineSlots<{ default?: () => unknown }>()
       v-if="mark"
       class="ui-prose-h2-mark"
       aria-hidden="true"
-      >#2</span
+      ><span>#2</span></span
     >
     <slot />
   </h2>
@@ -30,7 +30,16 @@ defineSlots<{ default?: () => unknown }>()
   position: absolute;
   inset-block-start: 0;
   inset-inline-end: calc(100% + 0.5em);
+  display: flex;
+  align-items: center;
+  height: 1.15em;
+}
+
+.ui-prose-h2-mark span {
   color: var(--ui-muted);
+  font-family: var(--ui-font-meta);
+  font-size: 11px;
   letter-spacing: 0;
+  line-height: 1;
 }
 </style>

@@ -6,7 +6,7 @@ props:
   - name: mark
     type: boolean
     default: 'false'
-    description: Hangs `#4` outside the column, on the start side. The heading stays aligned with the text. The mark is muted and is not part of the accessible name.
+    description: Hangs `#4` outside the column, on the start side. The heading stays aligned with the text. The mark is 11px in the meta face, muted, and not part of the accessible name.
 slots:
   - name: default
     description: The heading text.
