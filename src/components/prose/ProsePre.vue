@@ -8,7 +8,7 @@ defineSlots<{ default?: () => unknown }>()
 
 <style scoped>
 .ui-prose-pre {
-  margin: 1.4em 0;
+  margin: 1.5em 0;
   padding: 16px 18px;
   border: 1px solid var(--ui-line);
   border-radius: var(--ui-radius);

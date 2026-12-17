@@ -381,6 +381,13 @@ edges: needs->E44
 evidence: 维护者认可折角的形状后，问叉和勾要不要更大。叉的盒子是 7px，点区也只有 7px；勾的盒子是 8×5，实际的墨大约 6×3，还乘了 0.6 透明度。旁边的字是 15px，值线大约 32px 高。14px 是角落关闭叉的尺寸，放在值线上会和字一样抢；10px 大约是字高的三分之二
 decision: 清除叉的盒子收到 10px，勾按同一比例收到 11×7，路径改成 `M1.5 1.5 5.5 5.5 9.5 1.5`，透明度仍是 0.6；清除按钮 `align-self: stretch`，点区跟值线一样高；DatePicker 尾距 20px 收到 23px，Select 尾距 28px 收到 31px，给更大的勾留出原来的空隙；DatePicker、Combobox、Select 一起改
 
+## E47  正文排版收成一条阶梯
+status: settled
+edges: needs->B3, needs->E2, needs->E8
+evidence: 维护者要求先改再看。H6 用 `--ui-faint`，这是实心小面，11px 小字过不了对比度。`ProseCode` 圆角写了 3px，不在契约的三档里，内距 `0.1em 0.35em` 也不在 0.25em 网格上。H1 和 H2 用 `clamp` 跟视口，窄栏在宽屏上仍是 40px 和 32px。H4 是 15px，比 16px 正文还小。H5 和 H6 没有写行高，放进 Prose 就继承 1.7。块间距 `2.4`、`1.8`、`1.6`、`1.4`、`1.2`、`0.6`、`0.3` 都不在 0.25em 网格上。表格每格上边有线，表头上方多一条，最后一行下面没有。引用里的段落仍留着下边距
+
+decision: 标题写死为 H1 36px、H2 28px、H3 20px、H4 16px，前两级 display、后两级正文，H4 与正文同大、靠字重 500 分开；H5 用 `--ui-fg`、H6 用 `--ui-muted`，都是 11px 大写 meta，行高写死 1.4；块间距收到 0.25em 网格（标题上边距 2.5 / 2 / 1.75 / 1.5em，下边距统一 0.5em，引用、图、代码、表格 1.5em，列表项 0.25em，缩进 1.25em）；列表和引用吃掉第一个和最后一个子块的外侧边距；表格线改到每行下方；`ProseCode` 圆角改读 `--ui-radius`，内距改成 `0.25em 0.5em`；`ProseStrong` 仍是 500，库里没有更重的字重
+
 ## E46  DatePicker 打开时把焦点送进日历
 status: settled
 edges: needs->E40

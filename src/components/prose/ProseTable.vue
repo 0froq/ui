@@ -9,7 +9,7 @@ defineSlots<{ default?: () => unknown }>()
 <style scoped>
 .ui-prose-table {
   width: 100%;
-  margin: 1.4em 0;
+  margin: 1.5em 0;
   border-collapse: collapse;
   font-family: var(--ui-font-text);
   font-size: 14px;

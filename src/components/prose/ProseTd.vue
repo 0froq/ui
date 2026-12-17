@@ -9,7 +9,7 @@ defineSlots<{ default?: () => unknown }>()
 <style scoped>
 .ui-prose-td {
   padding: 10px 12px 10px 0;
-  border-top: 1px solid var(--ui-line);
+  border-bottom: 1px solid var(--ui-line);
   text-align: start;
   vertical-align: top;
 }

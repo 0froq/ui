@@ -11,6 +11,14 @@ defineSlots<{ default?: () => unknown }>()
 <style scoped>
 .ui-prose-ol {
   margin: 0 0 1em;
-  padding-inline-start: 1.2em;
+  padding-inline-start: 1.25em;
+}
+
+.ui-prose-ol > :deep(:first-child) {
+  margin-top: 0;
+}
+
+.ui-prose-ol > :deep(:last-child) {
+  margin-bottom: 0;
 }
 </style>

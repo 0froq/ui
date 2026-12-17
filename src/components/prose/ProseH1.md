@@ -8,4 +8,4 @@ slots:
     description: The title text.
 ---
 
-ProseH1 renders the title of a long-form page in the display face at 400 weight, scaled between 30px and 40px with the viewport. Tracking is tight at -0.02em on a 1.1 line height, so a two-line title still reads as one block. It carries no top margin, because the title opens the page.
+ProseH1 renders the title of a long-form page in the display face at 36px and 400 weight. The size is fixed, so a narrow column does not grow a larger title when the window does. Tracking is tight at -0.02em on a 1.1 line height, so a two-line title still reads as one block. It carries no top margin, because the title opens the page.

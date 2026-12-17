@@ -6,7 +6,7 @@
 .ui-prose-img {
   max-width: 100%;
   height: auto;
-  margin: 1.4em 0;
+  margin: 1.5em 0;
   border-radius: var(--ui-radius);
 }
 </style>

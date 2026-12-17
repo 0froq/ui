@@ -8,6 +8,6 @@ defineSlots<{ default?: () => unknown }>()
 
 <style scoped>
 .ui-prose-li {
-  margin: 0.3em 0;
+  margin: 0.25em 0;
 }
 </style>

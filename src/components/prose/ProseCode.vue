@@ -8,9 +8,9 @@ defineSlots<{ default?: () => unknown }>()
 
 <style scoped>
 .ui-prose-code {
-  padding: 0.1em 0.35em;
+  padding: 0.25em 0.5em;
   border: 1px solid var(--ui-line);
-  border-radius: 3px;
+  border-radius: var(--ui-radius);
   font-family: var(--ui-font-meta);
   font-size: 0.86em;
 }

@@ -8,9 +8,17 @@ defineSlots<{ default?: () => unknown }>()
 
 <style scoped>
 .ui-prose-blockquote {
-  margin: 1.4em 0;
-  padding-inline-start: 16px;
+  margin: 1.5em 0;
+  padding-inline-start: 1em;
   border-inline-start: 1px solid var(--ui-line);
   color: var(--ui-muted);
+}
+
+.ui-prose-blockquote > :deep(:first-child) {
+  margin-top: 0;
+}
+
+.ui-prose-blockquote > :deep(:last-child) {
+  margin-bottom: 0;
 }
 </style>
