@@ -436,6 +436,13 @@ evidence: 标注挂在标题里，字号跟着标题走。H1 的 `#1` 是 40px�
 
 decision: 标注改成 11px `--ui-font-meta`，六级一样大；外层盒子仍按标题的第一行高居中，里面的字不再吃标题的 `em`
 
+## E55  引用用衬线
+status: settled
+edges: needs->E47
+evidence: 维护者问引用改成 serif 是否合理。引用是另一段话，不是结构。正文是 `--ui-font-text`，标题已经全是 `--ui-font-display`。细线和弱化色已经让引用退后，换字体让它读成另一段声音
+
+decision: `ProseBlockquote` 改用 `--ui-font-display`，细线、弱化色和边距不变
+
 ## E54  按键要看得出是键帽
 status: settled
 edges: needs->E47

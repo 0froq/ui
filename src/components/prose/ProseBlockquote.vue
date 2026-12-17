@@ -12,6 +12,7 @@ defineSlots<{ default?: () => unknown }>()
   padding-inline-start: 1em;
   border-inline-start: 1px solid var(--ui-line);
   color: var(--ui-muted);
+  font-family: var(--ui-font-display);
 }
 
 .ui-prose-blockquote > :deep(:first-child) {
