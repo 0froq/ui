@@ -4,7 +4,6 @@ import { Paper } from '@froq/ui'
 const { t, locale, locales } = useI18n()
 const link = useSiteLink()
 const switchLocalePath = useSwitchLocalePath()
-const { ready, next, toggle } = useTheme()
 const others = computed(() => locales.value.filter(item => item.code !== locale.value))
 const year = new Date().getFullYear()
 </script>
@@ -111,14 +110,6 @@ const year = new Date().getFullYear()
                 >{{ item.name }}</NuxtLink
               >
             </li>
-            <li v-if="ready">
-              <button
-                type="button"
-                @click="toggle"
-              >
-                {{ t(`theme.${next}`) }}
-              </button>
-            </li>
           </ul>
         </section>
       </div>
@@ -197,8 +188,7 @@ const year = new Date().getFullYear()
   margin-top: 6px;
 }
 
-.l-foot-board a,
-.l-foot-board button {
+.l-foot-board a {
   padding: 0;
   border: 0;
   background: none;
@@ -220,18 +210,15 @@ const year = new Date().getFullYear()
   text-wrap: pretty;
 }
 
-.l-foot a,
-.l-foot button {
+.l-foot a {
   transition: color 0.3s var(--ui-ease);
 }
 
-.l-foot a:hover,
-.l-foot button:hover {
+.l-foot a:hover {
   color: var(--ui-accent);
 }
 
-.l-foot a:focus-visible,
-.l-foot button:focus-visible {
+.l-foot a:focus-visible {
   outline: 1px solid var(--ui-accent);
   outline-offset: 3px;
 }

@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { Badge } from '@froq/ui'
+
 export type DesignStatus = 'ai-draft' | 'reviewed' | 'stable'
 
 const props = withDefaults(
@@ -44,11 +46,7 @@ const description = computed(() => {
 
 <template>
   <span class="design-status">
-    <span
-      class="design-status-badge"
-      :title="description"
-      >{{ label }}</span
-    >
+    <Badge :title="description">{{ label }}</Badge>
   </span>
 </template>
 
@@ -63,14 +61,7 @@ const description = computed(() => {
   line-height: 1.5;
 }
 
-.design-status-badge {
+.design-status :deep(.ui-badge) {
   flex-shrink: 0;
-  padding: 2px 7px;
-  border: 1px solid var(--ui-line);
-  border-radius: var(--ui-radius);
-  color: var(--ui-muted);
-  font-family: var(--ui-font-meta);
-  font-size: 10px;
-  white-space: nowrap;
 }
 </style>

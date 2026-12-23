@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Choice, Toggle } from '@froq/ui'
+import { Choice, CodeBlock, ProseA, Toggle } from '@froq/ui'
 
 const { t } = useI18n()
 const link = useSiteLink()
@@ -32,11 +32,29 @@ usePaperOgImage(
           {{ t('hero.lede') }}
         </p>
         <div class="home-actions">
-          <CtaLink :to="link('/components')">
-            {{ t('hero.browse') }}
-          </CtaLink>
-          <NuxtLink :to="link('/docs')">
-            {{ t('hero.cta') }}
+          <NuxtLink
+            v-slot="{ href, navigate }"
+            custom
+            :to="link('/components')"
+          >
+            <ProseA
+              :href="href"
+              @click="navigate"
+            >
+              {{ t('hero.browse') }}
+            </ProseA>
+          </NuxtLink>
+          <NuxtLink
+            v-slot="{ href, navigate }"
+            custom
+            :to="link('/docs')"
+          >
+            <ProseA
+              :href="href"
+              @click="navigate"
+            >
+              {{ t('hero.cta') }}
+            </ProseA>
           </NuxtLink>
         </div>
       </div>
@@ -106,12 +124,17 @@ usePaperOgImage(
       <h2>{{ t('hero.contract') }}</h2>
       <div>
         <p>{{ t('hero.contractDescription') }}</p>
-        <CtaLink :to="link('/docs/tokens')">
+        <NuxtLink :to="link('/docs/tokens')">
           {{ t('hero.contractLink') }}
-        </CtaLink>
+        </NuxtLink>
       </div>
-      <pre><code>import '@froq/ui/tokens.css'
-import { Choice, Toggle } from '@froq/ui'</code></pre>
+      <CodeBlock
+        :code="`import '@froq/ui/tokens.css'
+import { Choice, Toggle } from '@froq/ui'`"
+        :copy-label="t('components.copy')"
+        :copied-label="t('components.copied')"
+        :copy-error-label="t('components.copyFailed')"
+      />
     </section>
   </div>
 </template>
@@ -298,14 +321,8 @@ h2 {
   font-size: 14px;
 }
 
-.home-foundation pre {
+.home-foundation :deep(.ui-code-block) {
   min-width: 0;
-  margin: 0;
-  padding: 20px;
-  overflow-x: auto;
-  background: var(--ui-faint);
-  font-size: 13px;
-  line-height: 1.9;
 }
 
 @media (max-width: 1000px) {

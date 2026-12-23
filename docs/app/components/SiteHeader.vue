@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Toggle } from '@froq/ui'
+import { IconButton, Toggle } from '@froq/ui'
 import List from '@iconify-vue/solar/list-line-duotone'
 import Moon from '@iconify-vue/solar/moon-line-duotone'
 import Sun from '@iconify-vue/solar/sun-line-duotone'
@@ -15,28 +15,41 @@ const dark = computed({
   },
 })
 const { open: navOpen, available: hasSectionNav, trigger: navTrigger } = useSectionNavigation()
+
+// Drawer returns focus to an HTMLElement. A component ref is the instance, not the button.
+function bindNavTrigger(value: unknown): void {
+  if (value instanceof HTMLElement) {
+    navTrigger.value = value
+    return
+  }
+  const el =
+    value && typeof value === 'object' && '$el' in value ? (value as { $el: unknown }).$el : null
+  navTrigger.value = el instanceof HTMLElement ? el : null
+}
 </script>
 
 <template>
   <header class="l-top">
     <div class="l-brand-container">
-      <button
+      <IconButton
         v-if="hasSectionNav"
-        ref="navTrigger"
-        type="button"
-        class="l-control l-section-toggle"
-        :aria-label="t('nav.section')"
+        :ref="bindNavTrigger"
+        class="l-section-toggle"
+        flavor="bare"
+        :label="t('nav.section')"
         :aria-expanded="navOpen"
         aria-controls="section-navigation"
         aria-haspopup="dialog"
         @click="navOpen = !navOpen"
       >
-        <List
-          width="24"
-          height="24"
-          aria-hidden="true"
-        />
-      </button>
+        <template #icon>
+          <List
+            width="24"
+            height="24"
+            aria-hidden="true"
+          />
+        </template>
+      </IconButton>
       <NuxtLink
         class="l-brand"
         :to="link('/')"
@@ -123,20 +136,6 @@ const { open: navOpen, available: hasSectionNav, trigger: navTrigger } = useSect
   gap: 8px;
 }
 
-.l-control {
-  display: inline-grid;
-  flex-shrink: 0;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  padding: 8px;
-  border: 0;
-  background: none;
-  color: var(--ui-fg);
-  font: inherit;
-  cursor: pointer;
-}
-
 /* Toggle sizes a slotted icon to 1em, so the font size is the icon size. */
 .l-theme {
   flex-shrink: 0;
@@ -145,6 +144,8 @@ const { open: navOpen, available: hasSectionNav, trigger: navTrigger } = useSect
 
 .l-section-toggle {
   display: none;
+  font-size: 16px;
+  --ui-icon-button-glyph-size: 24px;
 }
 
 @media (max-width: 1024px) {
@@ -167,13 +168,8 @@ const { open: navOpen, available: hasSectionNav, trigger: navTrigger } = useSect
     grid-column: 2;
     gap: 12px;
   }
-
-  .l-nav {
-    flex-wrap: wrap;
-    justify-content: flex-end;
-    gap: 8px 16px;
-  }
 }
+
 @media (max-width: 600px) {
   .l-top {
     row-gap: 12px;
@@ -196,7 +192,6 @@ const { open: navOpen, available: hasSectionNav, trigger: navTrigger } = useSect
   .l-nav {
     grid-column: 1 / -1;
     grid-row: 2;
-    justify-content: flex-start;
   }
 }
 </style>

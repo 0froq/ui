@@ -127,6 +127,9 @@
       "badge": "Internal",
       "separator": ", ",
       "note": "You usually don't use this one directly. It is an internal implementation, used inside {components}."
-    }
+    },
+    "copy": "Copy",
+    "copied": "Copied",
+    "copyFailed": "Copy failed"
   }
 }

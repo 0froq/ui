@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { CodeBlock } from '@froq/ui'
+
 const { t } = useI18n()
 const link = useSiteLink()
 const { concept, item } = useComponentRoute()
@@ -62,9 +64,12 @@ usePaperOgImage({
       v-if="!doc"
       :title="t('components.usage')"
     >
-      <DocBody>
-        <pre><code>{{ item.snippet }}</code></pre>
-      </DocBody>
+      <CodeBlock
+        :code="item.snippet"
+        :copy-label="t('components.copy')"
+        :copied-label="t('components.copied')"
+        :copy-error-label="t('components.copyFailed')"
+      />
     </DocSection>
   </DocPage>
 </template>

@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { Badge } from '@froq/ui'
+
 const props = defineProps<{
   /** Components that render this one. Omit it where only the badge fits, such as a concept list. */
   usedBy?: string[]
@@ -10,7 +12,7 @@ const list = computed(() => props.usedBy?.join(t('components.internal.separator'
 
 <template>
   <span class="internal-note">
-    <span class="internal-note-badge">{{ t('components.internal.badge') }}</span>
+    <Badge>{{ t('components.internal.badge') }}</Badge>
     <template v-if="usedBy?.length">
       {{ t('components.internal.note', { components: list }) }}
     </template>
@@ -28,14 +30,7 @@ const list = computed(() => props.usedBy?.join(t('components.internal.separator'
   line-height: 1.5;
 }
 
-.internal-note-badge {
+.internal-note :deep(.ui-badge) {
   flex-shrink: 0;
-  padding: 2px 7px;
-  border: 1px solid var(--ui-line);
-  border-radius: var(--ui-radius);
-  color: var(--ui-muted);
-  font-family: var(--ui-font-meta);
-  font-size: 10px;
-  white-space: nowrap;
 }
 </style>

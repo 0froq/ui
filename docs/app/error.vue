@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { NuxtError } from '#app'
+import { Button } from '@froq/ui'
 
 const props = defineProps<{ error: NuxtError }>()
 
@@ -22,12 +23,9 @@ usePaperOgImage({
         long
       >
         <template #meta>
-          <CtaLink
-            :to="link('/')"
-            @click.prevent="clearError({ redirect: link('/') })"
-          >
+          <Button @click="clearError({ redirect: link('/') })">
             {{ t('notFound.back') }}
-          </CtaLink>
+          </Button>
         </template>
       </PageHead>
     </div>
