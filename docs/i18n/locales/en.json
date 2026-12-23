@@ -34,18 +34,6 @@
     "lede": "Small controls, shared behavior, one visual language. Built for froq’s projects, with the details still open to refinement.",
     "cta": "Read the docs",
     "browse": "Explore components",
-    "specimen": "Interactive specimen",
-    "tone": "Tone",
-    "quiet": "Quiet",
-    "clear": "Clear",
-    "loud": "Loud",
-    "switchLabel": "Preview switch",
-    "switchBefore": "A little interaction,",
-    "on": "on",
-    "off": "off",
-    "selected": "Selected",
-    "index": "Inside the library",
-    "indexDescription": "Browse by concept. Try the controls, inspect their APIs, and make them your own.",
     "contract": "Under the surface",
     "contractDescription": "Framework-free logic in core. Unstyled behavior in vue. Components sharing twelve tokens.",
     "contractLink": "Read the token contract"
@@ -106,6 +94,9 @@
     "count": "{n} components",
     "noDemo": "No demo file yet.",
     "details": "Details",
+    "copy": "Copy",
+    "copied": "Copied",
+    "copyFailed": "Copy failed",
     "demo": "Demo",
     "usage": "Usage",
     "api": "API",
@@ -129,9 +120,6 @@
       "badge": "Internal",
       "separator": ", ",
       "note": "You usually don't use this one directly. It is an internal implementation, used inside {components}."
-    },
-    "copy": "Copy",
-    "copied": "Copied",
-    "copyFailed": "Copy failed"
+    }
   }
 }

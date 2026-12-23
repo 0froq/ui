@@ -34,18 +34,6 @@
     "lede": "小控件，共用的行为，同一套视觉语言。为 froq 的项目而做，细节仍待逐一推敲。",
     "cta": "阅读文档",
     "browse": "浏览组件",
-    "specimen": "可交互样本",
-    "tone": "语气",
-    "quiet": "安静",
-    "clear": "清晰",
-    "loud": "响亮",
-    "switchLabel": "演示开关",
-    "switchBefore": "一点交互，",
-    "on": "开启",
-    "off": "关闭",
-    "selected": "当前选择",
-    "index": "库里的东西",
-    "indexDescription": "按概念浏览，试试交互，看看接口，再放进自己的项目。",
     "contract": "外观之下",
     "contractDescription": "core 放纯逻辑，vue 放无样式的行为，组件共用十二个 token。",
     "contractLink": "阅读 token 契约"
@@ -106,6 +94,9 @@
     "count": "共 {n} 个组件",
     "noDemo": "还没有 demo 文件。",
     "details": "说明",
+    "copy": "复制",
+    "copied": "已复制",
+    "copyFailed": "复制失败",
     "demo": "演示",
     "usage": "用法",
     "api": "接口",
@@ -129,9 +120,6 @@
       "badge": "内部实现",
       "separator": "、",
       "note": "你通常不会直接使用这个组件。它是内部实现，被用在 {components} 里。"
-    },
-    "copy": "复制",
-    "copied": "已复制",
-    "copyFailed": "复制失败"
+    }
   }
 }

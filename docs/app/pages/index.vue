@@ -1,15 +1,10 @@
 <script setup lang="ts">
-import { Choice, CodeBlock, ProseA, Toggle } from '@froq/ui'
+import { CodeBlock, ProseA } from '@froq/ui'
 
 const { t } = useI18n()
 const link = useSiteLink()
-const tone = ref('clear')
-const enabled = ref(true)
 const catalog = componentCatalog()
 const count = catalog.reduce((total, concept) => total + concept.items.length, 0)
-const options = computed(() =>
-  ['quiet', 'clear', 'loud'].map(value => ({ value, label: t(`hero.${value}`) })),
-)
 
 usePaperOgImage(
   {
@@ -58,68 +53,22 @@ usePaperOgImage(
           </NuxtLink>
         </div>
       </div>
-      <figure class="home-specimen">
-        <figcaption class="home-specimen-caption">
-          <span>{{ t('hero.specimen') }}</span>
-          <span aria-hidden="true">01 / 02</span>
-        </figcaption>
-        <div class="home-sample">
-          <p class="home-sample-name"> Choice </p>
-          <Choice
-            v-model="tone"
-            :label="t('hero.tone')"
-            :options="options"
-          />
-          <p
-            class="home-readout"
-            aria-live="polite"
-          >
-            {{ t('hero.selected') }}: {{ options.find(option => option.value === tone)?.label }}
-          </p>
-        </div>
-        <div class="home-sample home-switch">
-          <p class="home-sample-name"> Toggle </p>
-          <p class="home-sentence">
-            {{ t('hero.switchBefore') }}
-            <Toggle
-              v-model="enabled"
-              :label="t('hero.switchLabel')"
-              :on-label="t('hero.on')"
-              :off-label="t('hero.off')"
-            />.
-          </p>
-        </div>
-        <ComponentStatus />
-      </figure>
+    </section>
+    <section
+      class="home-demos"
+      aria-labelledby="demo-title"
+    >
+      <div class="home-section-head">
+        <h2 id="demo-title">
+          {{ t('components.title') }}
+        </h2>
+        <p>{{ t('components.count', { n: count }) }}</p>
+      </div>
+      <HomeDemos :to="path => link(path)" />
     </section>
     <aside class="home-draft">
       <p>{{ t('components.statusGate') }}</p>
     </aside>
-    <section
-      class="home-index"
-      aria-labelledby="library-title"
-    >
-      <div class="home-section-head">
-        <h2 id="library-title">
-          {{ t('hero.index') }}
-        </h2>
-        <p>{{ t('components.count', { n: count }) }}</p>
-      </div>
-      <p class="home-index-description">
-        {{ t('hero.indexDescription') }}
-      </p>
-      <div class="home-concepts">
-        <NuxtLink
-          v-for="concept in catalog"
-          :key="concept.id"
-          class="home-concept"
-          :to="link(`/components/${concept.id}`)"
-        >
-          <span>{{ concept.id }}</span>
-          <span class="home-concept-count">{{ concept.items.length }}</span>
-        </NuxtLink>
-      </div>
-    </section>
     <section class="home-foundation">
       <h2>{{ t('hero.contract') }}</h2>
       <div>
@@ -129,8 +78,7 @@ usePaperOgImage(
         </NuxtLink>
       </div>
       <CodeBlock
-        :code="`import '@froq/ui/tokens.css'
-import { Choice, Toggle } from '@froq/ui'`"
+        :code="`import '@froq/ui/tokens.css'\nimport { Choice, Toggle } from '@froq/ui'`"
         :copy-label="t('components.copy')"
         :copied-label="t('components.copied')"
         :copy-error-label="t('components.copyFailed')"
@@ -147,19 +95,11 @@ import { Choice, Toggle } from '@froq/ui'`"
 }
 
 .home-intro {
-  display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
-  gap: clamp(40px, 7vw, 120px);
-  align-items: center;
   padding-bottom: clamp(56px, 8vh, 100px);
 }
 
 .home-eyebrow,
-.home-specimen-caption,
-.home-sample-name,
-.home-readout,
-.home-section-head > p,
-.home-concept-count {
+.home-section-head > p {
   font-family: var(--ui-font-meta);
   font-size: 11px;
   font-weight: 400;
@@ -203,43 +143,8 @@ h1 > span {
   color: var(--ui-muted);
 }
 
-.home-specimen {
-  min-width: 0;
-  margin: 0;
-  padding: 24px clamp(20px, 3vw, 40px);
-  border: 1px solid var(--ui-line);
-  background: color-mix(in srgb, var(--ui-bg) 65%, transparent);
-}
-
-.home-specimen-caption {
-  display: flex;
-  justify-content: space-between;
-  gap: 16px;
-  padding-bottom: 24px;
-  border-bottom: 1px solid var(--ui-line);
-}
-
-.home-sample {
-  padding: 24px 0;
-}
-
-.home-sample-name {
-  margin: 0 0 20px;
-}
-
-.home-readout {
-  margin: 20px 0 0;
-}
-
-.home-switch {
-  border-top: 1px solid var(--ui-line);
-}
-
-.home-sentence {
-  margin: 0;
-  font-family: var(--ui-font-display);
-  font-size: clamp(24px, 2.5vw, 36px);
-  line-height: 1.5;
+.home-demos {
+  padding-bottom: 56px;
 }
 
 .home-draft {
@@ -252,10 +157,6 @@ h1 > span {
   margin: 0;
   color: var(--ui-muted);
   font-size: 13px;
-}
-
-.home-index {
-  padding: 56px 0;
 }
 
 .home-section-head {
@@ -278,34 +179,6 @@ h2 {
   margin: 0;
 }
 
-.home-index-description {
-  margin: 16px 0 28px;
-  max-width: 38rem;
-  color: var(--ui-muted);
-  font-size: 14px;
-}
-
-.home-concepts {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  column-gap: 32px;
-}
-
-.home-concept {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 16px;
-  min-width: 0;
-  padding: 14px 0;
-  border-top: 1px solid var(--ui-line);
-  transition: color var(--ui-dur) var(--ui-ease);
-}
-
-.home-concept:hover {
-  color: var(--ui-accent);
-}
-
 .home-foundation {
   display: grid;
   grid-template-columns: minmax(0, 0.7fr) minmax(0, 1fr) minmax(0, 1.3fr);
@@ -321,15 +194,12 @@ h2 {
   font-size: 14px;
 }
 
+
 .home-foundation :deep(.ui-code-block) {
   min-width: 0;
 }
 
 @media (max-width: 1000px) {
-  .home-intro {
-    gap: 32px;
-  }
-
   .home-foundation {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   }
@@ -344,22 +214,12 @@ h2 {
     padding-top: 144px;
   }
 
-  .home-intro,
   .home-foundation {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .home-intro {
-    gap: 40px;
-  }
-
   h1 {
     font-size: calc(clamp(80px, 20vw, 140px) * var(--display-scale));
-  }
-
-  .home-concepts {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 24px;
   }
 }
 </style>
