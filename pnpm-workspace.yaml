@@ -20,6 +20,7 @@ allowBuilds:
   unrs-resolver: true
   vue-demi: true
   workerd: true
+  'devframe-ui-annotator@git+https://github.com/0froq/devframe-ui-annotator.git': true
 
 catalog:
   '@froq/og-covers-layer': github:0froq/og-layer#v0.2.1
@@ -45,8 +46,9 @@ catalogs:
     '@fontsource/instrument-serif': ^5.3.0
     '@nuxt/content': ^3.16.1
     '@nuxtjs/i18n': ^10.6.0
-    nuxt: ^4.6.1
-    vue: ^3.5.43
+    nuxt: ^4.7.1
+    '@nuxt/kit': ^4.7.1
+    vue: ^3.5.46
 minimumReleaseAgeExclude:
   - '@x18n/builtins@0.1.4'
   - '@x18n/cli@0.1.4'
@@ -54,3 +56,7 @@ minimumReleaseAgeExclude:
   - '@x18n/devtools@0.1.4'
   - '@x18n/node@0.1.4'
   - '@x18n/ui@0.1.4'
+  - '@nuxt/devtools-assets@4.4.0'
+  - '@nuxt/devtools-kit@4.4.0'
+  - '@nuxt/devtools@4.4.0'
+  - devframe@1.6.0

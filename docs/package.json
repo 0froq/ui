@@ -19,7 +19,12 @@
     "vue": "catalog:prod"
   },
   "devDependencies": {
+    "@nuxt/devtools": "^4.4.0",
+    "@nuxt/devtools-kit": "^4.4.0",
+    "@nuxt/kit": "catalog:prod",
     "@x18n/devtools": "catalog:dev",
+    "devframe": "^1.6.0",
+    "devframe-ui-annotator": "github:0froq/devframe-ui-annotator",
     "nuxtseo-devtools-host": "catalog:dev",
     "typescript": "catalog:dev",
     "vue-tsc": "catalog:dev"
