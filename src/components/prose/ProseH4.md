@@ -1,6 +1,6 @@
 ---
 title: ProseH4
-designStatus: ai-draft
+designStatus: reviewed
 description: A minor heading in the display face.
 props:
   - name: mark

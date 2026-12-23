@@ -1,6 +1,6 @@
 ---
 title: Prose
-designStatus: ai-draft
+designStatus: reviewed
 description: Long-form reading context. It sets the reading scale, the ink, and the block rhythm for markdown content.
 props: []
 slots:

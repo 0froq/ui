@@ -1,6 +1,6 @@
 ---
 title: Skeleton
-designStatus: ai-draft
+designStatus: reviewed
 description: A single placeholder surface that preserves a component's layout while loading.
 props:
   - name: loading

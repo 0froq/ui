@@ -1,6 +1,6 @@
 ---
 title: RadioGroup
-designStatus: ai-draft
+designStatus: reviewed
 description: A native fieldset of labeled radio inputs with form support.
 model:
   type: string | undefined

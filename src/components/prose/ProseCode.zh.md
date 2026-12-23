@@ -1,6 +1,6 @@
 ---
 title: ProseCode
-designStatus: ai-draft
+designStatus: reviewed
 description: 等宽字体加一圈细线的行内代码。
 props: []
 slots:

@@ -1,6 +1,6 @@
 ---
 title: FileUpload
-designStatus: ai-draft
+designStatus: reviewed
 description: 带标签的文件字段，一个框：空时是虚线目标，有文件后收成实线并列出结果。
 props:
   - name: label

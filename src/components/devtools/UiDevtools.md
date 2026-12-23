@@ -1,6 +1,6 @@
 ---
 title: UiDevtools
-designStatus: ai-draft
+designStatus: reviewed
 description: A development overlay that shows which components come from the library and which the project wrote itself.
 props:
   - name: library

@@ -1,6 +1,6 @@
 ---
 title: Tooltip
-designStatus: ai-draft
+designStatus: reviewed
 description: 显示在可聚焦触发元素旁的简短文字提示。
 model:
   type: boolean

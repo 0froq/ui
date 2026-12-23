@@ -1,6 +1,6 @@
 ---
 title: ProseStrong
-designStatus: ai-draft
+designStatus: reviewed
 description: Strong emphasis in the foreground ink.
 props: []
 slots:

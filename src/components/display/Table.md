@@ -1,12 +1,12 @@
 ---
 title: Table
-designStatus: ai-draft
+designStatus: reviewed
 description: A typed native table with optional header, cell, and empty-state slots.
 props:
   - name: caption
     type: string
     required: true
-    description: Visible native table caption and accessible name for the scroll region.
+    description: Visible title above the table, and the accessible name of the table and the scroll region.
   - name: rows
     type: T[]
     required: true
@@ -28,7 +28,7 @@ slots:
     description: Optional content rendered as one row when rows is empty.
 ---
 
-Table is a generic native HTML table. It renders a `<caption>` and column headers with `scope="col"`. Its horizontally scrollable wrapper is a keyboard-focusable region named by `caption`. Undeclared attributes, including `class` and `style`, are forwarded to the `<table>`, not the scroll wrapper.
+Table is a generic native HTML table. The title sits above the scroll area, so it stays put when the columns scroll sideways. Column headers use `scope="col"`. The horizontally scrollable wrapper is a keyboard-focusable region named by that title, and the `<table>` is named by the same title. When that region can still scroll, the edge with more content fades out over 24px. The fade eases in and out over `--ui-dur`. Reduced motion skips that ease. The fade is a mask, so it reveals whatever sits behind the table. An edge with nothing left to scroll stays sharp. Undeclared attributes, including `class` and `style`, are forwarded to the `<table>`, not the scroll wrapper.
 
 `TableColumn<T>` has a `key` from the string keys of `T`, a `label`, and optional `align` (`start`, `center`, or `end`). `header` receives `{ column }`; `cell` receives `{ row, column, value, index }`; `empty` renders when there are no rows and the slot is provided. Supply unique, stable `rowKey` values and typed columns so TypeScript keeps the column keys specific.
 

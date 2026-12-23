@@ -1,6 +1,6 @@
 ---
 title: Badge
-designStatus: ai-draft
+designStatus: reviewed
 description: 使用弱化或强调色调的小型行内标签。
 props:
   - name: tone

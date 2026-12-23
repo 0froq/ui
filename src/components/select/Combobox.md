@@ -1,6 +1,6 @@
 ---
 title: Combobox
-designStatus: ai-draft
+designStatus: reviewed
 description: A searchable, non-freeform selection field with single or multiple values.
 model:
   type: string | string[]

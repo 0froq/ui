@@ -1,6 +1,6 @@
 ---
 title: ProseH5
-designStatus: ai-draft
+designStatus: reviewed
 description: 用标题衬线字排的小标题。
 props:
   - name: mark

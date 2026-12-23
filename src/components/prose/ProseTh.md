@@ -1,6 +1,6 @@
 ---
 title: ProseTh
-designStatus: ai-draft
+designStatus: reviewed
 description: A column label in uppercase mono.
 props: []
 slots:

@@ -1,6 +1,6 @@
 ---
 title: Progress
-designStatus: ai-draft
+designStatus: reviewed
 description: 使用原生进度元素展示确定或不确定的进度。
 props:
   - name: label

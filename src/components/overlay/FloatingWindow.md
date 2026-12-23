@@ -1,6 +1,6 @@
 ---
 title: FloatingWindow
-designStatus: ai-draft
+designStatus: reviewed
 internal: true
 usedBy:
   - Menu

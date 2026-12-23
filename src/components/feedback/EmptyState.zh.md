@@ -1,6 +1,6 @@
 ---
 title: EmptyState
-designStatus: ai-draft
+designStatus: reviewed
 description: 说明空结果并提供后续操作的标题区块。
 props:
   - name: title

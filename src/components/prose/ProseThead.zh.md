@@ -1,6 +1,6 @@
 ---
 title: ProseThead
-designStatus: ai-draft
+designStatus: reviewed
 description: 长文表格的表头行组。
 props: []
 slots:

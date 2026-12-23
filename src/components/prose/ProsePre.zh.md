@@ -1,6 +1,6 @@
 ---
 title: ProsePre
-designStatus: ai-draft
+designStatus: reviewed
 description: 等宽字体的源码块，过长时横向滚动。
 props:
   - name: code

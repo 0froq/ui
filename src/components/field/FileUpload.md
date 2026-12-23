@@ -1,6 +1,6 @@
 ---
 title: FileUpload
-designStatus: ai-draft
+designStatus: reviewed
 description: A labeled file field with one box: a dashed target while empty, a solid list of what arrived once filled.
 props:
   - name: label

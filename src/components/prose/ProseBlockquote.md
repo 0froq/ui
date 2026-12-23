@@ -1,6 +1,6 @@
 ---
 title: ProseBlockquote
-designStatus: ai-draft
+designStatus: reviewed
 description: A quoted passage set off by a hairline and muted ink.
 props: []
 slots:

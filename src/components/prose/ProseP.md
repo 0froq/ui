@@ -1,6 +1,6 @@
 ---
 title: ProseP
-designStatus: ai-draft
+designStatus: reviewed
 description: A paragraph of body text.
 props: []
 slots:

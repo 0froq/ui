@@ -1,6 +1,6 @@
 ---
 title: DialogFrame
-designStatus: ai-draft
+designStatus: reviewed
 internal: true
 usedBy:
   - Dialog

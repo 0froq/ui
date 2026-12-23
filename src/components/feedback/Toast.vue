@@ -112,14 +112,15 @@ function escape(event: KeyboardEvent) {
   </ToastRoot>
 </template>
 
-<style scoped>
+<!-- The toast root is rendered by Reka inside the portaled viewport, without this component's scope id. -->
+<style>
 .ui-toast {
   display: flex;
   gap: 16px;
   align-items: flex-start;
   padding: 16px;
   border: 1px solid var(--ui-line);
-  border-inline-start: 3px solid var(--ui-accent);
+  border-inline-start-color: var(--ui-accent);
   border-radius: var(--ui-radius);
   background: var(--ui-bg);
   box-shadow: none;

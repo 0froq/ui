@@ -1,6 +1,6 @@
 ---
 title: ProseHr
-designStatus: ai-draft
+designStatus: reviewed
 description: A hairline rule that divides two blocks.
 props: []
 slots: []

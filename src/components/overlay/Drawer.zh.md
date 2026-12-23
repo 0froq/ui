@@ -1,6 +1,6 @@
 ---
 title: Drawer
-designStatus: ai-draft
+designStatus: reviewed
 description: 固定在左、右或底部边缘的对话框面板。
 model:
   type: boolean

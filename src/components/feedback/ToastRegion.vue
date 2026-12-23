@@ -37,7 +37,7 @@ const target = usePortalTarget(scope)
       >
         <ToastViewport
           v-bind="$attrs"
-          class="ui-toast-viewport"
+          class="ui ui-toast-viewport"
           :label="viewportLabel"
           :hotkey="hotkey"
           :data-position="position"
@@ -51,7 +51,10 @@ const target = usePortalTarget(scope)
 .ui-toast-scope {
   display: contents;
 }
+</style>
 
+<!-- The viewport teleports to the body. Reka does not put this component's scope id on that node, so the rules cannot be scoped. -->
+<style>
 .ui-toast-viewport {
   position: fixed;
   z-index: 1100;

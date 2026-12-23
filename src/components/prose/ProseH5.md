@@ -1,6 +1,6 @@
 ---
 title: ProseH5
-designStatus: ai-draft
+designStatus: reviewed
 description: A small heading in the display face.
 props:
   - name: mark

@@ -1,6 +1,6 @@
 ---
 title: ProseEm
-designStatus: ai-draft
+designStatus: reviewed
 description: Italic emphasis inside a sentence.
 props: []
 slots:

@@ -1,6 +1,6 @@
 ---
 title: Dialog
-designStatus: ai-draft
+designStatus: reviewed
 description: 受控开关并可配置关闭方式的模态对话框。
 model:
   type: boolean

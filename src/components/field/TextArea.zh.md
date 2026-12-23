@@ -1,6 +1,6 @@
 ---
 title: TextArea
-designStatus: ai-draft
+designStatus: reviewed
 description: 可设置行数的多行文本框。
 model:
   type: string

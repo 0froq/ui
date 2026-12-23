@@ -1,6 +1,6 @@
 ---
 title: TextArea
-designStatus: ai-draft
+designStatus: reviewed
 description: A labeled multiline text field with configurable row count.
 model:
   type: string

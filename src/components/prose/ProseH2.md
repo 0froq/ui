@@ -1,6 +1,6 @@
 ---
 title: ProseH2
-designStatus: ai-draft
+designStatus: reviewed
 description: A section heading in the display face.
 props:
   - name: mark

@@ -1,6 +1,6 @@
 ---
 title: ProseA
-designStatus: ai-draft
+designStatus: reviewed
 description: An inline link whose underline is faint until hover.
 props: []
 slots:

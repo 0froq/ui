@@ -1,6 +1,6 @@
 ---
 title: Collapsible
-designStatus: ai-draft
+designStatus: reviewed
 description: A controlled disclosure with a persistent, accessible panel.
 model:
   type: boolean

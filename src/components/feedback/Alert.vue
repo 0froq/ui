@@ -55,9 +55,8 @@ const emit = defineEmits<{ dismiss: [] }>()
   gap: 20px;
   padding: 16px 20px;
   border: 1px solid var(--ui-line);
-  border-inline-start: 3px solid var(--ui-accent);
+  border-inline-start-color: var(--ui-accent);
   border-radius: var(--ui-radius);
-  background: color-mix(in srgb, var(--ui-fg) 3%, transparent);
   color: var(--ui-fg);
   font-family: var(--ui-font-text);
   font-size: 14px;

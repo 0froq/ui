@@ -1,6 +1,6 @@
 ---
 title: ProseTd
-designStatus: ai-draft
+designStatus: reviewed
 description: 长文表格里的数据单元格。
 props: []
 slots:

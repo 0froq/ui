@@ -1,6 +1,6 @@
 ---
 title: Toast
-designStatus: ai-draft
+designStatus: reviewed
 description: A dismissible, timed notification managed by a ToastRegion.
 model:
   type: boolean

@@ -1,6 +1,6 @@
 ---
 title: ProseH3
-designStatus: ai-draft
+designStatus: reviewed
 description: A subsection heading in the display face.
 props:
   - name: mark

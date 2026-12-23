@@ -8,8 +8,9 @@ const props = withDefaults(
     fallback: string
     src?: string
     loading?: 'lazy' | 'eager'
+    shape?: 'circle' | 'rect'
   }>(),
-  { loading: 'lazy' },
+  { loading: 'lazy', shape: 'circle' },
 )
 const loaded = ref(false)
 const failed = ref(false)
@@ -45,7 +46,8 @@ function error(event: Event): void {
 <template>
   <Skeleton
     class="ui-avatar"
-    shape="circle"
+    :class="{ 'is-rect': shape === 'rect' }"
+    :shape="shape === 'rect' ? 'block' : 'circle'"
     :loading="Boolean(src) && !loaded && !failed"
     role="img"
     :aria-label="label"
@@ -69,12 +71,18 @@ function error(event: Event): void {
 
 <style scoped>
 .ui-avatar {
+  box-sizing: border-box;
   display: inline-grid;
   width: 40px;
   height: 40px;
   overflow: hidden;
+  border: 1px solid var(--ui-line);
   border-radius: 50%;
   vertical-align: middle;
+}
+
+.ui-avatar.is-rect {
+  border-radius: var(--ui-radius);
 }
 
 .ui-avatar :deep(.ui-skeleton-content) {
@@ -87,8 +95,6 @@ function error(event: Event): void {
   height: 100%;
   place-items: center;
   overflow: hidden;
-  border: 1px solid var(--ui-line);
-  border-radius: 50%;
   background: color-mix(in srgb, var(--ui-fg) 5%, transparent);
   color: var(--ui-muted);
   font-family: var(--ui-font-meta);

@@ -1,6 +1,6 @@
 ---
 title: Combobox
-designStatus: ai-draft
+designStatus: reviewed
 description: 支持搜索和单选或多选的带标签组合框。
 model:
   type: string | string[]

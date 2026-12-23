@@ -1,6 +1,6 @@
 ---
 title: ProsePre
-designStatus: ai-draft
+designStatus: reviewed
 description: A source block on the mono face that scrolls sideways.
 props:
   - name: code

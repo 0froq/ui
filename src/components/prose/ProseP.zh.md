@@ -1,6 +1,6 @@
 ---
 title: ProseP
-designStatus: ai-draft
+designStatus: reviewed
 description: 一段正文。
 props: []
 slots:

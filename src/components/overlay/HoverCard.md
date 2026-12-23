@@ -1,6 +1,6 @@
 ---
 title: HoverCard
-designStatus: ai-draft
+designStatus: reviewed
 description: A delayed, non-interactive preview for an existing link.
 model:
   type: boolean

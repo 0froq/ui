@@ -1,6 +1,6 @@
 ---
 title: ProseH6
-designStatus: ai-draft
+designStatus: reviewed
 description: 用标题衬线字排的最后一级标题。
 props:
   - name: mark

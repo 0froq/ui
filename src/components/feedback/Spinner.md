@@ -1,6 +1,6 @@
 ---
 title: Spinner
-designStatus: ai-draft
+designStatus: reviewed
 description: An animated status indicator for ongoing work.
 props:
   - name: label

@@ -1,6 +1,6 @@
 ---
 title: ProseTd
-designStatus: ai-draft
+designStatus: reviewed
 description: A data cell in a prose table.
 props: []
 slots:

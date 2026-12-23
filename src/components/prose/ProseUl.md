@@ -1,6 +1,6 @@
 ---
 title: ProseUl
-designStatus: ai-draft
+designStatus: reviewed
 description: An unordered list in the prose rhythm.
 props: []
 slots:

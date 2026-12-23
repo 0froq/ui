@@ -1,6 +1,6 @@
 ---
 title: ContextMenu
-designStatus: ai-draft
+designStatus: reviewed
 description: 用于可聚焦目标区域的右键及长按菜单。
 props:
   - name: label

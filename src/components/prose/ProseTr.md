@@ -1,6 +1,6 @@
 ---
 title: ProseTr
-designStatus: ai-draft
+designStatus: reviewed
 description: One row of a prose table.
 props: []
 slots:

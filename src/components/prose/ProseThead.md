@@ -1,6 +1,6 @@
 ---
 title: ProseThead
-designStatus: ai-draft
+designStatus: reviewed
 description: The header group of a prose table.
 props: []
 slots:

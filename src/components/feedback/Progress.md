@@ -1,6 +1,6 @@
 ---
 title: Progress
-designStatus: ai-draft
+designStatus: reviewed
 description: A native progress indicator with determinate and indeterminate states.
 props:
   - name: label

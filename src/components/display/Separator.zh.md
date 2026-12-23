@@ -1,6 +1,6 @@
 ---
 title: Separator
-designStatus: ai-draft
+designStatus: reviewed
 description: 用于视觉分隔或语义分隔内容的分隔线。
 props:
   - name: orientation

@@ -1,6 +1,6 @@
 ---
 title: MenuItems
-designStatus: ai-draft
+designStatus: reviewed
 internal: true
 usedBy:
   - Menu

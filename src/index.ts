@@ -5,6 +5,8 @@ export { default as ToggleIconButton } from './components/button/ToggleIconButto
 export { default as Checkbox } from './components/checkbox/Checkbox.vue'
 export { default as Calendar } from './components/date/Calendar.vue'
 export { default as DatePicker } from './components/date/DatePicker.vue'
+export { default as DateRangePicker } from './components/date/DateRangePicker.vue'
+export { default as RangeCalendar } from './components/date/RangeCalendar.vue'
 export { default as UiDevtools } from './components/devtools/UiDevtools.vue'
 export { default as Accordion } from './components/disclosure/Accordion.vue'
 export { default as Collapsible } from './components/disclosure/Collapsible.vue'
@@ -12,7 +14,6 @@ export { default as Avatar } from './components/display/Avatar.vue'
 export { default as Badge } from './components/display/Badge.vue'
 export { default as Card } from './components/display/Card.vue'
 export { default as CodeBlock } from './components/code/CodeBlock.vue'
-export { default as GridTable } from './components/display/GridTable.vue'
 export { default as Separator } from './components/display/Separator.vue'
 export { default as Table } from './components/display/Table.vue'
 export { default as Alert } from './components/feedback/Alert.vue'
@@ -30,7 +31,6 @@ export { default as Slider } from './components/field/Slider.vue'
 export { default as TextArea } from './components/field/TextArea.vue'
 export { default as TextInput } from './components/field/TextInput.vue'
 export { default as Breadcrumb } from './components/navigation/Breadcrumb.vue'
-export { default as Navigation } from './components/navigation/Navigation.vue'
 export { default as Pagination } from './components/navigation/Pagination.vue'
 export { default as Sidebar } from './components/navigation/Sidebar.vue'
 export { default as Tabs } from './components/navigation/Tabs.vue'
@@ -85,6 +85,7 @@ export type {
   BreadcrumbLinkProps,
   ChoiceOption,
   CodeSpan,
+  DateRangeValue,
   CollapsibleTriggerProps,
   FieldControlProps,
   MenuItem,

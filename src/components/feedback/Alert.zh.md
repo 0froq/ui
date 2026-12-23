@@ -1,6 +1,6 @@
 ---
 title: Alert
-designStatus: ai-draft
+designStatus: reviewed
 description: 支持可选动态播报和关闭操作的行内消息。
 props:
   - name: title

@@ -1,6 +1,6 @@
 ---
 title: Spinner
-designStatus: ai-draft
+designStatus: reviewed
 description: 用于表示任务正在进行的动态状态指示器。
 props:
   - name: label

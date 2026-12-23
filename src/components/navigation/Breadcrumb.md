@@ -1,6 +1,6 @@
 ---
 title: Breadcrumb
-designStatus: ai-draft
+designStatus: reviewed
 description: An ordered navigation trail with links and a current location.
 props:
   - name: label

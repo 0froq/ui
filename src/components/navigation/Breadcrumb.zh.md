@@ -1,6 +1,6 @@
 ---
 title: Breadcrumb
-designStatus: ai-draft
+designStatus: reviewed
 description: 显示当前路径的有序导航层级。
 props:
   - name: label

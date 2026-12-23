@@ -1,6 +1,6 @@
 ---
 title: ProseH1
-designStatus: ai-draft
+designStatus: reviewed
 description: The title of a long-form page in the display face.
 props:
   - name: mark

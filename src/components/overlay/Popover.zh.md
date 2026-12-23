@@ -1,6 +1,6 @@
 ---
 title: Popover
-designStatus: ai-draft
+designStatus: reviewed
 description: 锚定在触发按钮或外部元素上的非模态浮层面板。
 model:
   type: boolean

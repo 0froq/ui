@@ -1,6 +1,6 @@
 ---
 title: Choice
-designStatus: ai-draft
+designStatus: reviewed
 description: 在一排词里选一个，用滑动的线或手绘的圈来标记。
 model:
   type: T

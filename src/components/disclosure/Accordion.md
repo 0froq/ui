@@ -1,6 +1,6 @@
 ---
 title: Accordion
-designStatus: ai-draft
+designStatus: reviewed
 description: A group of collapsible panels with single or multiple open values.
 model:
   type: string[]

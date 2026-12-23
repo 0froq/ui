@@ -1,6 +1,6 @@
 ---
 title: ProseLi
-designStatus: ai-draft
+designStatus: reviewed
 description: 长文列表里的一项。
 props: []
 slots:

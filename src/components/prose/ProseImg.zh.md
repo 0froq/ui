@@ -1,6 +1,6 @@
 ---
 title: ProseImg
-designStatus: ai-draft
+designStatus: reviewed
 description: 填满所在栏并保持比例的长文图片。
 props: []
 slots: []

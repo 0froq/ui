@@ -1,6 +1,6 @@
 ---
 title: ProseKbd
-designStatus: ai-draft
+designStatus: reviewed
 description: 等宽字体上的按键。
 props: []
 slots:

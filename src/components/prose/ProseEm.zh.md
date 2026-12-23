@@ -1,6 +1,6 @@
 ---
 title: ProseEm
-designStatus: ai-draft
+designStatus: reviewed
 description: 句子中的斜体强调。
 props: []
 slots:

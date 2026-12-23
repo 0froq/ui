@@ -1,6 +1,6 @@
 ---
 title: ProseImg
-designStatus: ai-draft
+designStatus: reviewed
 description: A prose image that fills its column and keeps its ratio.
 props: []
 slots: []

@@ -1,6 +1,6 @@
 ---
 title: ProseTable
-designStatus: ai-draft
+designStatus: reviewed
 description: A table of prose data at the control size.
 props: []
 slots:

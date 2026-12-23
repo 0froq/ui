@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { SidebarCurrent, SidebarGroup, SidebarItem, SidebarLinkProps } from '../../vue'
-import { computed, onBeforeUnmount, onMounted, useId, useTemplateRef, watch } from 'vue'
+import { computed, onBeforeUnmount, onMounted, reactive, useId, useTemplateRef, watch } from 'vue'
 import { prefersReducedMotion } from '../../core'
 import { useNavigation, useSidebar } from '../../vue'
 import SidebarTree from './Sidebar.vue'
@@ -79,6 +79,84 @@ function currentChild(item: SidebarItem): SidebarItem | undefined {
     if (deeper) return deeper
   }
 }
+
+// Dropping the peek in the same turn the child stops being current skips the height
+// transition. Keep the row until the close finishes. 320ms matches the stylesheet.
+const PEEK_MS = 320
+const peekChild = reactive(new Map<string, SidebarItem>())
+const peekOpen = reactive(new Map<string, boolean>())
+const peekTimer = new Map<string, ReturnType<typeof setTimeout>>()
+let peekDisposed = false
+
+function heldPeek(item: SidebarItem): SidebarItem | undefined {
+  return peekChild.get(item.value)
+}
+
+function onPeekEnd(item: SidebarItem, event: TransitionEvent): void {
+  if (event.propertyName !== 'grid-template-rows' || event.target !== event.currentTarget) return
+  if (peekOpen.get(item.value) || currentChild(item)) return
+  const timer = peekTimer.get(item.value)
+  if (timer) {
+    clearTimeout(timer)
+    peekTimer.delete(item.value)
+  }
+  peekChild.delete(item.value)
+  peekOpen.delete(item.value)
+}
+
+function reconcilePeek(): void {
+  const live = new Set<string>()
+  for (const group of props.groups) {
+    for (const item of group.items) {
+      if (!canFold(item)) continue
+      live.add(item.value)
+      const child = currentChild(item)
+      if (child) {
+        const timer = peekTimer.get(item.value)
+        if (timer) {
+          clearTimeout(timer)
+          peekTimer.delete(item.value)
+        }
+        peekChild.set(item.value, child)
+        peekOpen.set(item.value, !isExpanded(item))
+        continue
+      }
+      if (!peekChild.has(item.value) || peekTimer.has(item.value)) continue
+      if (!peekOpen.get(item.value)) {
+        peekChild.delete(item.value)
+        peekOpen.delete(item.value)
+        continue
+      }
+      peekOpen.set(item.value, false)
+      // Fallback for when the height transition never starts, such as reduced motion.
+      peekTimer.set(
+        item.value,
+        setTimeout(
+          () => {
+            peekTimer.delete(item.value)
+            if (peekDisposed) return
+            peekChild.delete(item.value)
+            peekOpen.delete(item.value)
+          },
+          prefersReducedMotion() ? 0 : PEEK_MS,
+        ),
+      )
+    }
+  }
+  for (const value of peekChild.keys()) {
+    if (live.has(value)) continue
+    const timer = peekTimer.get(value)
+    if (timer) clearTimeout(timer)
+    peekTimer.delete(value)
+    peekChild.delete(value)
+    peekOpen.delete(value)
+  }
+}
+
+reconcilePeek()
+watch([currentValue, expanded, () => props.groups, () => props.foldable], () => reconcilePeek(), {
+  flush: 'pre',
+})
 
 const groupElements = useTemplateRef<HTMLElement[]>('groupElements')
 // Groups whose pill has handed over to a peek row.
@@ -160,7 +238,11 @@ watch(
   },
   { flush: 'post' },
 )
-onBeforeUnmount(() => resizeObserver?.disconnect())
+onBeforeUnmount(() => {
+  peekDisposed = true
+  resizeObserver?.disconnect()
+  for (const timer of peekTimer.values()) clearTimeout(timer)
+})
 </script>
 
 <template>
@@ -242,19 +324,20 @@ onBeforeUnmount(() => resizeObserver?.disconnect())
             </div>
           </div>
           <div
-            v-if="canFold(item) && currentChild(item)"
+            v-if="canFold(item) && heldPeek(item)"
             class="ui-sidebar-peek"
-            :class="{ 'is-shown': !isExpanded(item) }"
-            :inert="isExpanded(item) ? true : undefined"
+            :class="{ 'is-shown': peekOpen.get(item.value) }"
+            :inert="peekOpen.get(item.value) ? undefined : true"
+            @transitionend="onPeekEnd(item, $event)"
           >
             <div class="ui-sidebar-clip">
               <div class="ui-sidebar-peek-body">
                 <slot
                   name="link"
-                  :item="currentChild(item)!"
-                  :props="linkProps(currentChild(item)!)"
+                  :item="heldPeek(item)!"
+                  :props="linkProps(heldPeek(item)!)"
                 >
-                  <a v-bind="linkProps(currentChild(item)!)">{{ currentChild(item)!.label }}</a>
+                  <a v-bind="linkProps(heldPeek(item)!)">{{ heldPeek(item)!.label }}</a>
                 </slot>
               </div>
             </div>
@@ -270,7 +353,7 @@ onBeforeUnmount(() => resizeObserver?.disconnect())
   position: relative;
   display: grid;
   align-content: start;
-  gap: 36px;
+  gap: 2.5em;
   min-width: 0;
   font-family: var(--ui-font-text);
   font-size: 14px;
@@ -280,13 +363,13 @@ onBeforeUnmount(() => resizeObserver?.disconnect())
 .ui-sidebar-group {
   position: relative;
   display: grid;
-  gap: 14px;
+  gap: 1em;
   min-width: 0;
 }
 
 .ui-sidebar-list {
   display: grid;
-  gap: 2px;
+  gap: 0.25em;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -332,16 +415,16 @@ onBeforeUnmount(() => resizeObserver?.disconnect())
 }
 
 .ui-sidebar-peek-body {
-  margin: 2px 0 4px 10px;
+  margin: 0.25em 0 0.25em 0.75em;
 }
 
 .ui-sidebar-peek-body :deep(.ui-sidebar-link) {
-  padding-block: 5px;
+  padding-block: 0.25em;
   color: var(--ui-fg);
 }
 
 .ui-sidebar-branch.is-foldable > :deep(.ui-sidebar-link) {
-  padding-inline-end: 34px;
+  padding-inline-end: 2.5em;
 }
 
 .ui-sidebar-fold {
@@ -351,8 +434,8 @@ onBeforeUnmount(() => resizeObserver?.disconnect())
   inset-inline-end: 0;
   display: grid;
   place-items: center;
-  width: 32px;
-  height: 34px;
+  width: 2.5em;
+  height: 2.5em;
   padding: 0;
   border: 0;
   border-radius: var(--ui-radius);
@@ -363,7 +446,7 @@ onBeforeUnmount(() => resizeObserver?.disconnect())
 
 .ui-sidebar-fold:hover {
   color: var(--ui-fg);
-  background: color-mix(in srgb, var(--ui-fg) 4%, transparent);
+  background: var(--ui-wash);
 }
 
 .ui-sidebar-fold :deep(span) {
@@ -381,14 +464,14 @@ onBeforeUnmount(() => resizeObserver?.disconnect())
 
 .ui-sidebar-branch.has-children + .ui-sidebar-branch,
 .ui-sidebar-branch + .ui-sidebar-branch.has-children {
-  margin-block-start: 12px;
+  margin-block-start: 0.75em;
 }
 
 .ui-sidebar-label {
   margin: 0;
   color: var(--ui-fg);
   font-family: var(--ui-font-display);
-  font-size: 28px;
+  font-size: 2em;
   font-weight: 400;
   line-height: 1;
   letter-spacing: -0.025em;
@@ -398,9 +481,9 @@ onBeforeUnmount(() => resizeObserver?.disconnect())
   position: relative;
   z-index: 1;
   display: block;
-  padding: 7px 10px;
+  padding: 0.5em 0.75em;
   border-radius: var(--ui-radius);
-  color: color-mix(in srgb, var(--ui-fg) 72%, var(--ui-bg));
+  color: var(--ui-muted);
   text-decoration: none;
   overflow-wrap: anywhere;
   transition:
@@ -414,7 +497,7 @@ onBeforeUnmount(() => resizeObserver?.disconnect())
 
 :deep(.ui-sidebar-link:hover) {
   color: var(--ui-fg);
-  background: color-mix(in srgb, var(--ui-fg) 4%, transparent);
+  background: var(--ui-wash);
 }
 
 :deep(.ui-sidebar-link[aria-current]) {
@@ -428,8 +511,8 @@ onBeforeUnmount(() => resizeObserver?.disconnect())
   inset-block-start: 50%;
   inset-inline-start: 0;
   width: 3px;
-  height: 14px;
-  max-height: calc(100% - 12px);
+  height: 1em;
+  max-height: calc(100% - 0.75em);
   border-radius: var(--ui-radius-sm);
   background: var(--ui-accent);
   transform: translate(-30%, -50%);
@@ -479,19 +562,19 @@ onBeforeUnmount(() => resizeObserver?.disconnect())
 }
 
 .ui-sidebar.is-nested {
-  gap: 2px;
-  margin: 2px 0 4px 10px;
+  gap: 0.25em;
+  margin: 0.25em 0 0.25em 0.75em;
   padding: 0;
 }
 
 .ui-sidebar.is-nested .ui-sidebar-list {
-  padding-inline-start: 10px;
+  padding-inline-start: 0.75em;
   border-inline-start: 1px solid var(--ui-line);
 }
 
 .ui-sidebar.is-nested :deep(.ui-sidebar-link) {
-  padding-block: 5px;
-  color: color-mix(in srgb, var(--ui-fg) 74%, var(--ui-bg));
+  padding-block: 0.25em;
+  color: var(--ui-muted);
 }
 
 .ui-sidebar.is-nested :deep(.ui-sidebar-link:hover),

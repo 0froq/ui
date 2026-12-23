@@ -1,6 +1,6 @@
 ---
 title: Paper
-designStatus: ai-draft
+designStatus: reviewed
 description: 浅色是纤维，深色是颗粒。每一档都可以关掉。
 props:
   - name: light

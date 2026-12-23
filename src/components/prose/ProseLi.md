@@ -1,6 +1,6 @@
 ---
 title: ProseLi
-designStatus: ai-draft
+designStatus: reviewed
 description: One item in a prose list.
 props: []
 slots:

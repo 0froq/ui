@@ -71,7 +71,7 @@ function linkProps(item: NavigationItem): BreadcrumbLinkProps {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 6px;
+  gap: 0.5em;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -80,7 +80,7 @@ function linkProps(item: NavigationItem): BreadcrumbLinkProps {
 .ui-breadcrumb-item {
   display: inline-flex;
   align-items: baseline;
-  gap: 10px;
+  gap: 0.75em;
   min-width: 0;
   overflow-wrap: anywhere;
 }
@@ -97,8 +97,8 @@ function linkProps(item: NavigationItem): BreadcrumbLinkProps {
 }
 
 .ui-breadcrumb-separator {
-  margin-inline-start: 4px;
-  color: var(--ui-line);
+  margin-inline-start: 0.25em;
+  color: var(--ui-muted);
 }
 
 :deep(.ui-breadcrumb-link:focus-visible) {

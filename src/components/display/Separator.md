@@ -1,6 +1,6 @@
 ---
 title: Separator
-designStatus: ai-draft
+designStatus: reviewed
 description: A visual divider or semantic separator between content.
 props:
   - name: orientation

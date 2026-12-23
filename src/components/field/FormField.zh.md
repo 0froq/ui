@@ -1,6 +1,6 @@
 ---
 title: FormField
-designStatus: ai-draft
+designStatus: reviewed
 description: 为单个表单控件关联标签、描述和错误提示。
 props:
   - name: label

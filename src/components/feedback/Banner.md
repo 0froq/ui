@@ -1,6 +1,6 @@
 ---
 title: Banner
-designStatus: ai-draft
+designStatus: reviewed
 description: A site-wide notice for announcements, activities or work-in-progress information.
 props:
   - name: label

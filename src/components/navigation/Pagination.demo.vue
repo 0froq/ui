@@ -2,7 +2,7 @@
 import { ref } from 'vue'
 import Pagination from './Pagination.vue'
 
-const page = ref(4)
+const page = ref(5)
 </script>
 
 <template>

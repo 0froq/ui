@@ -1,6 +1,6 @@
 ---
 title: ProseOl
-designStatus: ai-draft
+designStatus: reviewed
 description: 按长文节奏排的有序列表。
 props: []
 slots:

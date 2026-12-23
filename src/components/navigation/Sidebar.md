@@ -1,6 +1,6 @@
 ---
 title: Sidebar
-designStatus: ai-draft
+designStatus: reviewed
 description: Grouped navigation with nested links, optional folding and a traveling selection frame.
 model:
   type: string
@@ -27,7 +27,7 @@ Sidebar displays one column with indented child links and guide lines. The selec
 
 `v-model` contains an item's `value`, not a route. Sidebar does not depend on a router. By default it renders anchors using `href`; items without `href` only change selection. Modified clicks keep normal link behavior without changing selection.
 
-When `foldable` is enabled, inactive top-level branches begin collapsed. A separate button folds children without navigating. Selecting an item opens its top-level branch. Manually folding the selected branch moves the frame to its parent.
+When `foldable` is enabled, inactive top-level branches begin collapsed. A separate button folds children without navigating. Selecting an item opens its top-level branch. Manually folding the selected branch moves the frame to its parent and keeps the current child in a row under the branch. When the selection leaves, that row closes with the same height transition instead of disappearing.
 
 ## Usage
 

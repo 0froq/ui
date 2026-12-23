@@ -1,6 +1,6 @@
 ---
 title: ContextMenu
-designStatus: ai-draft
+designStatus: reviewed
 description: A right-click and long-press menu for a focusable target region.
 props:
   - name: label

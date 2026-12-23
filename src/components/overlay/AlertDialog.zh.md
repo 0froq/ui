@@ -1,6 +1,6 @@
 ---
 title: AlertDialog
-designStatus: ai-draft
+designStatus: reviewed
 description: 提供明确确认和取消操作的模态确认对话框。
 model:
   type: boolean

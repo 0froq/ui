@@ -1,6 +1,6 @@
 ---
 title: Skeleton
-designStatus: ai-draft
+designStatus: reviewed
 description: 在加载时保留组件布局的单个占位表面。
 props:
   - name: loading

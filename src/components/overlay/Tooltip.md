@@ -1,6 +1,6 @@
 ---
 title: Tooltip
-designStatus: ai-draft
+designStatus: reviewed
 description: A short text hint shown beside a focusable trigger.
 model:
   type: boolean

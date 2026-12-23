@@ -1,6 +1,6 @@
 ---
 title: ProseHr
-designStatus: ai-draft
+designStatus: reviewed
 description: 分隔两个块的细线。
 props: []
 slots: []

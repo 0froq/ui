@@ -1,6 +1,6 @@
 ---
 title: Badge
-designStatus: ai-draft
+designStatus: reviewed
 description: A small inline label with muted or accent tone.
 props:
   - name: tone

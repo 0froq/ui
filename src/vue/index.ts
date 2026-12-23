@@ -3,6 +3,7 @@ export type {
   BreadcrumbLinkProps,
   ChoiceOption,
   CodeSpan,
+  DateRangeValue,
   CollapsibleTriggerProps,
   FieldControlProps,
   MenuItem,

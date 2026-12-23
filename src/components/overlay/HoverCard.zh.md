@@ -1,6 +1,6 @@
 ---
 title: HoverCard
-designStatus: ai-draft
+designStatus: reviewed
 description: 为现有链接提供延迟显示的非交互预览。
 model:
   type: boolean

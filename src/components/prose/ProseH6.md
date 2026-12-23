@@ -1,6 +1,6 @@
 ---
 title: ProseH6
-designStatus: ai-draft
+designStatus: reviewed
 description: The last heading in the display face.
 props:
   - name: mark

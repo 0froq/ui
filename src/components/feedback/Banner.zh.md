@@ -1,6 +1,6 @@
 ---
 title: Banner
-designStatus: ai-draft
+designStatus: reviewed
 description: 用于活动、公告或 WIP 提示的站点级通知条。
 props:
   - name: label

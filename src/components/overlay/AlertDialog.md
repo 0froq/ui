@@ -1,6 +1,6 @@
 ---
 title: AlertDialog
-designStatus: ai-draft
+designStatus: reviewed
 description: A modal confirmation dialog with explicit confirm and cancel actions.
 model:
   type: boolean

@@ -1,6 +1,6 @@
 ---
 title: ProseTh
-designStatus: ai-draft
+designStatus: reviewed
 description: 等宽大写字母的列标题。
 props: []
 slots:

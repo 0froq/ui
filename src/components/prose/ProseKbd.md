@@ -1,6 +1,6 @@
 ---
 title: ProseKbd
-designStatus: ai-draft
+designStatus: reviewed
 description: A keyboard key on the mono face.
 props: []
 slots:

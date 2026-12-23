@@ -1,6 +1,6 @@
 ---
 title: Alert
-designStatus: ai-draft
+designStatus: reviewed
 description: An inline message with optional live announcement and dismissal.
 props:
   - name: title

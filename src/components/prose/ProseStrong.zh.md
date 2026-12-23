@@ -1,6 +1,6 @@
 ---
 title: ProseStrong
-designStatus: ai-draft
+designStatus: reviewed
 description: 用前景色加粗的强调。
 props: []
 slots:

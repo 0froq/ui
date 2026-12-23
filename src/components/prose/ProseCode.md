@@ -1,6 +1,6 @@
 ---
 title: ProseCode
-designStatus: ai-draft
+designStatus: reviewed
 description: An inline code fragment in the mono face inside a hairline frame.
 props: []
 slots:

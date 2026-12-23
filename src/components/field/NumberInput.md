@@ -1,6 +1,6 @@
 ---
 title: NumberInput
-designStatus: ai-draft
+designStatus: reviewed
 description: A labeled native number input with an optional numeric model.
 model:
   type: number | undefined

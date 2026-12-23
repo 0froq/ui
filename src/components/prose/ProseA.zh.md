@@ -1,6 +1,6 @@
 ---
 title: ProseA
-designStatus: ai-draft
+designStatus: reviewed
 description: 下划线弱化、悬停时变深的行内链接。
 props: []
 slots:

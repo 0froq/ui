@@ -18,16 +18,35 @@ const current = computed(() =>
 </script>
 
 <template>
-  <progress
+  <span
     class="ui-progress"
-    :aria-label="label"
-    :value="current"
-    :max="maximum"
-  />
+    :class="{ 'is-indeterminate': current === undefined }"
+  >
+    <progress
+      class="ui-progress-native"
+      :aria-label="label"
+      :value="current"
+      :max="maximum"
+    />
+    <span
+      v-if="current === undefined"
+      class="ui-progress-run"
+      aria-hidden="true"
+    />
+  </span>
 </template>
 
 <style scoped>
 .ui-progress {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  width: 100%;
+  height: 4px;
+  border-radius: var(--ui-radius);
+}
+
+.ui-progress-native {
   display: block;
   width: 100%;
   height: 4px;
@@ -40,41 +59,50 @@ const current = computed(() =>
   accent-color: var(--ui-accent);
 }
 
-.ui-progress::-webkit-progress-bar {
+.ui-progress-native::-webkit-progress-bar {
   background: var(--ui-line);
 }
 
-.ui-progress::-webkit-progress-value {
+.ui-progress-native::-webkit-progress-value {
   background: var(--ui-accent);
 }
 
-.ui-progress::-moz-progress-bar {
+.ui-progress-native::-moz-progress-bar {
   background: var(--ui-accent);
 }
 
-.ui-progress:indeterminate {
-  background: linear-gradient(90deg, var(--ui-line) 25%, var(--ui-accent) 50%, var(--ui-line) 75%);
-  background-size: 200% 100%;
-  animation: ui-progress-pulse 1.8s linear infinite;
+/* Native progress does not advance a CSS animation, so the traveling mark is a sibling. */
+.ui-progress.is-indeterminate .ui-progress-native {
+  background: var(--ui-line);
 }
 
-.ui-progress:indeterminate::-webkit-progress-bar {
-  background: transparent;
+.ui-progress.is-indeterminate .ui-progress-native::-webkit-progress-bar {
+  background: var(--ui-line);
 }
 
-.ui-progress:indeterminate::-moz-progress-bar {
-  background: transparent;
+.ui-progress-run {
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  width: 28%;
+  background: linear-gradient(90deg, transparent, var(--ui-accent), transparent);
+  animation: ui-progress-travel 1.6s linear infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ui-progress:indeterminate {
+  .ui-progress-run {
     animation: none;
   }
 }
 
-@keyframes ui-progress-pulse {
+@keyframes ui-progress-travel {
+  from {
+    transform: translateX(-100%);
+  }
+
   to {
-    background-position: 200% 0;
+    /* 100 / 28: the mark's own width, so it leaves the track before the loop restarts. */
+    transform: translateX(357.143%);
   }
 }
 </style>

@@ -1,6 +1,6 @@
 ---
 title: Paper
-designStatus: ai-draft
+designStatus: reviewed
 description: Fibre on a light sheet, specks on a dark one. Either side can be left off.
 props:
   - name: light

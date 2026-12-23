@@ -1,6 +1,6 @@
 ---
 title: NumberInput
-designStatus: ai-draft
+designStatus: reviewed
 description: 可选数值模型的带标签原生数字输入框。
 model:
   type: number | undefined

@@ -1,6 +1,6 @@
 ---
 title: EmptyState
-designStatus: ai-draft
+designStatus: reviewed
 description: A titled section for explaining an empty result and offering next actions.
 props:
   - name: title

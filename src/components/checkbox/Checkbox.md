@@ -1,6 +1,6 @@
 ---
 title: Checkbox
-designStatus: ai-draft
+designStatus: reviewed
 description: A labeled checkbox controlled by a boolean model.
 model:
   type: boolean

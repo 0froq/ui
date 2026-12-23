@@ -1,6 +1,6 @@
 ---
 title: ProseH1
-designStatus: ai-draft
+designStatus: reviewed
 description: 用标题衬线字排的页面主标题。
 props:
   - name: mark

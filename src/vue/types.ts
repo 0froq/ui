@@ -75,6 +75,12 @@ export interface FieldControlProps {
   'aria-required': true | undefined
 }
 
+/** Gregorian range. An empty string means that end is unset. */
+export interface DateRangeValue {
+  start: string
+  end: string
+}
+
 export interface TableColumn<T extends object = Record<string, unknown>> {
   key: keyof T & string
   label: string

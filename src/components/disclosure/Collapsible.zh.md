@@ -1,6 +1,6 @@
 ---
 title: Collapsible
-designStatus: ai-draft
+designStatus: reviewed
 description: 由模型控制、关闭时仍保留内容的无障碍折叠面板。
 model:
   type: boolean

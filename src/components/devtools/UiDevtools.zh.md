@@ -1,6 +1,6 @@
 ---
 title: UiDevtools
-designStatus: ai-draft
+designStatus: reviewed
 description: 开发用浮层，显示页面上哪些组件来自组件库，哪些是项目自己写的。
 props:
   - name: library

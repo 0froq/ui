@@ -1,6 +1,6 @@
 ---
 title: ProseTr
-designStatus: ai-draft
+designStatus: reviewed
 description: 长文表格里的一行。
 props: []
 slots:

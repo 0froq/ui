@@ -25,3 +25,12 @@ export function formatCalendarDate(value: string, locale: string) {
       )
     : ''
 }
+
+/** Format a range. A start without an end keeps the dash, so the field shows the pick is unfinished. */
+export function formatCalendarRange(start: string, end: string, locale: string) {
+  const from = formatCalendarDate(start, locale)
+  const to = formatCalendarDate(end, locale)
+  if (from && to) return `${from} – ${to}`
+  if (from) return `${from} –`
+  return to
+}

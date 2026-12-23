@@ -1,6 +1,6 @@
 ---
 title: Drawer
-designStatus: ai-draft
+designStatus: reviewed
 description: A dialog panel attached to the left, right, or bottom edge.
 model:
   type: boolean

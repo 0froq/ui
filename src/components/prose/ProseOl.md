@@ -1,6 +1,6 @@
 ---
 title: ProseOl
-designStatus: ai-draft
+designStatus: reviewed
 description: An ordered list in the prose rhythm.
 props: []
 slots:

@@ -1,6 +1,6 @@
 ---
 title: Toast
-designStatus: ai-draft
+designStatus: reviewed
 description: 需要 ToastRegion 承载的临时通知。
 model:
   type: boolean

@@ -1,6 +1,6 @@
 ---
 title: Calendar
-designStatus: ai-draft
+designStatus: reviewed
 description: A single-month Gregorian date calendar with string values.
 model:
   type: string
@@ -79,7 +79,7 @@ Calendar is a single-month Gregorian calendar rendered as a six-week grid. Its m
 
 `select` emits a string whenever the user selects or clears a day, including a same-day re-selection. `readonly` still allows month navigation but prevents selection and deselection. `disabled` prevents both selection and navigation. With `preventDeselect` false, clicking the selected day clears the model and emits `select` with `''`.
 
-The day slot receives `{ date, day, selected, disabled, today }`; its content is placed inside the day button and should remain non-interactive. Calendar supports arrow-key movement between days and Enter/Space selection, plus Tab navigation through native buttons. It does not implement range selection, year/month dropdowns, or additional paging key commands. `initialFocus` focuses a day marked `data-focused`; otherwise it focuses the first enabled button (typically a month-navigation button), then falls back to the calendar root. The exposed `focus()` method uses the same targeting behavior. Undeclared attributes are applied to the calendar root.
+The day slot receives `{ date, day, selected, disabled, today }`; its content is placed inside the day button and should remain non-interactive. Calendar supports arrow-key movement between days and Enter/Space selection, plus Tab navigation through native buttons. Range selection is `RangeCalendar`, not a mode of Calendar. Calendar does not implement year/month dropdowns or additional paging key commands. `initialFocus` focuses a day marked `data-focused`; otherwise it focuses the first enabled button (typically a month-navigation button), then falls back to the calendar root. The exposed `focus()` method uses the same targeting behavior. Undeclared attributes are applied to the calendar root.
 
 Calendar is a date-selection primitive, not a form input: it has no native form submission, `name`, or `required` validation. Use `DatePicker` (including its `native` flavor) or consumer-owned form handling when form behavior is needed.
 

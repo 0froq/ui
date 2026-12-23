@@ -1,6 +1,6 @@
 ---
 title: ProseBlockquote
-designStatus: ai-draft
+designStatus: reviewed
 description: 用一条细线和弱化颜色分出的引用段落。
 props: []
 slots:

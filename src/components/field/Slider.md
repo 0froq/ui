@@ -1,6 +1,6 @@
 ---
 title: Slider
-designStatus: ai-draft
+designStatus: reviewed
 description: A labeled native single-thumb range input.
 model:
   type: number

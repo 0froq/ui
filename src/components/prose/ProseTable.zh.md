@@ -1,6 +1,6 @@
 ---
 title: ProseTable
-designStatus: ai-draft
+designStatus: reviewed
 description: 按控件字号排的长文表格。
 props: []
 slots:

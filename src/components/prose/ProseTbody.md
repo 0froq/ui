@@ -1,6 +1,6 @@
 ---
 title: ProseTbody
-designStatus: ai-draft
+designStatus: reviewed
 description: The body group of a prose table.
 props: []
 slots:

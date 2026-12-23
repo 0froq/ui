@@ -1,6 +1,6 @@
 ---
 title: Popover
-designStatus: ai-draft
+designStatus: reviewed
 description: A non-modal panel anchored to a trigger button or an external element.
 model:
   type: boolean

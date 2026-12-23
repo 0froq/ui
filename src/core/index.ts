@@ -1,9 +1,16 @@
 export { TOKENS, tokenVar } from './contract'
 export type { TokenName } from './contract'
-export { calendarDateBounds, formatCalendarDate, parseCalendarDate } from './date'
+export {
+  calendarDateBounds,
+  formatCalendarDate,
+  formatCalendarRange,
+  parseCalendarDate,
+} from './date'
 export { fileKind, fileSize } from './files'
 export { targetIndex, wrap } from './keys'
 export { prefersReducedMotion } from './motion'
+export { SLIDE_MS, slideFrames } from './slide'
+export type { SlideBox } from './slide'
 export { currentPage, pageCount, paginationEntries } from './pagination'
 export type { PaginationEntry } from './pagination'
 export { createPaperPaint } from './paper'

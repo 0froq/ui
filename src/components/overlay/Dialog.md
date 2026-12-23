@@ -1,6 +1,6 @@
 ---
 title: Dialog
-designStatus: ai-draft
+designStatus: reviewed
 description: A modal dialog with controlled open state and configurable dismissal.
 model:
   type: boolean

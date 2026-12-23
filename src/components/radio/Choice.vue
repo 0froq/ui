@@ -1,7 +1,7 @@
 <script setup lang="ts" generic="T extends string">
 import type { ChoiceOption } from '../../vue'
 import { nextTick, onBeforeUnmount, onMounted, reactive, ref, useId, watch } from 'vue'
-import { looseEllipse, prefersReducedMotion, toPath } from '../../core'
+import { looseEllipse, prefersReducedMotion, SLIDE_MS, slideFrames, toPath } from '../../core'
 import { useChoice } from '../../vue'
 
 interface Rule {
@@ -80,17 +80,6 @@ function current(el: HTMLElement): Rule {
   }
 }
 
-function frame(rule: Rule, offset: number, easing: string): Keyframe {
-  return {
-    left: `${rule.left}px`,
-    top: `${rule.top}px`,
-    width: `${rule.width}px`,
-    height: `${rule.height}px`,
-    offset,
-    easing,
-  }
-}
-
 function settle(): void {
   const word = wordOf(model.value)
   if (!word) {
@@ -132,31 +121,7 @@ function travel(from: T, to: T): void {
   settle()
   if (prefersReducedMotion()) return
   // Stretch across both words, then settle on the new one. A column stretches in height.
-  const span: Rule =
-    props.orientation === 'vertical'
-      ? {
-          left: end.left,
-          top: Math.min(start.top, end.top),
-          width: 1,
-          height:
-            Math.max(start.top + start.height, end.top + end.height) - Math.min(start.top, end.top),
-        }
-      : {
-          left: Math.min(start.left, end.left),
-          top: end.top,
-          width:
-            Math.max(start.left + start.width, end.left + end.width) -
-            Math.min(start.left, end.left),
-          height: 1,
-        }
-  motion = el.animate(
-    [
-      frame(start, 0, 'cubic-bezier(0.5, 0, 0.75, 0)'),
-      frame(span, 0.46, 'cubic-bezier(0.16, 1, 0.3, 1)'),
-      frame(end, 1, 'cubic-bezier(0.7, 0, 0.84, 0)'),
-    ],
-    { duration: 640 },
-  )
+  motion = el.animate(slideFrames(start, end, props.orientation), { duration: SLIDE_MS })
 }
 
 function follow(): void {

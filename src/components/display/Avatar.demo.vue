@@ -14,6 +14,13 @@ const showImage = ref(false)
       :src="showImage ? '/froqsurfing.png' : undefined"
       loading="eager"
     />
+    <Avatar
+      label="froq, rectangular"
+      fallback="fq"
+      shape="rect"
+      :src="showImage ? '/froqsurfing.png' : undefined"
+      loading="eager"
+    />
     <Button @click="showImage = !showImage"> Toggle image </Button>
   </div>
 </template>

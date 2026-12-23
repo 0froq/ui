@@ -1,6 +1,6 @@
 ---
 title: ProseTbody
-designStatus: ai-draft
+designStatus: reviewed
 description: 长文表格的数据行组。
 props: []
 slots:

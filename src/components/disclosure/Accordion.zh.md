@@ -1,6 +1,6 @@
 ---
 title: Accordion
-designStatus: ai-draft
+designStatus: reviewed
 description: 支持单项或多项展开的折叠面板组。
 model:
   type: string[]

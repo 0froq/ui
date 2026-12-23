@@ -1,6 +1,6 @@
 ---
 title: ProseH2
-designStatus: ai-draft
+designStatus: reviewed
 description: 用标题衬线字排的章节标题。
 props:
   - name: mark

@@ -32,8 +32,8 @@ Everything below is exported from `@froq/ui`.
 | Choice / ChoiceCircle / Toggle                                         | Controlled choice and switch. Custom radio does not submit a form value    |
 | ToggleGroup                                                            | Single or multiple. Arrow keys move focus. A selected value can be cleared |
 | Combobox                                                               | Search and multiple selection. Remote requests stay with the caller        |
-| Calendar / DatePicker                                                  | One month. ISO dates, locale, range, disabled dates                        |
-| Navigation / Sidebar                                                   | Flat links and collapsible groups. Routing stays with the caller           |
+| Calendar / DatePicker / RangeCalendar / DateRangePicker                | One month. One day, or a start and an end                                  |
+| Sidebar                                                                | Collapsible groups of links. Routing stays with the caller                 |
 | Breadcrumb / Pagination                                                | Path and page links. No router and no data fetching                        |
 | Collapsible / Accordion / Tabs                                         | Controlled panels. Content stays mounted                                   |
 | Skeleton / Progress / Spinner / Alert                                  | Loading, progress, wait, inline notice                                     |
@@ -119,9 +119,10 @@ A new duration or a new activation resets it.
 A duration that is not finite and greater than zero does not auto-close.
 
 Calendar and DatePicker use a Gregorian `YYYY-MM-DD` string, or `''`.
-They do not convert that string into a zoned timestamp.
+RangeCalendar and DateRangePicker use `{ start, end }` with the same strings.
+They do not convert those strings into a zoned timestamp.
 The caller passes `locale`, `initialDate`, and `today`.
-`parseCalendarDate`, `calendarDateBounds`, and `formatCalendarDate` come from `@froq/ui/core`.
+`parseCalendarDate`, `calendarDateBounds`, `formatCalendarDate`, and `formatCalendarRange` come from `@froq/ui/core`.
 DatePicker is a calendar button.
 Use DateInput when the form needs a native date field.
 

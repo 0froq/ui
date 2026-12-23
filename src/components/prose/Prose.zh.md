@@ -1,6 +1,6 @@
 ---
 title: Prose
-designStatus: ai-draft
+designStatus: reviewed
 description: 长文阅读的外层容器，定义字号、颜色和块级节奏。
 props: []
 slots:

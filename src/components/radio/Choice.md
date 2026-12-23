@@ -1,6 +1,6 @@
 ---
 title: Choice
-designStatus: ai-draft
+designStatus: reviewed
 description: One choice out of a row of words, marked by a sliding line or a drawn ring.
 model:
   type: T

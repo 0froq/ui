@@ -1,6 +1,6 @@
 ---
 title: RadioGroup
-designStatus: ai-draft
+designStatus: reviewed
 description: 支持表单提交的原生单选输入组。
 model:
   type: string | undefined

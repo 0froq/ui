@@ -1,6 +1,6 @@
 ---
 title: Slider
-designStatus: ai-draft
+designStatus: reviewed
 description: 带可见标签的原生单滑块范围输入。
 model:
   type: number
