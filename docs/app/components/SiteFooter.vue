@@ -211,11 +211,17 @@ const year = new Date().getFullYear()
 }
 
 .l-foot a {
-  transition: color 0.3s var(--ui-ease);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 3px;
+  transition:
+    color 0.3s var(--ui-ease),
+    text-decoration-color 0.3s var(--ui-ease);
 }
 
 .l-foot a:hover {
   color: var(--ui-accent);
+  text-decoration-color: currentColor;
 }
 
 .l-foot a:focus-visible {

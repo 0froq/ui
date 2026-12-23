@@ -194,6 +194,16 @@ h2 {
   font-size: 14px;
 }
 
+.home-foundation a {
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 3px;
+  transition: text-decoration-color 0.3s var(--ui-ease);
+}
+
+.home-foundation a:hover {
+  text-decoration-color: currentColor;
+}
 
 .home-foundation :deep(.ui-code-block) {
   min-width: 0;
