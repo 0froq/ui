@@ -1,46 +1,77 @@
 <script setup lang="ts">
-import type { NavigationLinkProps } from '@froq/ui'
-import { Navigation as UiNavigation } from '@froq/ui'
-
 const { site } = useAppConfig()
 const { t } = useI18n()
 const { href, current } = useSectionHref()
 
 const items = computed(() =>
   site.nav.map(item => ({
-    value: item.to,
+    to: item.to,
     label: t(item.label),
     href: item.external ? item.to : href(item.to),
+    external: Boolean(item.external),
+    current: !item.external && current(item.to),
   })),
 )
-const active = computed(() => site.nav.find(item => !item.external && current(item.to))?.to ?? '')
-const isExternal = (value: string) => site.nav.some(item => item.to === value && item.external)
-
-// Selection follows the confirmed route, not an optimistic click.
-function routerLinkProps({ href: _href, onClick: _onClick, ...attrs }: NavigationLinkProps) {
-  return attrs
-}
 </script>
 
 <template>
-  <UiNavigation
-    :items="items"
-    :model-value="active"
-  >
-    <template #link="{ item, props: linkProps }">
+  <nav class="site-nav">
+    <template
+      v-for="item in items"
+      :key="item.to"
+    >
       <a
-        v-if="isExternal(item.value)"
+        v-if="item.external"
+        class="site-link"
         :href="item.href"
-        :class="linkProps.class"
         >{{ item.label }}</a
       >
       <NuxtLink
         v-else
-        v-bind="routerLinkProps(linkProps)"
-        :to="item.href!"
+        class="site-link"
+        :to="item.href"
+        :aria-current="item.current ? 'page' : undefined"
       >
         {{ item.label }}
       </NuxtLink>
     </template>
-  </UiNavigation>
+  </nav>
 </template>
+
+<style scoped>
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5em 2em;
+  min-width: 0;
+}
+
+.site-link {
+  color: var(--ui-muted);
+  text-decoration: none;
+}
+
+.site-link:hover,
+.site-link[aria-current] {
+  color: var(--ui-fg);
+}
+
+.site-link:focus-visible {
+  outline: 1px solid var(--ui-accent);
+  outline-offset: 4px;
+}
+
+@media (max-width: 860px) {
+  .site-nav {
+    justify-content: flex-end;
+    gap: 8px 16px;
+  }
+}
+
+@media (max-width: 600px) {
+  .site-nav {
+    justify-content: flex-start;
+  }
+}
+</style>

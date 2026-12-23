@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { ChoiceOption } from '@froq/ui'
-import { Button, CodeBlock, Dialog, Drawer, Navigation, Tabs } from '@froq/ui'
+import { Button, CodeBlock, Dialog, Drawer, Tabs } from '@froq/ui'
 import { useChoice, useClipboard } from '@froq/ui/vue'
 import { computed, ref, shallowRef } from 'vue'
 import '@froq/ui/tokens.css'
@@ -53,16 +53,28 @@ function showContents(event: MouseEvent) {
   drawerOpener.value = event.currentTarget as HTMLElement
   drawerOpen.value = true
 }
+function openSection(event: MouseEvent, value: string, closeDrawer = false) {
+  if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+  section.value = value
+  if (closeDrawer) drawerOpen.value = false
+}
 </script>
 
 <template>
   <div class="ui">
-    <Navigation
-      v-model="section"
-      :items="sections"
-      current="location"
+    <nav
+      class="sections"
       aria-label="Page sections"
-    />
+    >
+      <a
+        v-for="item in sections"
+        :key="item.value"
+        :href="item.href"
+        :aria-current="section === item.value ? 'location' : undefined"
+        @click="openSection($event, item.value)"
+        >{{ item.label }}</a
+      >
+    </nav>
     <section id="overview">
       <h2>Shared actions, consumer content</h2>
       <CodeBlock
@@ -152,14 +164,40 @@ function showContents(event: MouseEvent) {
         close-label="Close contents"
         side="left"
       >
-        <Navigation
-          v-model="section"
-          :items="sections"
-          current="location"
+        <nav
+          class="sections"
           aria-label="Page sections"
-          @update:model-value="drawerOpen = false"
-        />
+        >
+          <a
+            v-for="item in sections"
+            :key="item.value"
+            :href="item.href"
+            :aria-current="section === item.value ? 'location' : undefined"
+            @click="openSection($event, item.value, true)"
+            >{{ item.label }}</a
+          >
+        </nav>
       </Drawer>
     </section>
   </div>
 </template>
+
+<style scoped>
+.sections {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5em 2em;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.sections a {
+  color: var(--ui-muted);
+  text-decoration: none;
+}
+
+.sections a:hover,
+.sections a[aria-current] {
+  color: var(--ui-fg);
+}
+</style>
