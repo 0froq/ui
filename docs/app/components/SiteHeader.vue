@@ -7,6 +7,13 @@ import Sun from '@iconify-vue/solar/sun-line-duotone'
 const link = useSiteLink()
 const { t } = useI18n()
 const { theme, ready, toggle } = useTheme()
+const {
+  color: accent,
+  custom: accentCustom,
+  ready: accentReady,
+  set: setAccent,
+  reset: resetAccent,
+} = useAccent()
 // useTheme owns the persistence and the html attributes. Toggle only reads and requests a change.
 const dark = computed({
   get: () => theme.value === 'dark',
@@ -82,6 +89,24 @@ function bindNavTrigger(value: unknown): void {
             />
           </template>
         </Toggle>
+        <label class="l-accent">
+          <span class="l-accent-name">{{ t('theme.accent') }}</span>
+          <input
+            type="color"
+            :value="accent"
+            :disabled="!accentReady"
+            :aria-label="t('theme.accent')"
+            @input="setAccent(($event.target as HTMLInputElement).value)"
+          />
+        </label>
+        <button
+          v-if="accentCustom"
+          type="button"
+          class="l-accent-reset"
+          @click="resetAccent"
+        >
+          {{ t('theme.accentReset') }}
+        </button>
       </div>
     </div>
   </header>
@@ -140,6 +165,59 @@ function bindNavTrigger(value: unknown): void {
 .l-theme {
   flex-shrink: 0;
   font-size: 20px;
+}
+
+.l-accent {
+  position: relative;
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+}
+
+.l-accent-name {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.l-accent input {
+  display: block;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 1px solid var(--ui-line);
+  border-radius: var(--ui-radius);
+  background: none;
+  cursor: pointer;
+}
+
+.l-accent input::-webkit-color-swatch-wrapper {
+  padding: 2px;
+}
+
+.l-accent input::-webkit-color-swatch {
+  border: 0;
+}
+
+.l-accent input:focus-visible {
+  outline: 1px solid var(--ui-accent);
+  outline-offset: 3px;
+}
+
+.l-accent-reset {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ui-muted);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.l-accent-reset:hover {
+  color: var(--ui-fg);
 }
 
 .l-section-toggle {

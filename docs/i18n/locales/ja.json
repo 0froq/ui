@@ -16,7 +16,9 @@
   "theme": {
     "label": "カラーテーマ",
     "dark": "ダーク",
-    "light": "ライト"
+    "light": "ライト",
+    "accent": "アクセントカラー",
+    "accentReset": "リセット"
   },
   "nav": {
     "docs": "ドキュメント",

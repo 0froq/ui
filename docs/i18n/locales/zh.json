@@ -16,7 +16,9 @@
   "theme": {
     "label": "颜色主题",
     "dark": "深色",
-    "light": "浅色"
+    "light": "浅色",
+    "accent": "强调色",
+    "accentReset": "重置"
   },
   "nav": {
     "docs": "文档",

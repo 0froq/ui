@@ -80,7 +80,7 @@ export default defineNuxtConfig({
       script: [
         {
           tagPosition: 'head',
-          innerHTML: `try{var t=localStorage.getItem('ui-theme');var dark=t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.dataset.theme=dark?'dark':'light';document.documentElement.classList.toggle('dark',dark)}catch(e){}`,
+          innerHTML: `try{var t=localStorage.getItem('ui-theme');var dark=t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.dataset.theme=dark?'dark':'light';document.documentElement.classList.toggle('dark',dark);var a=localStorage.getItem('ui-accent');if(a&&/^#[0-9a-fA-F]{6}$/.test(a)){var s=document.createElement('style');s.id='ui-accent';s.textContent='.ui{--ui-accent:'+a+' !important}';document.head.appendChild(s)}}catch(e){}`,
         },
       ],
     },

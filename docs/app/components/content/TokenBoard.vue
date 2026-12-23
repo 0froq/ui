@@ -25,6 +25,7 @@ onMounted(() => {
     attributes: true,
     attributeFilter: ['data-theme', 'class'],
   })
+  observer.observe(document.head, { childList: true, subtree: true, characterData: true })
 })
 
 onBeforeUnmount(() => observer?.disconnect())

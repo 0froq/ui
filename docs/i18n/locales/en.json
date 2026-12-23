@@ -16,7 +16,9 @@
   "theme": {
     "label": "Color theme",
     "dark": "Dark",
-    "light": "Light"
+    "light": "Light",
+    "accent": "Accent color",
+    "accentReset": "Reset"
   },
   "nav": {
     "docs": "Docs",
