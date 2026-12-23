@@ -95,7 +95,7 @@ decision: 每个组件先给外观（组件加 demo 摆到站上），维护者�
 | 6 浮层面板 | Tooltip、HoverCard、Popover、DatePicker 面板 | 都要接到 FloatingWindow 的 panel 档，现在那档没人用 |
 | 7 正文排版 | Prose 加 25 个元素组件 | 一套排版，26 个一起看才看得出节奏 |
 | 8 导航 | Sidebar、Navigation、Breadcrumb、Tabs、Pagination | 都在同一行里表达位置与层级 |
-| 9 展示 | Table、GridTable、Card、Badge、Avatar、Separator、Paper、CodeBlock | 静态内容，共用细线与 2px 圆角 |
+| 9 展示 | Table、Card、Badge、Avatar、Separator、Paper、CodeBlock | 静态内容，共用细线与 2px 圆角 |
 | 10 反馈 | Alert、Toast、ToastRegion、Banner、EmptyState、Progress、Skeleton、Spinner | 状态与占位，共用一个声音 |
 | 11 日期 | Calendar、DatePicker 面板之外的部分 | 月视图与翻页箭头自成一体 |
 | 12 工具 | UiDevtools | 开发期组件，最后看 |
@@ -457,9 +457,336 @@ evidence: `ProseKbd` 是 `--ui-faint` 底加一条 `--ui-line`。这条线在浅
 
 decision: 边改成 `--ui-line-strong`，再用 `box-shadow: 0 1px 0` 在底边加 1px，做出键帽的正面，不用柔和投影；内距 `0.25em 0.5em`，字号 `0.75em`，行高写死为 1
 
+## E58  导航的当前项用一条会滑的线
+status: settled
+edges: needs->E2
+evidence: 维护者认为 Navigation 太平，三个靠字色分出来的链接用普通的 a 也能做。Choice 的 rule 是一条线，先拉过间隔再落到下一个词上。Tabs 另有一条贯穿列表的底线
+
+decision: 当前链接下面加一条 2px 的 accent 线，距词 0.25em，滑动跟 Choice 的 rule 用同一套拉伸，640ms；整行下面不画轨道，所以它还是一排链接，不是 tabs；减少动效时直接落下
+
+## E59  Tabs 的下划线跟 Choice 一样滑
+status: settled
+edges: needs->E58
+evidence: 维护者要 Tabs 的下划线像 Choice 那样滑动。原来每个标签自己画 2px 底边，选中时变成 accent，线不会移动
+
+decision: 去掉每个标签自己的 2px 边，改成列表上的一条共享线；横排时贴着列表底边走，竖排时贴着尾侧边走；滑动用和 Choice 相同的拉伸，640ms；笔画仍是 2px，不跟 Choice 的 1px；减少动效时直接落下
+
+## E60  分页的当前页只留框
+status: settled
+evidence: 维护者认为外框和底边下划线是重复的当前标记。悬停已经在用框：描边升到 `--ui-muted`，铺 `--ui-wash`
+
+decision: 去掉 accent 底边。当前页只留 `--ui-fg` 描边和 `--ui-wash`
+
+## E61  收起分支的当前子项离开时要有高度过渡
+status: settled
+evidence: peek 用 `v-if` 挂在 currentChild 上。选中离开这个分支时节点被直接拆掉，`grid-template-rows` 的过渡没有机会跑。维护者要这一行按高度收起，不是瞬间消失
+
+decision: 子项还在时保留这一行；选中离开时先收起高度，320ms 后再拆掉。收起的这一帧去掉 aria-current，选中框跟着新的一项走，不留在正在消失的行上。减少动效时立刻拆掉
+
 ## E57  prose 这一节只是一小部分
 status: settled
 edges: needs->B3
 evidence: 维护者要在 prose 这一节写明，现在只放了很小一部分 prose 类组件，后续还会增加。概念页 `/components/prose` 只列每个组件的 demo，没有自己的介绍。`Prose` 是这一节的容器，它的页是读者进入这一节时读到的第一份说明
 
 decision: 在 `Prose.md` 和 `Prose.zh.md` 写明这一节只有标题、段落、列表、引用、代码、表格和几个行内标记，后续还会增加；不新开概念页介绍，也不改任何组件的 designStatus
+
+## E62  去掉 Navigation 组件
+status: settled
+edges: needs->E58
+evidence: 维护者认为 Navigation 没必要存在。它是一排链接加一条当前线，调用方用 a 就能做。库里的调用只有文档站顶栏和 `docs/examples/ConsumerAdapters.vue`。`useNavigation` 仍被 Sidebar 用来区分普通点击和带修饰键的点击
+
+decision: 删掉 `Navigation` 组件、demo 和两份说明，并从包入口去掉导出。`useNavigation`、`NavigationItem`、`NavigationLinkProps` 留下。文档站顶栏和示例改成自己的链接。E58 的滑动线不随这个组件留下，只留在 Tabs
+
+## E63  Tabs 的线贴近条目
+status: settled
+edges: needs->E59
+evidence: 维护者认为条目和线之间太远。横排下内距是 0.75em 再加 2px 笔画，竖排尾侧是 1.25em 再加 2px。Choice 的线距词大约 3px 到 6px
+
+decision: 横排下内距收到 0.25em 加 2px，竖排尾侧收到 0.5em 加 2px。上内距和起始侧内距不动。线仍贴着轨道走
+
+## E64  分页当前页的框要移过去
+status: settled
+edges: needs->E60
+evidence: 框和 wash 写在当前控件上。换页时一个控件丢掉这些样式，另一个加上，读成闪一下。`--ui-dur` 是 0.35s
+
+decision: 框和 wash 改成列表上的一块，换页时用 `--ui-dur` 移到新的页码上，宽高跟着变。控件自己只改字色。减少动效时直接落下。自定义 control 仍要带上传入的 class，这块才找得到当前页
+
+## E65  禁用的标签要比未选中更暗
+status: settled
+edges: needs->E63
+evidence: 维护者指出 Tabs 的禁用和 Choice、Select 以前的问题一样。截图里 Archive 是禁用，Details 是未选中，两者都是 `--ui-muted`，不悬停看不出 Archive 不能选。Choice 的未选中词已经是 muted，禁用再降到 0.4。Combobox 和 Pick 的禁用项是 0.5
+
+decision: Tabs 的禁用标签保持 muted，透明度降到 0.4，跟 Choice 的禁用词一样。不另开一个更灰的颜色
+
+## E66  分页窗口里的页码要滑过去
+status: settled
+edges: needs->E64
+evidence: 维护者举例，当前是 5，窗口是 1 … 4 5 6 … 10，点 6 变成 1 … 5 6 7 … 10。中间三个数字是整组替换，不是滑动。其他跨度也一样。E64 的框如果按视觉位置（含滑动中的 transform）去跟，会和页码反向走
+
+decision: 留下的页码用 FLIP 滑到新位置，新页码从前进方向滑入，离开的页码滑出，时长 `--ui-dur`。往回翻时方向相反。只挪一页时框停在布局位置上，数字从框里滑过。框按 offset 布局定位，不吃滑动中的 transform。减少动效时不滑
+
+## E67  离开的页码从自己的格子滑出
+status: settled
+edges: needs->E66
+evidence: 维护者录了一段。从 7 点到 6、7 点到 8 时，离开的数字不从原格滑出，而是闪到 Previous 左边再消失。`ui-page-leave-active` 把 `li` 改成 absolute。父级是 flex，absolute 子项的 auto 边距会落在行的起点，不是它刚才占的那一格
+
+decision: 离开前把 `left`、`top`、宽高钉在当前格子上，再改 absolute。滑出仍是一格加上 `0.5em` 间隙，方向不变
+
+## E68  离开的页码要滑过省略号
+status: settled
+edges: needs->E67
+evidence: 钉住格子之后，从 7 点到 6 或 8，离开的数字只滑一格，正好停在省略号上大约 0.35s 才消失。窗口是 省略号、三格、省略号，一格的位移过不了省略号
+
+decision: 进出都滑三格加间隙，从窗口外进来、滑出窗口外。离开时同时淡出。留下的页码仍只滑一格，因为它们还在窗口里
+
+## E69  滑出的页码在碰到省略号之前被裁掉
+status: settled
+edges: needs->E68
+evidence: 滑三格之后，离开的数字在穿过省略号的那一段里仍然看得见。省略号在滑动带外面。带本身没有裁切，数字画在带外的那一格上
+
+decision: 当前页和两侧的页码单独成一条带，`overflow: hidden`。首页、末页和省略号留在带外。离开的页码只滑一格并淡出，滑出带的部分被裁掉，不会画到省略号上
+
+## E70  分页整行的格数不变
+status: settled
+edges: needs->E69
+evidence: 维护者说 Next 会往一边缩或者延伸，问别的库是不是也这样，还是整条宽度固定。MUI 的 Pagination 维护者在 material-ui#24749 写明，靠近两端时多显示真实页码、不缩成省略号，就是为了让宽度稳定，这是有意的。42 UI 也写明格数不随当前页变，省略号只藏住一页时改显示那一页。我们原来的窗口在第 1 页是 `1 2 … 12` 四格，到中间变成 `1 … 4 5 6 … 12` 七格，Next 跟着整行变宽
+
+decision: 窗口改成 MUI 那套。首页和末页留下，中间保留 siblingCount。长列表每一页都是同样的格数（默认七格），靠近两端时用真实页码填满，不把行缩短。页数少到放得下时全部显示。Previous 和 Next 的位置不随换页变
+
+## E71  没换页的数字不要重画
+status: settled
+edges: needs->E70
+evidence: 维护者从 1 点到 2，3 闪了一下，数字还是 3。这两页的窗口都是 `1 2 3 4 5 … 12`。滑动带按当前页加减 siblingCount 切，第 1 页带的是 1 2，第 2 页带的是 1 2 3。3 从带外被拆进带里，节点重建，所以闪
+
+decision: 滑动带改成两个省略号之间的那一段。靠近端点时这一段是一串真实页码，换页后还在的页码留在原地，不进出带。没有省略号时整行都在带里
+
+## E72  Tabs 的选中线和轨道一样粗
+status: settled
+edges: needs->E63
+evidence: 维护者看过分页之后，指出 Tabs 的选中线比整条轨道粗。轨道是 1px `--ui-line`，选中线是 2px accent，选中段因此凸出来
+
+decision: 选中线改成 1px，和轨道一样粗。横排下内距从 `0.25em + 2px` 改成 `0.25em + 1px`，竖排尾侧从 `0.5em + 2px` 改成 `0.5em + 1px`，字和线的空隙不变。1px 是描边，仍用 px
+
+## E73  Tabs 的选中改成会滑的 wash
+status: settled
+edges: needs->E72
+evidence: 维护者看过五个方案后倾向第 4 个，并要求这块底也滑动。第 4 个没有轨道、没有下划线，选中标签铺 `--ui-wash`，内距 `0.5em 0.75em`，圆角 `--ui-radius`。原来的滑动线是 Choice 那套拉伸，640ms
+
+decision: 去掉轨道和 accent 线。选中标记改成一块 `--ui-wash`，盖住选中标签，换页时用原来的拉伸滑到下一个标签。竖排同样。悬停仍只改字色，不另铺 wash，免得和选中底叠在一起。减少动效时直接落下
+
+## E74  首页和末页不进滑动带
+status: settled
+edges: needs->E71
+evidence: 维护者录了从第 5 页切到第 4 页。第 5 页是 `1 … 4 5 6 … 12`，页码 1 在带外。第 4 页是 `1 2 3 4 5 … 12`，前面的省略号没了，带从行首开始切，页码 1 被算进带里，节点拆掉重画。2 和 3 还没进来，前面空了一截
+
+decision: 只要这一行还有省略号，首页和末页就留在带外。省略号消失时，它们不换父节点，也就不重画
+
+## E75  离开的页码钉在换页前的格子上
+status: settled
+edges: needs->E74
+evidence: 维护者说 4 和 5 之间框会延迟消退，8 和 9 之间、10 和 11 出现时动画是好的。从 4 到 5，滑动带从 `2 3 4 5` 变成 `4 5 6`，2 和 3 一起离开。离开钩子跑的时候，行已经重排，`offsetLeft` 读到的是新格子。页码 3 同时带上 FLIP 的 move 和 leave，两个 transform 抢同一属性，2 和 3 叠在一起淡出。从 8 到 9 只离开一个页码，而且它在带的边上，位置没被挤走，所以看起来是好的
+
+decision: 换页前记下带里每个格子的位置。离开时钉在记下的位置上，不读重排后的 offset。FLIP 不再把离开的页码当成移动中的页码
+
+## E76  离开的页码先离开文档流
+status: settled
+edges: needs->E75
+evidence: 维护者说 4 和 5 之间框会延迟消退，8 和 9 之间、10 和 11 出现时动画是好的。实测从 4 到 5，页码 2 和 3 同时带 `ui-page-move` 和离开类，先被推到右边再淡出。从 8 到 9，页码 7 只有离开类，停在原格上淡出。离开钩子跑的时候，页码还是 flex 项，`left` 不起作用。前面的省略号出现时，还在流里的页码被挤开，FLIP 再给它一个移动
+
+decision: 离开一开始就把页码改成 absolute，并钉在换页前相对整行的位置上。FLIP 测量时它已经不在流里，位置没变，就不会再给它移动。两端用同一套离开
+
+## E77  离开的页码不参与移动
+status: settled
+edges: needs->E76
+evidence: 钉住之后，从 4 到 5 时页码 2 和 3 仍同时带 `ui-page-move`。FLIP 在离开钩子之后才测量，并且用的是屏幕上的位置。钉住的页码如果和换页前差了几像素，就会被当成移动中的页码，移动的 transform 盖过离开的 transform
+
+decision: 离开钩子在下一帧去掉 `ui-page-move` 和它写上的 transform。离开只走自己的淡出和滑出
+
+## E78  起始省略号挪动带子之后再校正滑动
+status: settled
+edges: needs->E77
+evidence: 维护者说 4 和 5 之间框会延迟消退，8 和 9 之间、10 和 11 出现时动画是好的。从 4 到 5，起始省略号插在滑动带前面，父级先补上这个省略号，带子右移一格，页码 4 从 204 到 246。TransitionGroup 在这之后才记录旧位置，于是把 246 当成起点，新位置是 162，位移算成 84px。页码先跳到右边，再滑回框里，框就显得晚一步。末端省略号在带后面，记录旧位置时带子还没被它挪动，所以 8 和 9 是对的
+
+decision: 换页前记下的格子位置仍留着。TransitionGroup 做完自己的移动之后，按这些位置重放滑动，不采用它在带子被挪动之后记下的位移。离开的页码去掉这次移动，只走自己的滑出。两端用同一套起点
+
+## E79  分页先不加跳页输入框
+status: settled
+edges: needs->E78
+evidence: 维护者问 Pagination 要不要用一个 prop 控制是否显示输入框，用来前往某一页。Pagination 是一个 nav，说明里写明不取数、不接路由。输入框是字段，有自己的标签、空值和越界。jumper 这种开关也不是 flavor
+
+decision: 先不加。页数多、目标页不在窗口里时，调用方在旁边放自己的字段，和 Pagination 绑同一个页码。跳页时由调用方先夹到 1..pages 再写入。以后若很多地方都要同一种跳页，再单独做，或给 Pagination 一个 slot。不用 boolean 把输入框做进分页
+
+## E80  导航这一批外观可以定
+status: settled
+edges: needs->E79
+evidence: 维护者看过分页两端的滑动之后，说现在一致了，并说这一批都可以定了。C1 规定只有维护者点名之后才把 designStatus 改成 reviewed
+
+decision: 批次 8 的外观审查结束。Sidebar、Breadcrumb、Tabs、Pagination 的 designStatus 仍是 ai-draft。下一批是展示
+
+## E81  去掉 GridTable
+status: settled
+edges: needs->E80
+evidence: 维护者在展示审查页上建议删掉 GridTable。lig 首页的下载矩阵仍在用它。维护者说 lig 那边不变，到时候把 GridTable 留作 lig 自己的项目组件
+
+decision: 从库里删掉 GridTable 的组件、demo、两份说明和导出。lig 的 `vendor/ui` 先不动
+
+## E82  Card 去掉内部分隔线
+status: settled
+edges: needs->E81
+evidence: 维护者看不出卡片的特征，并问两条内线是什么逻辑。header 底下一条，body 后面跟着 footer 时再一条。外框是 1px `--ui-line`，底色和页面一样
+
+decision: 去掉这两条内线。外框、圆角和内距不动。先不做另一层表面或投影
+
+## E83  Avatar 用 shape 选圆形或矩形
+status: settled
+edges: needs->E82
+evidence: 维护者要求 Avatar 用 props 支持圆形和矩形。原来写死 40px 圆
+
+decision: 加 `shape`，`circle` 或 `rect`，默认 `circle`。矩形圆角读 `--ui-radius`。加载中的 Skeleton 跟同一个形状
+
+## E84  Paper 的 demo 不再放手写
+status: settled
+edges: needs->E83
+evidence: 维护者以为 Paper 是手写组件，并说审查页上的手写和 lig 首页差很多。Paper 只画纸纹。demo 里的字是把 `layoutText` 的笔画直接连成 SVG，没有笔。lig 首页的手写是笔在写 tagline
+
+decision: Paper 的 demo 只留纸纹和一句正文，去掉那段手写。手写不并进 Paper
+
+## E85  Avatar 的边框画在外框上
+status: settled
+edges: needs->E83
+evidence: 维护者指出矩形 Avatar 的边框有问题。边框写在里面的 body 上，body 的 `border-radius: inherit` 拿到的是 Skeleton 内容层的 0，不是外框的圆角。外框再 `overflow: hidden` 裁切，圆角处的边框被切掉
+
+decision: 1px `--ui-line` 边框改画在 Avatar 外框上。外框 `border-box`，仍是 40px。里面不再描边
+
+## E86  Card 做成停在页面上的面板
+status: settled
+edges: needs->E82
+evidence: 维护者问卡片是不是该是一个独立拟物，并让这边自己探索实现。去掉内线之后，卡片仍是页面上的一块细线框，底色和页面一样。`--ui-radius` 是 2px，和按钮同一档。`--ui-radius-lg` 是 10px，还没有组件在用。`--ui-faint` 是小面，`--ui-wash` 是悬停。键帽用 1px 底边做出厚度，不用柔和投影
+
+decision: Card 改成面板。圆角 `--ui-radius-lg`，边框 `--ui-line-strong`，底色 `--ui-bg`，底边下加 1px `--ui-line-strong`。不用 faint 铺底，不用 wash，不加柔和投影。内线仍然不画
+
+## E87  Card 的底边加厚，悬停时再抬起
+status: settled
+edges: needs->E86
+evidence: 维护者看过 1px 底边后，要求再厚一点，并加上 hover。Card 不是按钮，悬停不铺 wash，也不改字色
+
+decision: 静止时底边厚度改成 2px。悬停时面板上移 1px，厚度加到 3px，时长 `--ui-dur`。减少动效时仍加厚，但不位移
+
+## E88  Card 悬停时整张升起
+status: settled
+edges: needs->E87
+evidence: 维护者说 hover 不好。上移 1px 的同时底边从 2px 加到 3px，底边的下沿停在原处，看起来是底座不动、卡片自己离开底座
+
+decision: 悬停时底边仍是 2px，整张卡片连同底边一起上移 2px。减少动效时不位移
+
+## E89  Card 收短内距
+status: settled
+edges: needs->E88
+evidence: 维护者说卡片的尺寸比例似乎有点长。审查页上卡片宽 448px、高 179.5px。header、body、footer 各自上下 16px，三段叠起来，内容之间空出 32px。正文一行 27px，按钮 22.5px。宽度由审查页的 28rem 框住，组件自己不设宽度。收短内距之后高变成 139.5px，宽仍是 448px，横条更明显
+
+decision: 内距改到卡片上，1em 1.25em，三段之间 0.75em。不再给每一段单独加 16px 20px。审查页的卡片框从 28rem 收到 22rem，英文那句仍是一行。组件自己仍不设宽度。圆角、底边、整张升起不动。维护者随后说这几项都通过。Card 的 designStatus 仍是 ai-draft
+
+## E90  Table 单元格补上内距
+status: settled
+edges: needs->E89
+evidence: 维护者在展示审查页的 Table 上批注，要求单元格加点 padding，并再造一个更密的 table demo 看效果。原来的内距是 `10px 16px 10px 0`，左边是 0，第一列贴着表格左缘。demo 只有两行两列
+
+decision: 单元格内距改成 `0.75em 1em`。caption 左右同样留 1em，和第一列文字对齐。demo 在原来的两列表下面加一张八行四列的 Source files
+
+## E91  Table demo 加一张超出父容器的密表
+status: settled
+edges: needs->E90
+evidence: 维护者要一张更密、宽度超出父容器的表，看渲染逻辑。Table 的外壳是 `overflow-x: auto`，表是 `width: 100%`，单元格默认可换行。审查页当时宽 496px。先加的 Build index 在换行后最小宽 698px，外壳能横滑，但日期在连字符处折成三行，行高 85px。单元格改成不换行之后，表宽 825px，行高 43px，外壳 `scrollWidth` 825，页面本身仍是 496px，没有被撑开
+
+decision: demo 再加一张十二行七列的 Build index。这张表的单元格不换行，用来看横滑。组件默认仍允许换行
+
+## E92  Table 还能横滑的一侧渐隐
+status: settled
+edges: needs->E91
+evidence: 维护者说左右还有可滚动区域时，应该用渐隐指示。Table 没有自己的底色。ScrollSelect 用遮罩而不是铺一层颜色，内容淡进背后的表面
+
+decision: 还能往左或往右滚时，那一侧用 24px 遮罩渐隐。滚到头的一侧不渐隐。没有溢出时两侧都不渐隐。焦点框画在外层，避免被遮罩裁掉
+
+## E93  Table 的渐隐淡入
+status: settled
+edges: needs->E92
+evidence: 维护者说从最左侧往右一开始滑动，渐隐立刻出现，最左侧一行马上被遮住。问出现时能不能 transition。原来的遮罩在加上 class 的那一帧就从 0 变成 24px
+
+decision: 两侧渐隐宽度各自从 0 过渡到 24px，时长 `--ui-dur`。消失时同样收回。减少动效时直接切换
+
+## E94  Table 的标题不跟着横滑
+status: settled
+edges: needs->E93
+evidence: 维护者说标题不应该跟随左右滚动。caption 写在 `<table>` 里，表比滚动区宽时，标题和列一起被卷走
+
+decision: 标题移到滚动区外面，仍用 caption 这段文字。表格和滚动区用 `aria-labelledby` 指向它。列标题仍跟着横滑。维护者看过之后说这几项都可以通过。Table 的 designStatus 仍是 ai-draft
+
+## E95  展示这一批外观可以定
+status: settled
+edges: needs->E94
+evidence: 维护者看过剩下的 Badge、Avatar、Separator、Paper、CodeBlock，说都可以通过。此前 Table 和 Card 也已通过。C1 规定只有维护者点名之后才把 designStatus 改成 reviewed。CodeBlock 本来就是 stable
+
+decision: 批次 9 的外观审查结束。维护者点名之后，Table、Card、Badge、Avatar、Separator、Paper 的 designStatus 改成 reviewed。CodeBlock 仍是 stable。下一批是反馈
+
+## E96  Toast 的皮和定位，以及 Progress、Spinner
+status: settled
+edges: needs->E95
+evidence: 维护者看反馈审查页，Toast 和 ToastRegion 的通知排到页面最下面，而且没有样式。量过之后，viewport 被送到 body，`position` 是 static，toast 没有边框和底色。Reka 的根节点没有带上这两个组件的 scope id，scoped 规则对不上。body 也不在 `.ui` 里，token 读不到。维护者同时说 Progress 的动画可以更有设计感，Spinner 看着奇怪。原来的不确定进度是一条渐变在扫。Spinner 是 16px 圆环，1.5px 边，只有顶边是 accent
+
+decision: viewport 加上 `ui`。viewport 和 toast 的样式改成非 scoped。不确定的 Progress 改成一段 accent 在轨道上走过。Spinner 改成 1px 细环，上面一段圆头 accent 弧
+
+## E97  Progress 的等待动画要循环
+status: settled
+edges: needs->E96
+evidence: 维护者说 Progress 那个不循环不连续。量过之后，动画挂在原生 `progress` 上，`playState` 是 running，但 `currentTime` 一直是 0，`background-position` 停在 `-28%`。标记没有进入轨道
+
+decision: 不确定进度仍用原生 `progress` 做无障碍。走过的标记改成旁边的元素，用 `transform` 从轨道左侧外走到右侧外，`linear` 循环。两端都在轨道外，接回去时看不见跳
+
+## E98  Alert 改成细线框，左侧 1px accent
+status: settled
+edges: needs->E97
+evidence: 维护者说这种 Alert 需要重新设计。原来是 3px accent 左边，底色是 3% 的 fg。第一轮细线框好看，但看不出需要注意。第二轮第一个是细线框，左侧改成 1px accent。维护者说用这个
+
+decision: Alert 去掉 3px 左边和 3% 底色。四边都是 1px，左侧用 `--ui-accent`，其余用 `--ui-line`
+
+## E99  Toast 的左边也改成 1px
+status: settled
+edges: needs->E98
+evidence: 维护者看过 Alert 之后说 toast 一起改。Toast 原来和 Alert 一样是 3px accent 左边
+
+decision: Toast 四边都是 1px，左侧用 `--ui-accent`，其余用 `--ui-line`。底色仍是 `--ui-bg`，因为它浮在页面上
+
+## E100  反馈这一批外观可以定
+status: settled
+edges: needs->E99
+evidence: 维护者看过 Alert 和 Toast 的细线之后说可以，没问题，并说这一页基本都同意。C1 规定只有维护者点名之后才把 designStatus 改成 reviewed
+
+decision: 批次 10 的外观审查结束。Alert、Toast、ToastRegion、Banner、EmptyState、Progress、Skeleton、Spinner 的 designStatus 仍是 ai-draft。下一批是日期
+
+## E101  日期范围另做两个组件
+status: settled
+edges: needs->E100
+evidence: 维护者说 DatePicker 应该支持范围选择。现在的 Calendar 和 DatePicker 只选一天。A5 已经定过，范围另做 RangeCalendar 和 DateRangePicker。维护者随后说现在的两个外观没问题，并要求把 range 做出来，在日期审查页一起看。范围做出来之后，维护者要求同一行共用一块底色，并指出 16 在框里偏右。改完之后维护者说现在是正了
+
+decision: 新增 RangeCalendar 和 DateRangePicker。model 是 `{ start, end }`，日期仍是 `YYYY-MM-DD`。两端用选中日的实心圆。同一行里连续的范围共用一条 `--ui-wash`，换行处断开。DateRangePicker 在两端都选好之前不关闭。没有原生形态
+
+## E102  日期这一批标成 reviewed
+status: settled
+edges: needs->E101
+evidence: 维护者看过日期审查页，确认范围底色和数字位置之后说 reviewed。C1 规定维护者点名之后才改 designStatus
+
+decision: Calendar、DatePicker、RangeCalendar、DateRangePicker 的 designStatus 改成 reviewed。下一批是工具
+
+## E103  日期数字的光学居中先去掉
+status: settled
+edges: needs->E102
+evidence: 日期数字曾按 Geist 等宽数字的墨迹挪过。维护者把审查页临时换成 Arial，看到 20 仍偏左，并说按字体量墨迹的工作量太大，属于很后期的精修。维护者说这几个都可以 reviewed
+
+decision: Calendar 和 RangeCalendar 去掉按 Geist 写死的数字偏移。日期数字回到按字宽居中。换字体不会再被这张表挪错。Calendar、DatePicker、RangeCalendar、DateRangePicker 的 designStatus 仍是 reviewed
+
+## E104  工具这一批标成 reviewed
+status: settled
+edges: needs->E103
+evidence: 维护者看过工具审查页，说这个没有问题，并说直接 reviewed。C1 规定维护者点名之后才改 designStatus。这一批只有 UiDevtools
+
+decision: UiDevtools 的 designStatus 改成 reviewed。外观没有改。十二批外观审查到此结束
